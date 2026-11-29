@@ -1,74 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795822840;
-	b=XHTKKF37N8RS/46StewedLEUCig3orZ2lINC/LdCGfZRtC+d2D9WfOQZTTTAzU9W6fjh
-	 JExJB6wonNIC2xAxcsG/AUjaAJP/pNQenDvuId9CY9ZgbqoCveFyulsJKSIIUuXl/VW7D
-	 TaBGsvnds/InxFSuxi+PGs3OHhjNzVncxWYwSj2F6oI8Fy7tdBAGT2dOcOScOaqSpukhi
-	 nUgapSZlGXY15WBgI/WUzfQHL2IbI2x4J+8K56AyA1taokpdTenYsbrMsLFcC4SYNVpQU
-	 EglBrImS/D4kqY5ZJfIXdDhhI/7Zx4OhW12x0Hlx5MNf7dlYa976fX3Tol6/YvoSUVw==
+	t=1795940506;
+	b=z9fJ72vVlQivYGzeOW8JN9EtmOWj1UcLA7WzaA8ewjo9ZXDB8Pfleyltcq5k8xUhmCsC
+	 WdNzWaVu3L81K4AMk68uiHV/QKZxwzBkmy/X4bb4L8qauDZO7AsatQpfWauOWIjmILicv
+	 +rxpUFiW5gEK0o/IvHW2ER29n8WMMYRt2L0/T8OFg0Aeqrs9Z1v5vvgGOjDvXOlVGXdX2
+	 AXNUFYahYMJhutsFHkX6h/eI/8427hIyHszhdKwNsrYpfzHSVD8Udp+zK4jiR4err20mB
+	 wIXRhVMUftvunqz1NTsQ1YJG19iMcyUCKTzEbfEUFupOu67+hVHRlWYQX3KwS60LnIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795822840;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=yf/x4wJo2R5yVwi2QYSBdfjG3cB6QvIsoaV4cs+Sr8k=;
-	b=SvcFZPy9MnRv8nEC72rRfTpMvG9jnCDxQl5CpXwbLGxCdTQHxmCzEQldxibSjuSep1f6
-	 HR5ZUCrNv9Kl695f9M0MeAAlABZxmpueS45WMTLpt1wiXodvGPiwATL7i6fU71UfU7FOX
-	 w6kdQ6R7Ui62/fYFJsPlOXZui3xlptRNINoIx/IugvyIWyzoqrN2d0/tueKNPy+35pdHG
-	 KU60JK8Or1M5ZRkERq41Xbc0aLTUBqdakjRP434oKiaq6P5IGRlwB5dUjT4WOYZ3p2K+l
-	 qncqQJcgp3uCgqRFfbwmg9qnkidCDUw0mV0f8NMTQWRbcUyjGssoNQy9tu+RwFzEqFw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795940506;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=V8EbwZyTls8Oi9/yykS5nOHHNk3Sp2h3czeoVYCOr+k=;
+	b=aHRqzQOEWTx8CLoiFpLJt21RddZtRdXnzD97JlZbyWN077n1YEZw8/GWHbn1AEeFFtIP
+	 GAY/4a5XX0abX0pd2WB/CrBOl0ZLKTeSvHEhrdPbP5AFuvmWki83N3I32Vduzy8/YjZtC
+	 3AMe3V+8MXiEMg0sWWujFYswrI0lZbmazKTfjHZu4lZQeZKHr4u2k+gVjO6xOO/atbDuQ
+	 YYAmxIznUYSTpnVRuK1WBhnL6jrHXTP2IGzKh2oz0xV6ZRGWjRwQsDOOggoR2qkHMI03Z
+	 bFS8CUNd40zaAE1+/Y2dHBxhkSDk4BzsoUbgTzfbtUapnq143oM53O5vF2qwy4lZkNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=alien8.de;
-	spf=pass smtp.mailfrom=alien8.de;
-	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=lQlUd0wl;
-	arc=none smtp.remote-ip=65.109.113.108
-Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nvc5i809;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C028606A31C;
-	Fri, 27 Nov 2026 23:40:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C028606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B110606A31C;
+	Sun, 29 Nov 2026 08:21:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=lQlUd0wl
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 185C640E01E1;
-	Fri, 27 Nov 2026 23:40:38 +0000 (UTC)
-X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
-Received: from mail.alien8.de ([127.0.0.1])
-	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
-	with ESMTP id XR1ociVqygF6; Fri, 27 Nov 2026 23:40:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
-	t=1795822834; bh=yf/x4wJo2R5yVwi2QYSBdfjG3cB6QvIsoaV4cs+Sr8k=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=lQlUd0wldEFAcSxOUX7U4OIGMrjOtxe23TFgefzTJLAVokYk1Q6CLXaqTKGrrkwy1
-	 PRGRv0Bf25wNt82UT/XmE2fVyk58YBcSqUK2IcgrLXLo05I0e9EuY0Xty3uYfmRjkS
-	 ZslE18vl+jrMC94XNKm6B3eqTLc+eMdLPGuc77iduZYbfDIx725hY1JP0nBo/EpCry
-	 a5iwYqaKXdG8Xml+FqyABG//4Ksl+w4D7e+UHXLavFUaDGbqPOE8DmiOZrSmN2ELtV
-	 rkJ+TE4x4OyW8/SRUTOqLoy6R1CO5O0ITu9hYsOCNgI1NS7YuA25/BtotVOSM5EWbh
-	 i/MacpO3khdiD0cYaL8i8dQXO0+tujmzjNwtZRtO0sgsSCpuisRzpyqDF0JzHgKqXa
-	 y3LHb9K1BOG89cRLJeIgEzcrPpOqlazV7j5+OxR0WyAWUrCdxJw1/shFGY/NZcfKiK
-	 Hy8ghWzOczEAVj0nH2zpK3N8uejOHY+r3wB07swKNHiaJ/SJtk4aBZtVSNpuD+6CwY
-	 CXD7OVSt6b8zXrC8P3S34MgQxC43Fzn1OL3EG0vW8L4MKWAFAh2R3VTVaS1Pnm8+yC
-	 OnK7yMqc2RaL/4pJpJ7aeU60Z57gOGj6kTW/kx0h3Byb2L7ohJ3iXZOQSODduyZNWL
-	 KJZMPENLdg0yI+LDdGCdFPc0=
-Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::2b])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
-	(No client certificate requested)
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id BCF1540E00C2;
-	Fri, 27 Nov 2026 23:40:27 +0000 (UTC)
-Date: Fri, 27 Nov 2026 15:40:24 -0800
-From: Borislav Petkov <bp@alien8.de>
-To: Qunqin Zhao <zhaoqunqin@163.com>
-Cc: tony.luck@intel.com, linux-edac@vger.kernel.org, chenhuacai@kernel.org,
-	zhaoqunqin@loongson.cn, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v8 0/4] EDAC/loongson: Improvements for Loongson EDAC
- driver
-Message-ID: <20261127234024.GSawoU6ISvM4Sz9vl2@fat_crate.local>
-References: <20261118030330.25779-1-zhaoqunqin@163.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nvc5i809
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C54211F00896;
+	Sun, 29 Nov 2026 08:21:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795940506;
+	bh=V8EbwZyTls8Oi9/yykS5nOHHNk3Sp2h3czeoVYCOr+k=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=nvc5i809L/0duZSJdcLu61GpB8mwq+OGlMCtV6MJoWF50brNLsDSgdZoPfxwXGkSI
+	 e3OBCpKwPUjH0+2HDrm5dSMaCB3360tCv3VMWdlr+Nks1IG4Eo4OgcKE/zsqOiR1E9
+	 Ta6MRj5cvrMxEulv7a+ZxPyXm2wmNphECbkDBJEIfkBcz7caprL3F4MZAEp7xiV0yP
+	 tyC/C9V7wVu17xnGbk1jzxNqFF6oj5BXcJe6DIawN+KTK5o00YblAJYw50w6KT0Uc9
+	 Ezl1mQQ7Bv6yQcCmcy8MOxowpF79T5/546s61QBJ+SJ7wqEsn2H57MCNPDxh/tcG0C
+	 gCix4qM0seccw==
+Message-ID: <ff2d08c5-a39a-436f-b079-85e1f918f84e@kernel.org>
+Date: Sun, 29 Nov 2026 09:21:39 +0100
 X-Mailing-List: linux-edac@vger.kernel.org
 List-Id: <linux-edac.vger.kernel.org>
 List-Post: <mailto:linux-edac@vger.kernel.org>
@@ -78,126 +51,86 @@ List-Unsubscribe: <mailto:linux-edac+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-edac+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261118030330.25779-1-zhaoqunqin@163.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 1/3] dt-bindings: edac: Add Xilinx XilSEM
+To: "Veggalam, Rama Devi" <rama.devi.veggalam@amd.com>
+Cc: "bp@alien8.de" <bp@alien8.de>, "tony.luck@intel.com"
+ <tony.luck@intel.com>, "Simek, Michal" <michal.simek@amd.com>,
+ "robh@kernel.org" <robh@kernel.org>, "krzk+dt@kernel.org"
+ <krzk+dt@kernel.org>, "conor+dt@kernel.org" <conor+dt@kernel.org>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+ "linux-edac@vger.kernel.org" <linux-edac@vger.kernel.org>,
+ "devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
+ "james.morse@arm.com" <james.morse@arm.com>,
+ "mchehab@kernel.org" <mchehab@kernel.org>, "rric@kernel.org"
+ <rric@kernel.org>, "git (AMD-Xilinx)" <git@amd.com>
+References: <1795313124-2138932-1-git-send-email-rama.devi.veggalam@amd.com>
+ <1795313124-2138932-2-git-send-email-rama.devi.veggalam@amd.com>
+ <20261122-devout-ant-of-tact-31896b@quoll>
+ <SJ2PR12MB81365438AEB5464EF8D2B9E4CE412@SJ2PR12MB8136.namprd12.prod.outlook.com>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <SJ2PR12MB81365438AEB5464EF8D2B9E4CE412@SJ2PR12MB8136.namprd12.prod.outlook.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Wed, Nov 18, 2026 at 11:03:26AM +0800, Qunqin Zhao wrote:
-> From: Qunqin Zhao <zhaoqunqin@loongson.cn>
-> 
-> This series contains four patches for the Loongson EDAC driver.
+On 27/11/2026 08:01, Veggalam, Rama Devi wrote:
+>> Odd, you need to explain the reasons for deviating from the rules.
+> [Rama]: The node describes the XilSEM region in the PLM
+> run-time configuration area, which has the same register layout on
+> Versal and Versal NET. The only difference, the firmware event IDs, is
+> selected by the driver at run time, not from the devicetree.
+> So, I used one compatible. If you prefer SoC-specific compatibles, I can use
+> xlnx,versal-xilsem and xlnx,versal-net-xilsem. Please suggest.
+> I will add these in the next version.
+>>
 
-Also below.
+The rule is SoC specific compatibles, see writing bindings. If you want
+to deviate from the rule, you need proper reason. Lack of difference in
+interface is not really a reason or at least feels heavily incomplete one.
 
-I've pushed what I have to:
-
-https://git.kernel.org/pub/scm/linux/kernel/git/bp/bp.git/log/?h=edac-drivers-loongson
-
-You can base your patch 4 ontop.
-
-Thx.
-
-From: "Borislav Petkov (AMD)" <bp@alien8.de>
-Date: Fri, 27 Nov 2026 15:29:30 -0800
-Subject: [PATCH] EDAC/loongson: Do some more cleanups
-
-- Zap more unnecessary prefixing
-- Fixup module name string
-- Other smaller cleanups
-
-No functional changes.
-
-Signed-off-by: Borislav Petkov (AMD) <bp@alien8.de>
----
- drivers/edac/loongson_edac.c | 25 ++++++++++++-------------
- 1 file changed, 12 insertions(+), 13 deletions(-)
-
-diff --git a/drivers/edac/loongson_edac.c b/drivers/edac/loongson_edac.c
-index 250eba136655..05b95b71233e 100644
---- a/drivers/edac/loongson_edac.c
-+++ b/drivers/edac/loongson_edac.c
-@@ -47,7 +47,7 @@ static int read_ecc(struct mem_ctl_info *mci)
- 	return cs;
- }
- 
--static void loongson_check(struct mem_ctl_info *mci)
-+static void check_for_errors(struct mem_ctl_info *mci)
- {
- 	struct loongson_pvt *pvt = mci->pvt_info;
- 	char other_detail[64] = {0};
-@@ -121,7 +121,7 @@ static void pvt_init(struct mem_ctl_info *mci, void __iomem *vbase, u32 mcs_per_
- 	pvt->mcs_per_node = mcs_per_node;
- }
- 
--static int loongson_probe(struct platform_device *pdev)
-+static int driver_probe(struct platform_device *pdev)
- {
- 	struct device *dev = &pdev->dev;
- 	struct edac_mc_layer layers[2];
-@@ -140,21 +140,20 @@ static int loongson_probe(struct platform_device *pdev)
- 	layers[1].type = EDAC_MC_LAYER_SLOT;
- 	layers[1].size = 1;
- 	layers[1].is_virt_csrow = true;
--	mci = edac_mc_alloc(0, ARRAY_SIZE(layers), layers,
--			    sizeof(struct loongson_pvt));
--	if (mci == NULL)
-+	mci = edac_mc_alloc(0, ARRAY_SIZE(layers), layers, sizeof(struct loongson_pvt));
-+	if (!mci)
- 		return -ENOMEM;
- 
- 	mci->mtype_cap = MEM_FLAG_RDDR4;
- 	mci->edac_ctl_cap = EDAC_FLAG_NONE;
- 	mci->edac_cap = EDAC_FLAG_NONE;
--	mci->mod_name = "loongson_edac.c";
-+	mci->mod_name = "loongson_edac";
- 	mci->ctl_name = "loongson_edac_ctl";
- 	mci->dev_name = "loongson_edac_dev";
- 	mci->ctl_page_to_phys = NULL;
- 	mci->pdev = &pdev->dev;
- 	mci->error_desc.grain = 8;
--	mci->edac_check = loongson_check;
-+	mci->edac_check = check_for_errors;
- 
- 	if (device_property_read_u32(dev, "mc-idx", &mci->mc_idx))
- 		mci->mc_idx = edac_device_alloc_index() | MC_IDX_INVALID;
-@@ -176,7 +175,7 @@ static int loongson_probe(struct platform_device *pdev)
- 	return 0;
- }
- 
--static void loongson_remove(struct platform_device *pdev)
-+static void driver_remove(struct platform_device *pdev)
- {
- 	struct mem_ctl_info *mci = edac_mc_del_mc(&pdev->dev);
- 
-@@ -184,18 +183,18 @@ static void loongson_remove(struct platform_device *pdev)
- 		edac_mc_free(mci);
- }
- 
--static const struct acpi_device_id loongson_acpi_match[] = {
-+static const struct acpi_device_id acpi_match_table[] = {
- 	{ .id = "LOON0010" },
- 	{ }
- };
--MODULE_DEVICE_TABLE(acpi, loongson_acpi_match);
-+MODULE_DEVICE_TABLE(acpi, acpi_match_table);
- 
- static struct platform_driver loongson_driver = {
--	.probe		= loongson_probe,
--	.remove		= loongson_remove,
-+	.probe		= driver_probe,
-+	.remove		= driver_remove,
- 	.driver		= {
- 		.name	= "loongson-mc-edac",
--		.acpi_match_table = loongson_acpi_match,
-+		.acpi_match_table = acpi_match_table,
- 	},
- };
- module_platform_driver(loongson_driver);
--- 
-2.53.0
-
--- 
-Regards/Gruss,
-    Boris.
-
-https://people.kernel.org/tglx/notes-about-netiquette
+Best regards,
+Krzysztof
