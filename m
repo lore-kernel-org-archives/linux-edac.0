@@ -1,61 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.20.114.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796022481;
-	b=ubcifWA+FbMouCP9acb4jHIQDLtHDsIf1BGQZY5OPTVo9aqiOoC+aln8NMLzAgyyM12d
-	 VEt41aHsyZyDm69eJAtUZ6pLfHdVj98G9aJZTzRwFynkhmijVtKCLKyOEy4HDV/GTczc7
-	 lQ1iS8pZt0kgU4ds4qTExrZcmHLDm4gwPQW5XAUQkqdVpSF8N1oiUZ75IbS5jEjpnvgkT
-	 8Bp7vmZnG/TezjUYXgDcMwdph8tKbiVzHDXpRoldpFEul/MWe+nPYhHZBux4tpT8T3AR7
-	 HoK+x6yrP4Y+j5pgMwqxtY8zwxQuLglwlj0MySmpIRsSoJDDxKUBbFsErVyiXlC3QYA==
+	t=1796023496;
+	b=CbfT25K1KK/NiXBG6n+zAY8sfOnLueIBULXpO5iBtljD2j+tlZPEu3bLPpFBpxBW5QK+
+	 sxn8pYR9XKgzrJePSMOuK/d5EdgEDdebCOCkB2hl5jGez/poQt9Svz1txNt/QcXxZcFHb
+	 KjuXVLczfgtgNP6ZEnI1SX6y2zQDXSdqDcZjuLVwgENS8bp0qXPspFoMwfTpG01E/tfPR
+	 zAuPiBzrnSwqdFAbcICvVc1OXO32v88/plhYarYCaUzcIXIrQrxQi5hjJLfLICGm4cyy1
+	 t/h0MY+VZCHigNcLh1c3zv6Z1Yi8rUzQrafdu8CPsZj7YjSkPGNEzjS2QYThlNc8+xw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796022481;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=Og6xLPYaYmUoun4YDFcjOvTKt0nPQj0gvAXMVDD27dQ=;
-	b=1n9R/ow14A320v9YgohRZet3jLdn2ahPgg/SInfgcgHkmhIbMy7ueW1tjO8ST8ZrOqgP
-	 EY33H2xwwiEQEZVJgeN4vcJlliS3uSVnYQvNUFvDme8Vx5fsNMvd0mAZUNxhg6EzK5nJ0
-	 +pok50xm+5roQFlY5IQL4cWNZ4N0eUGfzrcVWgVG9lULjyN+S6r2+tEHfdJ12oYvs4w6O
-	 xKTVVgaQ2oRKEXXd5oQ8/yytxprrSIMiBZ1yFuqc4on/RuPsPKnuXPFjioXwnFHD90Y/w
-	 E/ChFGlxtXmTPVruCPmLPAOcrjvsuzDybtyq2Hp0GWnw9tFeu0Q8SDhuUacibVXeljw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796023496;
+	h=DMARC-Filter:Received:Received:From:Subject:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:CC:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=VmmSuSVYJSeh4adKz2fzzTEMgHZr9AJj3Ft+2doK8/Q=;
+	b=0H+n2ewEepPRjJZftIHPAi/1x70FZQZbzGjW07QMkDNYHbDQ5/WrwOylbFDYghANhFX5
+	 nnx/4vXaGoXS6fcxEVBrq6Gs/c/1v99O5yPMMr/oRcTCylDQOn+DVYimxauQDYgg8LKAU
+	 QeZchIuTWbP58A3RNQ1gaYYw71kjIzekGWzsp0Q2EPI6odUU5z6XXxYCqwd7uZW0TzjTj
+	 ma5Y08H2fOZewQs9y9JxP1yP39Rw5e+9FixsZn5CBUQAE0ALS7Fj7PGTZ581ggVSLUYXp
+	 cuZKFGSH/nupV8Y8EUYhlHd0OTG2h44ZPCLQ+S1yVSS8bJG1YJhZGx+31REZ4bmGCCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=DBBDJlso;
-	arc=none smtp.remote-ip=117.135.210.2
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=aspeedtech.com;
+	spf=pass smtp.mailfrom=aspeedtech.com;
+	arc=none smtp.remote-ip=211.20.114.72
+Received: from twmbx01.aspeedtech.com (mail.aspeedtech.com [211.20.114.72])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE903606A32C;
-	Mon, 30 Nov 2026 07:07:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE903606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=DBBDJlso
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=Og
-	6xLPYaYmUoun4YDFcjOvTKt0nPQj0gvAXMVDD27dQ=; b=DBBDJlsoFPGZd1Ucst
-	ttht3m5cmXiSZGsh1nk0dwhhn2GikHykS0j/73/OmA4h6Z0GoaA4OOvoG68c/bMi
-	HVOY4BhJyxOz1YrgHv7G4ITM4o6PGfuF557UdL0AsXbIBCYhkjQchFwL4kK4skaS
-	uK6uBi4bkk/QnH2LIlRR/NHVg=
-Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id _____wD3H_WeIA1rMrLCLQ--.18464S2;
-	Mon, 30 Nov 2026 15:07:11 +0800 (CST)
-From: Qunqin Zhao <zhaoqunqin@163.com>
-To: bp@alien8.de
-Cc: tony.luck@intel.com,
-	linux-edac@vger.kernel.org,
-	chenhuacai@kernel.org,
-	zhaoqunqin@loongson.cn,
-	linux-kernel@vger.kernel.org,
-	Wu sheng <wusheng@loongson.cn>,
-	Wang Jinwei <wangjinwei@loongson.cn>,
-	Huacai Chen <chenhuacai@loongson.cn>
-Subject: [PATCH v9] EDAC/loongson: Add CS4-7 timeout filter for cross-node access
-Date: Mon, 30 Nov 2026 15:06:57 +0800
-Message-Id: <20261130070657.22498-1-zhaoqunqin@163.com>
-X-Mailer: git-send-email 2.20.1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E048606A31C;
+	Mon, 30 Nov 2026 07:24:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E048606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=aspeedtech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=aspeedtech.com
+Received: from TWMBX01.aspeed.com (192.168.0.62) by TWMBX01.aspeed.com
+ (192.168.0.62) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.1748.39; Mon, 30 Nov
+ 2026 15:24:46 +0800
+Received: from [127.0.1.1] (192.168.10.13) by TWMBX01.aspeed.com
+ (192.168.0.62) with Microsoft SMTP Server id 15.2.1748.39 via Frontend
+ Transport; Mon, 30 Nov 2026 15:24:46 +0800
+From: Ryan Chen <ryan_chen@aspeedtech.com>
+Subject: [PATCH v7 00/10] Add Aspeed AST2700 SDRAM EDAC support
+Date: Mon, 30 Nov 2026 15:24:27 +0800
+Message-ID: <20261130-edac-v7-0-3aaf6d243f07@aspeedtech.com>
 X-Mailing-List: linux-edac@vger.kernel.org
 List-Id: <linux-edac.vger.kernel.org>
 List-Post: <mailto:linux-edac@vger.kernel.org>
@@ -65,129 +49,163 @@ List-Unsubscribe: <mailto:linux-edac+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-edac+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3H_WeIA1rMrLCLQ--.18464S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxZFy7GFyxKFy5ur48XFWDJwb_yoWrGFyxpr
-	W5C3y5trW8Krn29w1ktrWUZas8urZYqFZrWrZ3Aw4SgrnIv34DZryY9r42vFn8Ca4FkF1D
-	Xw18Krs7Ca1UAaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jbvtAUUUUU=
-X-CM-SenderInfo: 52kd01pxqtx0i6rwjhhfrp/xtbC7h9NjGsNIJ8UpAAA3Z
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAKskDWsC/23NTW7CMBCG4asgr3Flj/+76j2qLhzPmHgBQTGKW
+ qHcvQ6kBYksv5Gf11dWaSxU2fvuykaaSi3DqQ2337HUx9OBeMG2GQiwwoLhhDFxT8EKEkAuO9a
+ enkfK5fuW+fxquy/1Mow/t+okl+s94CXcA5PkggsVAhBShOA+Yj0T4YVS/5aGI1sqEzxJ0KuEJ
+ pNH33U2KOPtplQPGaRdpWoSFAVCyB3msCn1k1RilXr5E8iAzYrQbUvzL6UQbpWmSZOUzMlg1il
+ vSvuQUv5J22SE6LTrQiu8ynmefwH3/FtTvwEAAA==
+X-Change-ID: 20260625-edac-8e960e02e7f7
+To: Stefan Schaeckeler <sschaeck@cisco.com>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+	Joel Stanley <joel@jms.id.au>, Andrew Jeffery <andrew@codeconstruct.com.au>,
+	Borislav Petkov <bp@alien8.de>, Tony Luck <tony.luck@intel.com>, Billy Tsai
+	<billy_tsai@aspeedtech.com>
+CC: <devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
+	<linux-aspeed@lists.ozlabs.org>, <linux-kernel@vger.kernel.org>,
+	<linux-edac@vger.kernel.org>, Ryan Chen <ryan_chen@aspeedtech.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796023486; l=6752;
+ i=ryan_chen@aspeedtech.com; s=20251126; h=from:subject:message-id;
+ bh=MS/3asCk6/vYmiTQJazJ0B6bBGehIZYfvnpbkv3VUJA=;
+ b=8SVH4kTmQgx90iiMnOw7p8evng8RI2NeqyxTnooIaMI3RksURckL0/BLAH9HbkeY8+mH2gtgO
+ cOiwcr71RkVBSBrl1SwEVAgmQFhKuiZYb2RmFIQ9scNyn/aN9GGrwgg
+X-Developer-Key: i=ryan_chen@aspeedtech.com; a=ed25519;
+ pk=Xe73xY6tcnkuRjjbVAB/oU30KdB3FvG4nuJuILj7ZVc=
 
-From: Qunqin Zhao <zhaoqunqin@loongson.cn>
+Add ECC error reporting for the Aspeed AST2700 to the aspeed_edac
+driver.
 
-On Loongson 3C6000 multi-node systems, when the EDAC driver running
-on one node accesses the memory controller registers of another node,
-the read operation may timeout and return random values. This causes
-false CE error reports because the random values in CS0-3 (low 32 bits)
-are misinterpreted as valid ECC error counts.
+The AST2700 memory controller reports ECC errors much like the older
+Aspeed chips, but its registers are laid out differently, it has
+separate registers to read, clear and mask its interrupts, and it uses
+DDR4 or DDR5 memory.
 
-Co-developed-by: Wu sheng <wusheng@loongson.cn>
-Signed-off-by: Wu sheng <wusheng@loongson.cn>
-Co-developed-by: Wang Jinwei <wangjinwei@loongson.cn>
-Signed-off-by: Wang Jinwei <wangjinwei@loongson.cn>
-Signed-off-by: Qunqin Zhao <zhaoqunqin@loongson.cn>
-Reviewed-by: Huacai Chen <chenhuacai@loongson.cn>
+This series is based on the edac-drivers-aspeed branch of
+git://git.kernel.org/pub/scm/linux/kernel/git/bp/bp.git, which already
+has v5 patches 1-5.
+
+Patches 1-3 prepare the driver: they drop the global variables and the
+regmap, and put the differences between chips in a table. Patch 4 stops
+unlocking the interrupt control register on the AST2600, which doesn't
+need it. Patches 5-8 prepare for the way the AST2700 handles interrupts
+and reports error addresses. Patch 9 adds the AST2700. Patch 10 is
+Stefan's step-down patch, changed to keep the entry with me as its
+reviewer.
+
+Claude, an AI coding assistant, was used in developing patches 1-9. It
+drafted parts of the code and of the commit messages. I reviewed every
+change and tested the series on AST2600 and AST2700 hardware; the
+results are below the --- line in patches 4 and 9.
+
+Signed-off-by: Ryan Chen <ryan_chen@aspeedtech.com>
 ---
-v9:
-  - Rebase onto latest edac-drivers-loongson
-  - Drop text explaining what the patch does in the commit message
-  - Fix SoB chains
-  - Reorder the variable declarations in probe()
-v8:
-  - Fix Signed-off-by name format.
-  - edac_mc_printk --> edac_dbg.
-  - Remove a duplicate semicolon.
-v4:
-  - int valid_cs_bits; -> u32 valid_cs_bits;
-v2:
- - Assign valid_cs_bits before calling read_ecc() in pvt_init() to
-    prevent using uninitialized data when establishing the baseline
-    error count
-  - Add bounds check for valid_cs_bits < 64 to guard against undefined
-    behavior when shifting a 64-bit value by 64 bits
-  - Rename device property valid_cs_bits -> valid-cs-bits to match
-    standard DT/ACPI _DSD hyphen convention
+Changes in v7:
+- Split the three driver patches of v6 into nine, one change each.
+- Patch 4 is new: v6 changed the AST2600 unlock as part of the chip
+  table patch.
+- Patch 8 is new: v6 disabled the interrupts before requesting the
+  line as part of the chip table and AST2700 patches.
+- Rewrite the commit messages in plain English and give only the
+  reason for each change.
+- Move test results out of the commit messages to below the --- line.
+- Drop the aspeed_ prefix from the static functions. aspeed_probe() and
+  aspeed_remove() keep theirs, like the probe and remove functions of
+  the other EDAC drivers.
+- Link to v6: https://lore.kernel.org/r/20261117-edac-v6-0-a2a747b95c3f@aspeedtech.com
 
- drivers/edac/loongson_edac.c | 26 +++++++++++++++++++++-----
- 1 file changed, 21 insertions(+), 5 deletions(-)
+Changes in v6:
+- Rebase onto the edac-drivers-aspeed branch of bp.git and drop the five
+  v5 patches applied there (v5 patches 1-5). v5 patches 6-9 are now
+  patches 1-4.
+- Patch 1: use a spinlock_t rather than a raw_spinlock_t for the
+  register lock, as regmap did; the interrupt handler is not
+  IRQF_NO_THREAD. Patches 2 and 3 follow.
+- Patch 1: drop the __guarded_by() annotations and the context analysis
+  opt-in, and assign the register base in probe without taking the
+  lock, so aspeed_probe() no longer mixes scoped_guard() with goto
+  unwinding.
+- Link to v5: https://lore.kernel.org/r/20261007-edac-v5-0-5c31fc5df4cf@aspeedtech.com
 
-diff --git a/drivers/edac/loongson_edac.c b/drivers/edac/loongson_edac.c
-index 05b95b712..c297c222b 100644
---- a/drivers/edac/loongson_edac.c
-+++ b/drivers/edac/loongson_edac.c
-@@ -29,6 +29,7 @@ struct loongson_pvt {
- 	 */
- 	int last_ce_count;
- 	u32 mcs_per_node;
-+	u32 valid_cs_bits;
- };
- 
- static int read_ecc(struct mem_ctl_info *mci)
-@@ -38,11 +39,21 @@ static int read_ecc(struct mem_ctl_info *mci)
- 	int cs;
- 
- 	ecc = readq(pvt->ecc_base + ECC_CS_COUNT_REG);
--	/* cs0 -- cs3 */
-+	/* Discard the read value if any invalid bit is set to 1 */
-+	if (pvt->valid_cs_bits < 64 && (ecc >> pvt->valid_cs_bits)) {
-+		edac_dbg(2, "ECC read invalid, skip: 0x%llx\n", ecc);
-+		return pvt->last_ce_count;
-+	}
-+
-+	/* cs0 -- cs7 */
- 	cs = ecc & 0xff;
- 	cs += (ecc >> 8) & 0xff;
- 	cs += (ecc >> 16) & 0xff;
- 	cs += (ecc >> 24) & 0xff;
-+	cs += (ecc >> 32) & 0xff;
-+	cs += (ecc >> 40) & 0xff;
-+	cs += (ecc >> 48) & 0xff;
-+	cs += (ecc >> 56) & 0xff;
- 
- 	return cs;
- }
-@@ -112,22 +123,24 @@ static void dimm_config_init(struct mem_ctl_info *mci)
- 	dimm->grain = 8;
- }
- 
--static void pvt_init(struct mem_ctl_info *mci, void __iomem *vbase, u32 mcs_per_node)
-+static void pvt_init(struct mem_ctl_info *mci, void __iomem *vbase,
-+		     u32 mcs_per_node, u32 valid_cs_bits)
- {
- 	struct loongson_pvt *pvt = mci->pvt_info;
- 
- 	pvt->ecc_base = vbase;
--	pvt->last_ce_count = read_ecc(mci);
- 	pvt->mcs_per_node = mcs_per_node;
-+	pvt->valid_cs_bits = valid_cs_bits;
-+	pvt->last_ce_count = read_ecc(mci);
- }
- 
- static int driver_probe(struct platform_device *pdev)
- {
- 	struct device *dev = &pdev->dev;
-+	u32 mcs_per_node, valid_cs_bits;
- 	struct edac_mc_layer layers[2];
- 	struct mem_ctl_info *mci;
- 	void __iomem *vbase;
--	u32 mcs_per_node;
- 	int ret;
- 
- 	vbase = devm_platform_ioremap_resource(pdev, 0);
-@@ -161,7 +174,10 @@ static int driver_probe(struct platform_device *pdev)
- 	if (device_property_read_u32(dev, "mcs-per-node", &mcs_per_node) || !mcs_per_node)
- 		mcs_per_node = 4;
- 
--	pvt_init(mci, vbase, mcs_per_node);
-+	if (device_property_read_u32(dev, "valid-cs-bits", &valid_cs_bits))
-+		valid_cs_bits = 32;
-+
-+	pvt_init(mci, vbase, mcs_per_node, valid_cs_bits);
- 	dimm_config_init(mci);
- 
- 	ret = edac_mc_add_mc(mci);
+Changes in v5:
+- v5 patch 2: register the ECC interrupt with request_irq() instead of
+  devm_request_irq() followed by an explicit free, and keep the
+  interrupt number alongside the driver's other state so
+  aspeed_remove() does not have to call platform_get_irq() again.
+- Link to v4: https://lore.kernel.org/r/20260930-edac-v4-0-c2e526f3ed79@aspeedtech.com
 
-base-commit: 82083da8b2c043972da075d7a5099e098f2991e3
+Changes in v4:
+- Put the bug fixes first: the two fixes became v4 patches 1 and 2, the
+  cleanups v4 patches 3 and 4, and the bindings patch moved to v4
+  patch 5 ahead of the AST2700 work.
+- Explain in v4 patch 1 where the grain value comes from, rather than
+  the warning it silences.
+- Drop the Cc: stable tags from the two fixes. Neither meets the bar in
+  Documentation/process/stable-kernel-rules.rst; the Fixes: tags stay.
+- Merge Stefan's step-down patch into v4 patch 9 (now patch 4),
+  keeping the MAINTAINERS entry alive with a reviewer instead of
+  removing it.
+- Link to v3: https://lore.kernel.org/r/20260916-edac-v3-0-23e9ed2fbdf9@aspeedtech.com
+
+Changes in v3:
+- Establish the AST2700 interrupt mask in the driver rather than
+  deriving it from the register's contents: ast2700_set_irq() now
+  writes the mask outright, masking every source and unmasking only
+  the ECC ones, and the mask is established before the interrupt is
+  requested.
+- New patch: add myself as a reviewer for the driver in MAINTAINERS.
+- Tested on an AST2600 with CONFIG_PROVE_LOCKING=y; injected correctable
+  errors are reported from the interrupt handler with no lockdep reports.
+- Link to v2: https://lore.kernel.org/r/20260824-edac-v2-0-c8d8bb693586@aspeedtech.com
+
+Changes in v2:
+- New patch (v5 patch 2, now applied): free the ECC interrupt before
+  the mem_ctl_info in aspeed_remove(). The interrupt is requested with
+  devm_request_irq() and is only released after .remove() has returned,
+  so edac_mc_free() could free the handler's context while the handler
+  was still running on another CPU.
+- Acquire the register lock with the irqsave variant in init_csrows() and
+  in aspeed_probe(). The interrupt handler takes the same lock in hardirq
+  context.
+- Move the dev_dbg() of the interrupt status register out of the
+  raw_spinlock critical section in the interrupt handler.
+- Opt aspeed_edac.o into context analysis in drivers/edac/Makefile. The
+  check is opt-in per object, so without it the __guarded_by() annotation
+  added by the same patch was never actually verified.
+- Return IRQ_NONE from ast2700_dramc_isr() when no ECC interrupt status
+  bit is set; the handler clears only the ECC bits, so unconditionally
+  claiming the interrupt could livelock the level-triggered line.
+- Tested v2 on both AST2600 and AST2700 by injecting a correctable
+  error with the memory controller's ECC error injection; each is
+  reported as a CE with the expected failure address.
+- Link to v1: https://lore.kernel.org/r/20260812-edac-v1-0-03992edea297@aspeedtech.com
+
+---
+Ryan Chen (9):
+      EDAC/aspeed: Stop keeping driver state in global variables
+      EDAC/aspeed: Replace regmap with direct register access
+      EDAC/aspeed: Put the differences between chips in a table
+      EDAC/aspeed: Don't unlock the interrupt control register on AST2600
+      EDAC/aspeed: Let each chip provide its own interrupt handling
+      EDAC/aspeed: Allow reporting an error without an address
+      EDAC/aspeed: Allow error addresses above 4 GiB
+      EDAC/aspeed: Disable interrupts before requesting the interrupt line
+      EDAC/aspeed: Add AST2700 support
+
+Stefan M Schaeckeler (1):
+      MAINTAINERS: Step down as Aspeed AST2500 EDAC driver maintainer
+
+ CREDITS                                            |   8 +
+ .../bindings/edac/aspeed,ast2400-sdram-edac.yaml   |   2 +-
+ MAINTAINERS                                        |   2 +-
+ drivers/edac/aspeed_edac.c                         | 308 ++++++++++++++-------
+ 4 files changed, 224 insertions(+), 96 deletions(-)
+---
+base-commit: 65d0a904696bae7e99a2c6eef61d4df03bac025f
+change-id: 20260625-edac-8e960e02e7f7
+
+Best regards,
 -- 
-2.47.2
+Ryan Chen <ryan_chen@aspeedtech.com>
 
