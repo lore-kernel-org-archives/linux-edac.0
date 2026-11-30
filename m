@@ -1,45 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.20.114.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796023503;
-	b=iLvSD7hG2xldZhz6vvoib93NgmU7LXBzsQV7GVo3phytTIU2y+iBIiscZutGDFgLJbE2
-	 BhUxovxxZ8SyylRZqsbQ84R/uSEw28ub7JLU02FXU+uGvkDnPIOJnWp6zOPX+YE4FQpou
-	 brgsMnXfAgVABkYp2vINYxTsfhscJKRPLJecClFmuc6noN3nijVHOiLAmheDiD2xrju3j
-	 pv6kYJcQdmvfoa8oPeY9k6SaCiVSV0eUoQjbTLbNwk8rMoITGUklMsRJMrq//LsEDv6dK
-	 9nRIN7jFwNDEIUPX3Du5aKGXexYL/EI5IjSoV/niY0OPVSOG1PoCTLnm5orL/fq22bQ==
+	t=1796041792;
+	b=MLHzQ/QC/ow8w1JEtdEvJNxCQEze0p+jsvzTw/gK7to2005yON0FgC2K0dk5LF07jRsD
+	 wWDI3zD6N2ud1SgOk3MFMN2mBafn1WUce0UCiq1KZ7rVjGwMmssb1ps9Ip/oGGeLDi4Vj
+	 b1ifLqDsV6Lp76IBHCfTWOSc4fTUVVma4dZKu5WWyynHpn8NSwYjzb33bdiQn7zZz+PJ8
+	 h9hxWXVwfr8R7uL4tqWxxXLKllPQqSvu7ZZc+WMXaVPMYMpwJkr5zx+7Naik0f/3PRDxK
+	 A2KXNWK7w//FyD03AAztkvhOEiOUpMQO2GPR2i2HtIIQfSMBcQhzPV6c6shN/8B4PRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796023503;
-	h=DMARC-Filter:Received:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-ID:References:
-	 In-Reply-To:To:CC:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=tCNcpdYzS1h9z75uWV4JWMmPtilPLs2wyFyWlzfH1ro=;
-	b=SNW2eF4iflUlASgN77WK0Jzfbn2K4Va4Tq16ATxwPTh0ZpZ8xDnmulDsMLIb22WwOO0g
-	 s9sh2xsLSDCpuarVLSWqCq3yZHYQc1T5jyy1EZ5zZvp3vOmCXgferjpu2xWEO59buOKny
-	 QhkFtkOThW0b8wP3c4bXU3fLdsTeyw9Jha8wKBIfdxXy7Agvce328RHtgjX88lWm3Qx3E
-	 iLQjrMnPdzHIxvdT2Fc8Db9IH1iUtATFZqG6V9jHbEWe/xIqKDExe9pOfRYIPl2GVnPhc
-	 JxA58dbah+Cb7LvsfrHdg5qtbyXfUUfD5msPb8pO+TG9pxm2eXz4/6URXVFnIAQDgMw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796041792;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=a104owN33FSJigvdIY9sL5NCO7pvpOJzg+0k4OzKY04=;
+	b=wJlxz6jxZEzmhCBrD4BO1mFTidOZZTLBCp5Iixs6G1/q4UropA0cS+8/q47hDjkRl2rB
+	 sf8jSp/dfchQQ0NsGe3t76JhC/vATSAyFuyM8hajb25Vti/WreMkNUS7rrt+UhWxHU+2v
+	 6o43KJpf4kcwsfteKnLbns1GDJhTWVWESklxAVNbbYm7ZC++MHO65oVTF7lUzjWw2Fr47
+	 JZhPtyfPW2r0QVWYtVySbHbJb9arkNZHWC5tgF4pKy8NaDI6NgUBL4g7UVrzs3NqR6Jvr
+	 8MP4qcrcMU/za33zM2NR2yyaBgxBLZDq5CcpXUVumIDzqUdlYm/pZnVhp+ufv2VtCQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=aspeedtech.com;
-	spf=pass smtp.mailfrom=aspeedtech.com;
-	arc=none smtp.remote-ip=211.20.114.72
-Received: from twmbx01.aspeedtech.com (mail.aspeedtech.com [211.20.114.72])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=iEVIc+N6;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=OTcirGW6;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5821606A6A2;
-	Mon, 30 Nov 2026 07:25:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5821606A6A2
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=aspeedtech.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=aspeedtech.com
-Received: from TWMBX01.aspeed.com (192.168.0.62) by TWMBX01.aspeed.com
- (192.168.0.62) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.1748.39; Mon, 30 Nov
- 2026 15:24:47 +0800
-Received: from [127.0.1.1] (192.168.10.13) by TWMBX01.aspeed.com
- (192.168.0.62) with Microsoft SMTP Server id 15.2.1748.39 via Frontend
- Transport; Mon, 30 Nov 2026 15:24:47 +0800
-From: Ryan Chen <ryan_chen@aspeedtech.com>
-Date: Mon, 30 Nov 2026 15:24:37 +0800
-Subject: [PATCH v7 10/10] MAINTAINERS: Step down as Aspeed AST2500 EDAC
- driver maintainer
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E39D606A686
+	for <linux-edac@vger.kernel.org>; Mon, 30 Nov 2026 12:29:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E39D606A686
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=iEVIc+N6;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=OTcirGW6
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AUC5CLZ2955525
+	for <linux-edac@vger.kernel.org>; Mon, 30 Nov 2026 12:29:50 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	a104owN33FSJigvdIY9sL5NCO7pvpOJzg+0k4OzKY04=; b=iEVIc+N6hPG4GjvB
+	CR7grvdtSHje1JzptDFNPdPCOipo9oD5MXf5u5xFXyxzS8rBayAUFOwE4RT8t50F
+	Y3quGShRODPPn6GebIpIovoSAxz6v4mEEvyGKZr8yQYlmAl9TarXl4U5t/MHD3VZ
+	i3OW1d424f41dFzmhFDvJ4uzupOavt2jUd6vYoG0h4Dy81m3esaX1RqERLoOriNg
+	J6QMzU/oFLA+xGUROTHxF1mKBWlJa+ulwh+qn6rg/L/5jv0Yd0py100kzr8X0ihP
+	pRRPxb2RqnT2Zc0u4ABu7EtQXWGfwV54GUiMwgkPc+zTb/bkxdZp/QMPJQnFH6E8
+	++TGtQ==
+Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j98ud82rd-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-edac@vger.kernel.org>; Mon, 30 Nov 2026 12:29:50 +0000 (GMT)
+Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b410059690so2070175a91.0
+        for <linux-edac@vger.kernel.org>; Mon, 30 Nov 2026 04:29:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796041790; x=1796646590; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=a104owN33FSJigvdIY9sL5NCO7pvpOJzg+0k4OzKY04=;
+        b=OTcirGW6ilfs37aJGrhluvB6fGShlZJIB1lXhOwG2gWpPBsUcOIAQqvOAbRZli7RZx
+         qSPQKxRGtctwgXth3XpQrAgkxFj/BVHXMoxUaenGA1hsp2aM5BZ/Y+apJxVaKn/KMyxQ
+         n4dbTGBTIYjv/yX8hIC7k1pUWh0mwZYqAmrjPdBWa75C0G60BCytDHao3FPpT6arxwC+
+         UTQ9phIZwiP5lnfCKj8J8PvodiZqVf/4+kT848DvYSmjFRNCZod7ffb1Q9ECsCwbA3ZO
+         OpJA1yyYBAYIqDe/X3tVyDwOojUkryzYtw6mQN5dpzKji+6UDkFX4E7wB+c9Sw1Tk7Iv
+         ZQiA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796041790; x=1796646590;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=a104owN33FSJigvdIY9sL5NCO7pvpOJzg+0k4OzKY04=;
+        b=cgIgSAXQexuXcc0BDgEXcKoCc7tXMIava8CVZ3WyzVSdhttHzyn5fCqxl5nUj3ptF+
+         gbBRIFZdNoJQnYWuzb/AG8f3kT88k58THl9ySVSVONOKdaEQ9QglURs+ynTHeFfgoPDf
+         ld5bptqj70na+yzO8aIiCfMJi9hkzRyEaCf/q5ZCJanw8eJtb6Pbo448yOl2yGrEg8PC
+         4f3AqR7tdXW5JJ2WbtQ7AVQSBnfxkSQIIu3Igwk83AwHmo5f/1j+5c4V1/fgt049+I9k
+         mBTi5oqq/C5ANUf+S+rh4SKpo79mELRkMiCQ2WKOhYtdQJE1+QdIDovpJRO0PYj97oJJ
+         KPHA==
+X-Forwarded-Encrypted: i=1; AL+hErEyxWEbRlgWDRyRnxCVdYO59igpTC/TCp7rH0JN663F55nxko7FCKVp5HfHiq/X21TMO5cdMxlqOtsu@vger.kernel.org
+X-Gm-Message-State: APuU4Z9xKAk7KAFTC4vI97hqocE0syu/cqgwrGETbJmnrIaiiVWAyHm+
+	JnvnM3Ho3A6lsvlwUUAd8CoJWrzaU1XaFZFG+SMIsXRqAF/FpmPo5VS+DnGJO+G5hJ+MIc5eBKc
+	sCvglwcL42aXqYHEWtkVY8vaFKolQRY0YWTvxoqypGuhE34pbTQYknJM7xuTUvCvU
+X-Gm-Gg: AZFdTZfo/YdTowI81gA1erZRgDYRY+PKuj5djiQv0P4P+hMutevCCpwWNMNXwAyQgg2
+	kAqc+DS4voHGiv+1rqVIGnlgO8/0y96t8MTLPxuLzh8Q6B09NoKwCxCAZnMPYnwKius2Jg5aI3r
+	iajZfdE3HLmH+xzv6Ob6snVPXRhiDhodbvs6sf/zqSWZqW9F30f5DTZMvKghnaxTLTx4fPjl/ei
+	pfGZ8ICt0MROxaJjmd272Hr5JxZ7lHlsCxQ5hKaCYh6l1eL+/W6k77JIvrgkPtmXHEsW3jzhvJy
+	qk0dWxFea2+BG7ZzW6U4s8E6NbhguyXlF02uPX8vIip9YcDxsbxw0h6Ie4U4x13ByrwdDaMXh6i
+	fVPS9Gna+iBzIFe130JOwqBvtKGPw2Nq5qcR2+Uyp4qA0S9kyyljigcWdCUr0DLv3nEJkug3U2n
+	+XbHs/
+X-Received: by 2002:a17:90b:48c9:b0:3b5:4208:81f5 with SMTP id 98e67ed59e1d1-3b542088567mr15390730a91.3.1796041789838;
+        Mon, 30 Nov 2026 04:29:49 -0800 (PST)
+X-Received: by 2002:a17:90b:48c9:b0:3b5:4208:81f5 with SMTP id 98e67ed59e1d1-3b542088567mr15390688a91.3.1796041789350;
+        Mon, 30 Nov 2026 04:29:49 -0800 (PST)
+Received: from [10.217.216.194] ([202.46.22.19])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b41ad92c07sm53237682a91.13.2026.11.30.04.29.42
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 30 Nov 2026 04:29:48 -0800 (PST)
+Message-ID: <1fd73960-577d-4a79-9666-05175997237e@oss.qualcomm.com>
+Date: Mon, 30 Nov 2026 17:59:40 +0530
 X-Mailing-List: linux-edac@vger.kernel.org
 List-Id: <linux-edac.vger.kernel.org>
 List-Post: <mailto:linux-edac@vger.kernel.org>
@@ -49,107 +116,127 @@ List-Unsubscribe: <mailto:linux-edac+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-edac+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-ID: <20261130-edac-v7-10-3aaf6d243f07@aspeedtech.com>
-References: <20261130-edac-v7-0-3aaf6d243f07@aspeedtech.com>
-In-Reply-To: <20261130-edac-v7-0-3aaf6d243f07@aspeedtech.com>
-To: Stefan Schaeckeler <sschaeck@cisco.com>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
-	Joel Stanley <joel@jms.id.au>, Andrew Jeffery <andrew@codeconstruct.com.au>,
-	Borislav Petkov <bp@alien8.de>, Tony Luck <tony.luck@intel.com>, Billy Tsai
-	<billy_tsai@aspeedtech.com>
-CC: <devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
-	<linux-aspeed@lists.ozlabs.org>, <linux-kernel@vger.kernel.org>,
-	<linux-edac@vger.kernel.org>, Ryan Chen <ryan_chen@aspeedtech.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796023486; l=2944;
- i=ryan_chen@aspeedtech.com; s=20251126; h=from:subject:message-id;
- bh=G3PC/QkgRIYDVHFsxEsU/LG3WHjKg5hH8g0SdTPjZw4=;
- b=k2guhq6QGnWRl6/NLzD05N2FNrM7IVk8K4l0flJeDMY7CDvsuRevY9P2lqhGfH7eZe+ZtVksZ
- HTka91z/A38BLHAiTYXwIoiwfYBd0OIajIEKyB3xTsLccCKMGPREVY1
-X-Developer-Key: i=ryan_chen@aspeedtech.com; a=ed25519;
- pk=Xe73xY6tcnkuRjjbVAB/oU30KdB3FvG4nuJuILj7ZVc=
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 2/5] arm64: ras: Add Device Tree frontend
+To: Rob Herring <robh@kernel.org>
+Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Ruidong Tian <tianruidong@linux.alibaba.com>,
+        Tony Luck
+ <tony.luck@intel.com>, Borislav Petkov <bp@alien8.de>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>,
+        Richard Cochran <richardcochran@gmail.com>,
+        Catalin Marinas <catalin.marinas@arm.com>,
+        Will Deacon <will@kernel.org>,
+        Lorenzo Pieralisi <lpieralisi@kernel.org>,
+        "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>,
+        Robin Murphy <robin.murphy@arm.com>,
+        Peter Zijlstra <peterz@infradead.org>,
+        James Morse <james.morse@arm.com>,
+        Sudeep Holla <sudeep.holla@kernel.org>, linux-arm-msm@vger.kernel.org,
+        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+        linux-acpi@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+        linux-edac@vger.kernel.org,
+        Avaneesh Dwivedi <avaneesh.dwivedi@oss.qualcomm.com>
+References: <20261118-aest-devicetree-support-v4-0-936587251e8f@oss.qualcomm.com>
+ <20261118-aest-devicetree-support-v4-2-936587251e8f@oss.qualcomm.com>
+ <20261118192543.GA261024-robh@kernel.org>
+Content-Language: en-US
+From: Umang Chheda <umang.chheda@oss.qualcomm.com>
+In-Reply-To: <20261118192543.GA261024-robh@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA0OSBTYWx0ZWRfXxDlNny4WPmfy
+ qFiNIt65B01EIfDuGoJ30qsKJuUgSNbOEKGY1dNBX+OZ5luI0fr81wmbJ/LypHMKR9LwXtXwRgv
+ CSW5G6Ujel9eXjpEP+mdWv/dNwaPc4U=
+X-Authority-Analysis: v=2.4 cv=edqo7LEH c=1 sm=1 tr=0 ts=6b0d6c3e cx=c_pps
+ a=vVfyC5vLCtgYJKYeQD43oA==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
+ a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
+ a=EUspDBNiAAAA:8 a=-iMsp4SClMSE_NrrK3kA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=rl5im9kqc5Lf4LNbBjHf:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA0OSBTYWx0ZWRfX7/NIEazHzfHc
+ 0A/sHGytt4jjAD2ceUd9P2CA2PwsH74ObLCMJT82x3NxwpetZ0rD2HHv+qc+8UY44uKTryfgB6N
+ 6OzP4XM13z53xyEtEniu/ir2gwBYFYTaddT5TB3B2L6EWrAqDB5apB2nDqA4jwccMNZCO7sjhHO
+ GQv86+6dt42wpnWyqZK5baeepmGxSADCNr8kx94spECEmOdP3B3mPPYHhAqVgWb7DD0znyItLU3
+ Um9ggB9HwAzx0PIGWCpnNO2g2GBXDhsMkZ3jnfyAce9QN7O8DxI73dqSSO3NW4HuodL53/An6pT
+ ju9xRZcFsbbsw1otK837NVU1FhzqbBitOdEdYiEB/P7KbnYoD7+HptpXkaFpr3W2rkugNn3E7io
+ cR6qSYeeVeVvYxvngv2G1QYGmOL6fzvAsVhA5csMo/NxN2/vd1xqHQpWePyBDefW5+usD/taWD9
+ wJyKuOmokDIrJ46tKWA==
+X-Proofpoint-GUID: KOFJBFKJTXB4b_299RcF5HgpOqDJC2O-
+X-Proofpoint-ORIG-GUID: KOFJBFKJTXB4b_299RcF5HgpOqDJC2O-
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-30_03,2026-11-27_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 impostorscore=0 bulkscore=0 lowpriorityscore=0 malwarescore=0
+ phishscore=0 spamscore=0 adultscore=0 suspectscore=0 priorityscore=1501
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300049
 
-From: Stefan M Schaeckeler <sschaeck@cisco.com>
+Hello Rob,
 
-I am stepping down as a maintainer for drivers/edac/aspeed_edac.c and
-Documentation/devicetree/bindings/edac/aspeed,ast2400-sdram-edac.yaml
+On 11/19/2026 12:55 AM, Rob Herring wrote:
+> On Wed, Nov 18, 2026 at 12:48:21AM +0530, Umang Chheda wrote:
+>> Add a Device Tree frontend for the ARM64 RAS driver, allowing it
+>> to be used on platforms without ACPI firmware.
+>>
+>> The error sources defined in DT are registered as arm64_ras platform
+>> devices at boot. The frontend produces the same software fwnode properties
+>> as the ACPI path, so the core driver probes DT and ACPI nodes identically
+>> without any firmware-specific knowledge.
+>>
+>> Signed-off-by: Umang Chheda <umang.chheda@oss.qualcomm.com>
+> 
+> [...]
+> 
+>> +	ret = platform_device_add(pdev);
+>> +	if (ret)
+>> +		goto err_put;
+>> +
+>> +	pr_debug("registered RAS node %pOF as arm64_ras.%d\n", np, pdev->id);
+>> +	return 0;
+>> +
+>> +err_put:
+>> +	platform_device_put(pdev);
+>> +	return ret;
+>> +}
+>> +
+>> +static int __init ras_of_init(void)
+>> +{
+>> +	const struct of_device_id *match;
+>> +	struct device_node *np;
+>> +	int index = 0, ret;
+>> +
+>> +	if (!acpi_disabled)
+>> +		return 0;
+>> +
+>> +	for_each_matching_node_and_match(np, ras_of_match, &match) {
+>> +		u8 node_type = *(const unsigned long *)match->data;
+>> +
+>> +		ret = ras_of_init_one_node(np, node_type, index++);
+> 
+> Why are you rolling your own platform device creation? The DT 
+> infrastructure will create devices for you. And likely you are getting 2 
+> devices for every node because you are not setting flags on the nodes to 
+> prevent that. But setting the flag is not the right thing. Moving all 
+> this code to driver probe is the right thing. That probably means some 
+> refactoring have a common probe function that the DT and ACPI probe 
+> functions can call (assuming there can't just be one common probe).
 
-Move my entry from the MAINTAINERS file to CREDITS to reflect my past
-contributions.
+Thanks for the review. The intent was to reuse the existing ACPI flow,
+but I agree this is not the right DT approach.
 
-[ ryan: keep the EDAC-AST2500 entry and list myself as its reviewer
-  rather than removing it, and take over the binding's maintainers
-  field ]
+I'll rework this to use normal DT device population and refactor the
+common initialization logic so it can be shared between the ACPI and DT
+paths.
+ 
 
-Signed-off-by: Stefan M Schaeckeler <sschaeck@cisco.com>
-Link: https://lore.kernel.org/r/20260920225846.4039017-1-sschaeck@cisco.com
-Acked-by: Rob Herring (Arm) <robh@kernel.org>
-Signed-off-by: Ryan Chen <ryan_chen@aspeedtech.com>
----
-Changes in v5:
-- Also hand over the maintainers field inside the binding, which
-  get_maintainer.pl reads directly for .yaml files.
+> 
+> Rob
 
-Changes in v4:
-- Merge Stefan's step-down patch into this one, keeping the MAINTAINERS
-  entry alive with a reviewer instead of removing it.
-
-Changes in v3:
-- New patch.
----
- CREDITS                                                           | 8 ++++++++
- .../devicetree/bindings/edac/aspeed,ast2400-sdram-edac.yaml       | 2 +-
- MAINTAINERS                                                       | 2 +-
- 3 files changed, 10 insertions(+), 2 deletions(-)
-
-diff --git a/CREDITS b/CREDITS
-index c6c7b173b064..855062c309fe 100644
---- a/CREDITS
-+++ b/CREDITS
-@@ -3696,6 +3696,14 @@ D: I2O kernel layer (config, block, core, pci, net). I2O disk support for LILO
- D: XScale (IOP, IXP) porting and other random ARM bits
- S: Portland, OR
- 
-+N: Stefan Schaeckeler
-+E: sschaeck@cisco.com
-+E: schaecsn@gmx.net
-+D: Author and initial maintainer of the Aspeed AST2500 EDAC driver
-+S: 2253 Anna Dr.
-+S: Santa Clara, CA 95050
-+S: USA
-+
- N: Eric Schenk
- E: Eric.Schenk@dna.lth.se
- D: Random kernel debugging.
-diff --git a/Documentation/devicetree/bindings/edac/aspeed,ast2400-sdram-edac.yaml b/Documentation/devicetree/bindings/edac/aspeed,ast2400-sdram-edac.yaml
-index 685b6815f293..971d4c862fe7 100644
---- a/Documentation/devicetree/bindings/edac/aspeed,ast2400-sdram-edac.yaml
-+++ b/Documentation/devicetree/bindings/edac/aspeed,ast2400-sdram-edac.yaml
-@@ -7,7 +7,7 @@ $schema: http://devicetree.org/meta-schemas/core.yaml#
- title: Aspeed BMC SoC SDRAM EDAC controller
- 
- maintainers:
--  - Stefan Schaeckeler <sschaeck@cisco.com>
-+  - Ryan Chen <ryan_chen@aspeedtech.com>
- 
- description: >
-   The Aspeed BMC SoCs support DDR memory with and without ECC (error
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 93abbb315065..323b2f90536d 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -9607,7 +9607,7 @@ F:	Documentation/devicetree/bindings/memory-controllers/marvell,mvebu-sdram-cont
- F:	drivers/edac/armada_xp_*
- 
- EDAC-AST2500
--M:	Stefan Schaeckeler <sschaeck@cisco.com>
-+R:	Ryan Chen <ryan_chen@aspeedtech.com>
- S:	Supported
- F:	Documentation/devicetree/bindings/edac/aspeed,ast2400-sdram-edac.yaml
- F:	drivers/edac/aspeed_edac.c
-
--- 
-2.34.1
+Thanks,
+Umang
 
