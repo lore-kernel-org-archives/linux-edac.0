@@ -1,78 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796058623;
-	b=jIMtLeIosUJ5e6uxdFV8yEtOQ+Smf8eLyWKsB/zptqlWePYCaiUNhHqYpHvwly9LCOg5
-	 NzZTzqeb8mV/h5ipP/cElb91kYOvOK8QdlP9+bTg+/e3gPG5zomMgGUx5QV/kTvZc040I
-	 436DbyCDog6F+3MYPlYNuBUx1z0/q9TSaw3WOuwAQCqv8noj5myEcWpaGPnnZfGx+pBtT
-	 TnOxfX1HUJrKUJX8QKDsT1ifxgXj5Bpf4m+AN5YsmfQe7DqYHudt+i2snR+ftMjxl+hN6
-	 Fsf3Idqrz3tlzuWAZ1Yg9UMERhAdRhne0Q8xiL4l8/YJBc27dPttV3Wszm6L4bmH9sw==
+	t=1796061867;
+	b=Iw4Ha+uYzb0grcqueNINd0y9BJ8qcsLbR2nAB32LQBHZ1zfkj2GCFmqqa838rQKaaXvi
+	 ZOL9cjnbwMH44js41jPryUP40iAYGJ6G0EYpjTgNvnR2qlPb67sqUPdEpea5Lm3miS7oI
+	 le184qVB7k+/kWsA2wadkbs6yCDMZJCuUUPImjdJfYQrzUNgatZYSL/QPBYpJLpv2Qc2O
+	 0i8L9AY6laHwPyVim/HDJ3kntCdk3OxybBjWs+T4HoPMzvGAf0MjLyRNH6vU9imV/JhU3
+	 kDW6XVskbKay1gsbO8rnbwKz1CMVE7k1t9mduwrs3SzZGm/nj4dfwW9Vs7Xi76am7YA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796058623;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Z9ljZj57dKAhY+i7oqd/TyfFuLV5Irwzsb4Zp433lHc=;
-	b=sQoaabKZbsspaYPFmmsUGMBho5pELKmZs3BiLDgigb+pcPge/OW2rBOO3k4C8zrvx7Lv
-	 oE1FGvqO3gzRjsbBgjUe4BR8xti+p/vYTNc+Vy5yzSOYqrRM/GhND3TwAZL4AYnoYMLwi
-	 5FMRFp3iBt6irdE6XwneQNmDiaUpuuauxRy+dZo7WqWTOlpy1wKX/veZkaBDpV1mrc/6r
-	 UWi4Ulkgw7V4MVy948qqrs39LPN0vak0IqHzRBW/F7ZXAnKlgpc4dvBGaDSuFKfy28UJZ
-	 yrBokDsPUJYaq7vAN208jnr+XIxSXdoQmng7JpTYPaV20hYaefIIP2HXfSnS5y+XNlw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796061867;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:Content-Language:To:Cc:References:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=uIHGlyfpeX2tcPibtJUC9qq7G416tRDbf3FNTh/VZ9Q=;
+	b=cn6dBVkGTm5zwmzVWKTWfKd097Ghty1a4boGgte8AEMZDl64saPwE0PzYsVpg9JD5E0z
+	 a9u32rxuSdcRcbeYyvag+YEWsx9jJkHdewJ36/i0p1LE6MqL5GMFeqToSR5Hyst6suvu1
+	 8rMjx+5/cIvJwUHgqet79EzcIcRlV/rg83cPdB/6pJjGv4KgaK7yU8Nd3cebs2TIZdgXz
+	 JurCJ1lq0+6wjhZZbOtnQX5UUbD9T8cO59R6Be3ZiwdASehfa83jT2v2XkFr8AXhf8BH+
+	 lsabepMNZJcydeHGIkJbc26N7qVXU6W33sUdBfnWKvt/qhIU3Gss1L/4D6r0FNHHkkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=VgfnwebZ;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 86563606A325;
-	Mon, 30 Nov 2026 17:10:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86563606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iTYMu71H;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0374606A331;
+	Mon, 30 Nov 2026 18:04:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=VgfnwebZ
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 045321A32;
-	Mon, 30 Nov 2026 09:10:19 -0800 (PST)
-Received: from e135073.nice.arm.com (e135073.arm.com [10.34.84.51])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 4B0EE3F86F;
-	Mon, 30 Nov 2026 09:10:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796058621; bh=v+wTm6ZUNalZK7gqhzsQLHsfZeeSE6PqJdjlr8irWLQ=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=VgfnwebZ/QABj4CyCoR9Y4KzAcXNJAum9Xh01omTLf9jxx0vJdtVD18RvjtBCRYbW
-	 9Zt1CYgFzmTuUSe0BA/tu5PEwZcq2a6eB6GXAkiFJqGeOyxVRFVlAYhN69ODz6pMVI
-	 nk+YVN+xpRLViUNsaAKYPjCWlmJrS1GmZLk5KS+4=
-From: Pierre Gondois <pierre.gondois@arm.com>
-To: linux-kernel@vger.kernel.org
-Cc: Ashok Raj <ashok.raj@oss.qualcomm.com>,
-	James Morse <james.morse@arm.com>,
-	Mark Brown <broonie@kernel.org>,
-	Pierre Gondois <pierre.gondois@arm.com>,
-	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Len Brown <lenb@kernel.org>,
-	Tony Luck <tony.luck@intel.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Hanjun Guo <guohanjun@huawei.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Shuai Xue <xueshuai@linux.alibaba.com>,
-	Maciej Wieczor-Retman <maciej.wieczor-retman@intel.com>,
-	Pawel Chmielewski <pawel.chmielewski@intel.com>,
-	Dave Jiang <dave.jiang@intel.com>,
-	"Fabio M. De Francesco" <fabio.m.de.francesco@linux.intel.com>,
-	Dan Williams <djbw@kernel.org>,
-	Terry Bowman <terry.bowman@amd.com>,
-	Morduan Zang <zhangdandan@uniontech.com>,
-	Breno Leitao <leitao@debian.org>,
-	linux-acpi@vger.kernel.org,
-	linux-edac@vger.kernel.org,
-	acpica-devel@lists.linux.dev
-Subject: [PATCH v5 13/13] ACPI: extlog: Add Memory Error Section 2 trace event
-Date: Mon, 30 Nov 2026 18:03:22 +0100
-Message-ID: <20261130170438.323355-14-pierre.gondois@arm.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261130170438.323355-1-pierre.gondois@arm.com>
-References: <20261130170438.323355-1-pierre.gondois@arm.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iTYMu71H
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC1981F00897;
+	Mon, 30 Nov 2026 18:04:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796061866;
+	bh=uIHGlyfpeX2tcPibtJUC9qq7G416tRDbf3FNTh/VZ9Q=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=iTYMu71HT68Erjnnm+gOapn9IDlvyoKfhaJgjpkCM83dh30ikTkiEzKEZuuYe6yXa
+	 dHQ0gu7+zP53HnICFdapBp1z8P92+XA51GD5UZsFTeeIYBViu01SO2kEYQYXhyDcCh
+	 mNVv7KjiJmAJLlRAcRtHhKWcIq/Ej3TldFWs3Q95xVxTbKnRFR4d7noXG1fiMOuFrT
+	 dr23E9e33ExWA5VCmJzynwyFyBoQoDNhwtSEiPS+g5DwKHZQg18WsgIkibsrjptuLk
+	 Lp8IvvJaim8u4UXHMg5zSaTGD+kTadA58aQSeNFoxtvp2C+fjGBDTL55yq8aHHhZqv
+	 eEaTOTDGvRCkg==
+Message-ID: <d15ff658-3c5d-4a3b-95f4-ec10d2e4007c@kernel.org>
+Date: Mon, 30 Nov 2026 12:04:24 -0600
 X-Mailing-List: linux-edac@vger.kernel.org
 List-Id: <linux-edac.vger.kernel.org>
 List-Post: <mailto:linux-edac@vger.kernel.org>
@@ -82,162 +51,260 @@ List-Unsubscribe: <mailto:linux-edac+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-edac+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCHv4 3/4] EDAC/altera: Add support for Agilex5 ECC manager
+Content-Language: en-US
+To: Yazen Ghannam <yazen.ghannam@amd.com>
+Cc: bp@alien8.de, tony.luck@intel.com, rounakdas2025@gmail.com,
+ niravkumar.l.rabara@altera.com, robh@kernel.org, krzk+dt@kernel.org,
+ conor+dt@kernel.org, linux-edac@vger.kernel.org,
+ linux-kernel@vger.kernel.org, devicetree@vger.kernel.org
+References: <20261116202854.3087673-1-dinguyen@kernel.org>
+ <20261116202854.3087673-3-dinguyen@kernel.org>
+ <20261125205503.GQ2156781@yaz-khff2.amd.com>
+From: Dinh Nguyen <dinguyen@kernel.org>
+In-Reply-To: <20261125205503.GQ2156781@yaz-khff2.amd.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Add a separate handling for Memory Error Section 2 trace events.
-The fields of the record are individually printed so userspace
-can discover the layout more dynamically if a new field is added.
 
-Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-Signed-off-by: Pierre Gondois <pierre.gondois@arm.com>
----
- drivers/acpi/acpi_extlog.c |   6 +++
- drivers/ras/ras.c          |   1 +
- include/ras/ras_event.h    | 102 +++++++++++++++++++++++++++++++++++++
- 3 files changed, 109 insertions(+)
+Hi Yazen,
 
-diff --git a/drivers/acpi/acpi_extlog.c b/drivers/acpi/acpi_extlog.c
-index bf5f7b1a9aea..5565177be328 100644
---- a/drivers/acpi/acpi_extlog.c
-+++ b/drivers/acpi/acpi_extlog.c
-@@ -231,6 +231,12 @@ static int extlog_print(struct notifier_block *nb, unsigned long val,
- 			if (gdata->error_data_length >= sizeof(*mem))
- 				trace_extlog_mem_event(mem, err_seq, fru_id, fru_text,
- 						       (u8)gdata->error_severity);
-+		} else if (guid_equal(sec_type, &CPER_SEC_PLATFORM_MEM2)) {
-+			struct cper_sec_mem_err2 *mem = acpi_hest_get_payload(gdata);
-+
-+			if (gdata->error_data_length >= sizeof(*mem))
-+				trace_extlog_mem2_event(mem, err_seq, fru_id, fru_text,
-+							(u8)gdata->error_severity);
- 		} else if (guid_equal(sec_type, &CPER_SEC_CXL_PROT_ERR)) {
- 			struct cxl_cper_sec_prot_err *prot_err =
- 				acpi_hest_get_payload(gdata);
-diff --git a/drivers/ras/ras.c b/drivers/ras/ras.c
-index 03df3db62334..c6b14202a5e9 100644
---- a/drivers/ras/ras.c
-+++ b/drivers/ras/ras.c
-@@ -111,6 +111,7 @@ subsys_initcall(ras_init);
- 
- #if defined(CONFIG_ACPI_EXTLOG) || defined(CONFIG_ACPI_EXTLOG_MODULE)
- EXPORT_TRACEPOINT_SYMBOL_GPL(extlog_mem_event);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(extlog_mem2_event);
- #endif
- EXPORT_TRACEPOINT_SYMBOL_GPL(mc_event);
- EXPORT_TRACEPOINT_SYMBOL_GPL(non_standard_event);
-diff --git a/include/ras/ras_event.h b/include/ras/ras_event.h
-index fdb785fa4613..ce759ee1cf4c 100644
---- a/include/ras/ras_event.h
-+++ b/include/ras/ras_event.h
-@@ -74,6 +74,108 @@ TRACE_EVENT(extlog_mem_event,
- 		  &__entry->fru_id,
- 		  __get_str(fru_text))
- );
-+
-+/*
-+ * Memory Error Section 2 exposes each field separately so userspace can
-+ * discover its layout. Validation bits use the UEFI Section 2 assignments.
-+ */
-+TRACE_EVENT(extlog_mem2_event,
-+	TP_PROTO(const struct cper_sec_mem_err2 *mem,
-+		 u32 err_seq,
-+		 const guid_t *fru_id,
-+		 const char *fru_text,
-+		 u8 sev),
-+
-+	TP_ARGS(mem, err_seq, fru_id, fru_text, sev),
-+
-+	TP_STRUCT__entry(
-+		__field(u32, err_seq)
-+		__field(u8, sev)
-+		__field_struct(guid_t, fru_id)
-+		__string_len(fru_text, fru_text, strnlen(fru_text, 20))
-+		__field(u64, validation_bits)
-+		__field(u64, error_status)
-+		__field(u64, physical_addr)
-+		__field(u64, physical_addr_mask)
-+		__field(u16, node)
-+		__field(u16, card)
-+		__field(u16, module)
-+		__field(u16, bank)
-+		__field(u32, device)
-+		__field(u32, row)
-+		__field(u32, column)
-+		__field(u32, rank)
-+		__field(u32, bit_pos)
-+		__field(u8, chip_id)
-+		__field(u8, error_type)
-+		__field(u8, status)
-+		__field(u64, requestor_id)
-+		__field(u64, responder_id)
-+		__field(u64, target_id)
-+		__field(u32, mem_array_handle)
-+		__field(u32, mem_dev_handle)
-+	),
-+
-+	TP_fast_assign(
-+		__entry->err_seq = err_seq;
-+		__entry->sev = sev;
-+		__entry->fru_id = *fru_id;
-+		__assign_str(fru_text);
-+		__entry->validation_bits = mem->validation_bits;
-+		__entry->error_status = mem->error_status;
-+		__entry->physical_addr = mem->physical_addr;
-+		__entry->physical_addr_mask = mem->physical_addr_mask;
-+		__entry->node = mem->node;
-+		__entry->card = mem->card;
-+		__entry->module = mem->module;
-+		__entry->bank = mem->bank;
-+		__entry->device = mem->device;
-+		__entry->row = mem->row;
-+		__entry->column = mem->column;
-+		__entry->rank = mem->rank;
-+		__entry->bit_pos = mem->bit_pos;
-+		__entry->chip_id = mem->chip_id;
-+		__entry->error_type = mem->error_type;
-+		__entry->status = mem->status;
-+		__entry->requestor_id = mem->requestor_id;
-+		__entry->responder_id = mem->responder_id;
-+		__entry->target_id = mem->target_id;
-+		__entry->mem_array_handle = mem->mem_array_handle;
-+		__entry->mem_dev_handle = mem->mem_dev_handle;
-+	),
-+
-+	TP_printk("{%u} %s error: validation_bits: 0x%llx "
-+		  "error_status: 0x%llx physical_addr: 0x%llx "
-+		  "physical_addr_mask: 0x%llx node: %u card: %u "
-+		  "module: %u bank: %u device: %u row: %u column: %u "
-+		  "rank: %u bit_pos: %u chip_id: %u error_type: %u "
-+		  "status: 0x%x requestor_id: 0x%llx responder_id: 0x%llx "
-+		  "target_id: 0x%llx mem_array_handle: 0x%x "
-+		  "mem_dev_handle: 0x%x FRU: %pUl %.20s",
-+		  __entry->err_seq, cper_severity_str(__entry->sev),
-+		  __entry->validation_bits,
-+		  __entry->error_status,
-+		  __entry->physical_addr,
-+		  __entry->physical_addr_mask,
-+		  __entry->node,
-+		  __entry->card,
-+		  __entry->module,
-+		  __entry->bank,
-+		  __entry->device,
-+		  __entry->row,
-+		  __entry->column,
-+		  __entry->rank,
-+		  __entry->bit_pos,
-+		  __entry->chip_id,
-+		  __entry->error_type,
-+		  __entry->status,
-+		  __entry->requestor_id,
-+		  __entry->responder_id,
-+		  __entry->target_id,
-+		  __entry->mem_array_handle,
-+		  __entry->mem_dev_handle,
-+		  &__entry->fru_id, __get_str(fru_text))
-+);
- #endif
- 
- /*
--- 
-2.43.0
+On 11/25/26 14:55, Yazen Ghannam wrote:
+> On Mon, Nov 16, 2026 at 02:28:53PM -0600, Dinh Nguyen wrote:
+>> Add support for the Agilex5 ECC manager, unlike Stratix10/Agilex7,
+>> Agilex5 exposes 7 named interrupts on its DT node:
+>>
+>>    global_sbe    - aggregate single-bit error (chained, drives IRQ domain)
+>>    global_dbe    - aggregate double-bit error (chained; DBE is no longer
+>>                    delivered exclusively through Asynchronous SError)
+>>    io96b0        - IO96B0 DRAM controller ECC
+>>    io96b1        - IO96B1 DRAM controller ECC
+>>    sdm_qspi_sbe  - SDM QSPI single-bit error
+>>    sdm_qspi_dbe  - SDM QSPI double-bit error
+>>    sdm_seu       - SDM single-event-upset
+>>
+>> Place all seven interrupt's name in a new agilex5_irqs[] array on struct
+>> altr_arria10_edac so subsequent peripheral support (IO96B, SDM QSPI, CRAM
+>> SEU) can consume them without re-parsing the DT.
+>>
+>> global_sbe is wired up as the chained SBE handler (replacing the legacy
+>> index-0 lookup). global_dbe is hooked into the same
+>> altr_edac_a10_irq_handler() so that the existing sb_irq/db_irq demux
+>> routes DBE events through the manager's IRQ domain.
+>>
+>> Legacy A10/S10 probe paths are unchanged.
+>>
+>> Signed-off-by: Dinh Nguyen <dinguyen@kernel.org>
+>> ---
+>> v4: The 7 named irqs for Agilex5 are all required properties
+>> v3: Use irq_domain_remove() in error path of altr_edac_a10_probe() when
+>>      irq names cannot be found.
+>>      Return -EINVAL for when sbe irq is not found in
+>>      altr_agilex5_get_named_irqs()
+>> v2: Reorganize db_error so Agilex5 goes last to prevent going into
+>>      default condition for A10
+>>      Clean up the commit message to be less wordy
+>> ---
+>>   drivers/edac/altera_edac.c | 71 +++++++++++++++++++++++++++++++++++---
+>>   drivers/edac/altera_edac.h | 28 +++++++++++++++
+>>   2 files changed, 95 insertions(+), 4 deletions(-)
+>>
+>> diff --git a/drivers/edac/altera_edac.c b/drivers/edac/altera_edac.c
+>> index 78f4a1b0fc64a..c56413cb5c95c 100644
+>> --- a/drivers/edac/altera_edac.c
+>> +++ b/drivers/edac/altera_edac.c
+>> @@ -2107,11 +2107,49 @@ static int s10_edac_dberr_handler(struct notifier_block *this,
+>>   	return NOTIFY_DONE;
+>>   }
+>>   
+>> +/*
+>> + * Ordered table of named interrupts published by an
+>> + * "altr,socfpga-agilex5-ecc-manager" device tree node. Indices match
+>> + * enum altr_agilex5_irq_idx. Every name is required.
+>> + */
+>> +static const char * const altr_agilex5_irq_names[ALTR_AGILEX5_NUM_IRQS] = {
+>> +	[ALTR_AGILEX5_IRQ_GLOBAL_SBE]   = "global_sbe",
+>> +	[ALTR_AGILEX5_IRQ_GLOBAL_DBE]   = "global_dbe",
+>> +	[ALTR_AGILEX5_IRQ_IO96B0]       = "io96b0",
+>> +	[ALTR_AGILEX5_IRQ_IO96B1]       = "io96b1",
+>> +	[ALTR_AGILEX5_IRQ_SDM_QSPI_SBE] = "sdm_qspi_sbe",
+>> +	[ALTR_AGILEX5_IRQ_SDM_QSPI_DBE] = "sdm_qspi_dbe",
+>> +	[ALTR_AGILEX5_IRQ_SDM_SEU]      = "sdm_seu",
+>> +};
+>> +
+>> +/*
+>> + * Populate edac->agilex5_irqs[] from the named interrupts on the manager
+>> + * platform device. Every name is required. platform_get_irq_byname()
+>> + * reports a missing interrupt and returns -EPROBE_DEFER when the parent
+>> + * irqchip is not yet probed so probe can be retried.
+>> + */
+>> +static int altr_agilex5_get_named_irqs(struct platform_device *pdev,
+>> +				       struct altr_arria10_edac *edac)
+>> +{
+>> +	int i, irq;
+>> +
+>> +	for (i = 0; i < ALTR_AGILEX5_NUM_IRQS; i++) {
+>> +		irq = platform_get_irq_byname(pdev, altr_agilex5_irq_names[i]);
+>> +		if (irq < 0)
+>> +			return irq;
+>> +
+>> +		edac->agilex5_irqs[i] = irq;
+>> +	}
+>> +
+>> +	return 0;
+>> +}
+>> +
+>>   /****************** Arria 10 EDAC Probe Function *********************/
+>>   static int altr_edac_a10_probe(struct platform_device *pdev)
+>>   {
+>>   	struct altr_arria10_edac *edac;
+>>   	struct device_node *child;
+>> +	int rc;
+>>   
+>>   	edac = devm_kzalloc(&pdev->dev, sizeof(*edac), GFP_KERNEL);
+>>   	if (!edac)
+> 
+> This hunk has a conflict with ras/edac-for-next due to this commit:
+> 4dd10fbbeb9c "treewide: Convert devm_kmalloc() family to the devm_kmalloc_obj() family"
+
+Have updated in v5.
+
+> 
+>> @@ -2147,14 +2185,32 @@ static int altr_edac_a10_probe(struct platform_device *pdev)
+>>   		return -ENOMEM;
+>>   	}
+>>   
+>> -	edac->sb_irq = platform_get_irq(pdev, 0);
+>> -	if (edac->sb_irq < 0)
+>> -		return edac->sb_irq;
+>> +	if (edac->flag == SOCFPGA_AGILEX5) {
+>> +		rc = altr_agilex5_get_named_irqs(pdev, edac);
+>> +		if (rc) {
+>> +			irq_domain_remove(edac->domain);
+> 
+> Why remove domain here but not in the failure below?
+> 
+> Seems like you would want to do the same in both places or have a common
+> failure path.
+> 
+
+Will update in v5.
+>> +			return rc;
+>> +		}
+>> +
+>> +		edac->sb_irq = edac->agilex5_irqs[ALTR_AGILEX5_IRQ_GLOBAL_SBE];
+>> +	} else {
+>> +		edac->sb_irq = platform_get_irq(pdev, 0);
+>> +		if (edac->sb_irq < 0)
+>> +			return edac->sb_irq;
+>> +	}
+>>   
+>>   	irq_set_chained_handler_and_data(edac->sb_irq,
+>>   					 altr_edac_a10_irq_handler,
+>>   					 edac);
+>>   
+>> +	/*
+>> +	 * Unlike Stratix10/Agilex7 (which deliver uncorrectable errors as
+>> +	 * Asynchronous SError), Agilex5 routes the global double-bit error
+>> +	 * through a dedicated SPI ("global_dbe"). Hook it into the same
+>> +	 * chained handler so the existing sb_irq/db_irq demux in
+>> +	 * altr_edac_a10_irq_handler() routes DBE events through the manager's
+>> +	 * IRQ domain.
+>> +	 */
+> 
+> Is this comment in the correct place?
+> 
+
+Will place it in the line where Agilex5 is added.
+
+>>   	if (edac->flag == SOCFPGA_S10) {
+>>   		int dberror, err_addr;
+>>   
+>> @@ -2177,13 +2233,18 @@ static int altr_edac_a10_probe(struct platform_device *pdev)
+>>   			regmap_write(edac->ecc_mgr_map,
+>>   				     S10_SYSMGR_UE_ADDR_OFST, 0);
+>>   		}
+>> -	} else {
+>> +	} else if (edac->flag == SOCFPGA_A10) {
+>>   		edac->db_irq = platform_get_irq(pdev, 1);
+>>   		if (edac->db_irq < 0)
+>>   			return edac->db_irq;
+>>   
+>>   		irq_set_chained_handler_and_data(edac->db_irq,
+>>   						 altr_edac_a10_irq_handler, edac);
+>> +	} else if (edac->flag == SOCFPGA_AGILEX5) {
+>> +		edac->db_irq = edac->agilex5_irqs[ALTR_AGILEX5_IRQ_GLOBAL_DBE];
+>> +		irq_set_chained_handler_and_data(edac->db_irq,
+>> +						 altr_edac_a10_irq_handler,
+>> +						 edac);
+>>   	}
+>>   
+>>   	for_each_child_of_node(pdev->dev.of_node, child) {
+>> @@ -2209,6 +2270,8 @@ static const struct of_device_id altr_edac_a10_of_match[] = {
+>>   	  .data = (void *)SOCFPGA_A10 },
+>>   	{ .compatible = "altr,socfpga-s10-ecc-manager",
+>>   	  .data = (void *)SOCFPGA_S10 },
+>> +	{ .compatible = "altr,socfpga-agilex5-ecc-manager",
+>> +	  .data = (void *)SOCFPGA_AGILEX5 },
+>>   	{},
+>>   };
+>>   MODULE_DEVICE_TABLE(of, altr_edac_a10_of_match);
+>> diff --git a/drivers/edac/altera_edac.h b/drivers/edac/altera_edac.h
+>> index 4a9da28fa96ba..b769cce6063cd 100644
+>> --- a/drivers/edac/altera_edac.h
+>> +++ b/drivers/edac/altera_edac.h
+>> @@ -326,6 +326,27 @@ struct altr_sdram_mc_data {
+>>   #define S10_DDR0_IRQ_MASK                 BIT(16)
+>>   #define S10_DBE_IRQ_MASK                  0x3FFFE
+>>   
+>> +/************* Agilex5 Defines **************/
+>> +/*
+>> + * The Agilex5 ECC manager exposes 7 named interrupts on the manager
+>> + * node. global_sbe and global_dbe are aggregate single/double-bit error
+>> + * interrupts that fan-out through the manager's IRQ domain to the child
+>> + * peripheral ECCs. The remaining named interrupts are routed directly from
+>> + * dedicated controllers (IO96B memory controllers and Secure Device Manager)
+>> + * to the GIC.
+>> + */
+>> +#define ALTR_AGILEX5_NUM_IRQS             7
+>> +
+>> +enum altr_agilex5_irq_idx {
+>> +	ALTR_AGILEX5_IRQ_GLOBAL_SBE,
+>> +	ALTR_AGILEX5_IRQ_GLOBAL_DBE,
+>> +	ALTR_AGILEX5_IRQ_IO96B0,
+>> +	ALTR_AGILEX5_IRQ_IO96B1,
+>> +	ALTR_AGILEX5_IRQ_SDM_QSPI_SBE,
+>> +	ALTR_AGILEX5_IRQ_SDM_QSPI_DBE,
+>> +	ALTR_AGILEX5_IRQ_SDM_SEU,
+>> +};
+> 
+> You could add "ALTR_AGILEX5_NUM_IRQS" as the last enum entry. This would
+> automatically match it to the number of valid entries.
+> 
+
+Will do.
+
+>> +
+>>   /* Define ECC Block Offsets for peripherals */
+>>   #define ECC_BLK_ADDRESS_OFST              0x40
+>>   #define ECC_BLK_RDATA0_OFST               0x44
+>> @@ -401,6 +422,13 @@ struct altr_arria10_edac {
+>>   	struct list_head	a10_ecc_devices;
+>>   	struct notifier_block	panic_notifier;
+>>   	unsigned long		flag;
+>> +
+>> +	/*
+>> +	 * Agilex5 ECC manager supports up to 7 named interrupts. Entries
+>> +	 * are indexed by the altr_agilex5_irq_idx enum and hold the virtual
+>> +	 * IRQ number.
+>> +	 */
+> 
+> This comment seems redundant.
+
+Will remove.
+
+Thanks for the review.
+
+Dinh
 
