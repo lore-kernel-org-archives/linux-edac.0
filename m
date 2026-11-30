@@ -1,112 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796041792;
-	b=MLHzQ/QC/ow8w1JEtdEvJNxCQEze0p+jsvzTw/gK7to2005yON0FgC2K0dk5LF07jRsD
-	 wWDI3zD6N2ud1SgOk3MFMN2mBafn1WUce0UCiq1KZ7rVjGwMmssb1ps9Ip/oGGeLDi4Vj
-	 b1ifLqDsV6Lp76IBHCfTWOSc4fTUVVma4dZKu5WWyynHpn8NSwYjzb33bdiQn7zZz+PJ8
-	 h9hxWXVwfr8R7uL4tqWxxXLKllPQqSvu7ZZc+WMXaVPMYMpwJkr5zx+7Naik0f/3PRDxK
-	 A2KXNWK7w//FyD03AAztkvhOEiOUpMQO2GPR2i2HtIIQfSMBcQhzPV6c6shN/8B4PRQ==
+	t=1796045707;
+	b=IGeY1D8q8WVkR7dcquzf2KTR1HSYOPJvasO/9v/RuSaNN22YsejG1SxkXEbkdDlk/EKP
+	 ZSV3aj0cHg/5IXRNRHxP02ZBVrpF9R+q0Z/3r7/17AjkfagjSg/BG1Yy/ImpeK3IFz4Jy
+	 Yer3kCw92EPCY3uR9RUWR/BeS/GY44Q7VpHhJapKsnw+DkQ31Cx170+/HECUwIiNCKeQQ
+	 7D/oe5PAGlKTWgV7WyVc6aOdzRYcISfrBb3WFHkrZRe3iSCb0TB7q/OdLsVxgb0W89KIR
+	 /sH4sn1APiHpz4IX6md4cZ4xBmzhDS6xstV9BdxMpC6WPVbxGMZ2Fo4csICLzaxqCOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796041792;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=a104owN33FSJigvdIY9sL5NCO7pvpOJzg+0k4OzKY04=;
-	b=wJlxz6jxZEzmhCBrD4BO1mFTidOZZTLBCp5Iixs6G1/q4UropA0cS+8/q47hDjkRl2rB
-	 sf8jSp/dfchQQ0NsGe3t76JhC/vATSAyFuyM8hajb25Vti/WreMkNUS7rrt+UhWxHU+2v
-	 6o43KJpf4kcwsfteKnLbns1GDJhTWVWESklxAVNbbYm7ZC++MHO65oVTF7lUzjWw2Fr47
-	 JZhPtyfPW2r0QVWYtVySbHbJb9arkNZHWC5tgF4pKy8NaDI6NgUBL4g7UVrzs3NqR6Jvr
-	 8MP4qcrcMU/za33zM2NR2yyaBgxBLZDq5CcpXUVumIDzqUdlYm/pZnVhp+ufv2VtCQg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796045707;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=llDggxype5KbLSiynB4bvtZrKcBazAKI83DSyFtSGKk=;
+	b=5sdbLuFQR2XHUWTgXWBEpolbZnqohHKyC7VGHuNbKB+znirTmSWJvbRCDR9OynI417/s
+	 IDlKhUmt9SavN2pHiFDFS0f77TNH7ON4qRovRnxKD3PHS1a/NwCSZFju46KL7DRBzDyiV
+	 QqVSgHo55pk42TNqj8gBJzgsCebVoO68LG5u29wxqAeOauFEPs3B27tucSe+iCGQZAdId
+	 cLTxeXPQMrK0zX0Q8oaa4sdXJhU6mWr9FCDQUUZ+xB1TFG7AjGbpkaWd4Wlpn/rZUTPRU
+	 SkZczsAaneiI4J0Iq+XpgtxSbBfYSaqPNZn5+MBRuFz01naOzouoMuY1LxKtVGrvPOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=iEVIc+N6;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=OTcirGW6;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ZJOSLoip;
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E39D606A686
-	for <linux-edac@vger.kernel.org>; Mon, 30 Nov 2026 12:29:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E39D606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44BE5606A31C;
+	Mon, 30 Nov 2026 13:35:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44BE5606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=iEVIc+N6;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=OTcirGW6
-Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AUC5CLZ2955525
-	for <linux-edac@vger.kernel.org>; Mon, 30 Nov 2026 12:29:50 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	a104owN33FSJigvdIY9sL5NCO7pvpOJzg+0k4OzKY04=; b=iEVIc+N6hPG4GjvB
-	CR7grvdtSHje1JzptDFNPdPCOipo9oD5MXf5u5xFXyxzS8rBayAUFOwE4RT8t50F
-	Y3quGShRODPPn6GebIpIovoSAxz6v4mEEvyGKZr8yQYlmAl9TarXl4U5t/MHD3VZ
-	i3OW1d424f41dFzmhFDvJ4uzupOavt2jUd6vYoG0h4Dy81m3esaX1RqERLoOriNg
-	J6QMzU/oFLA+xGUROTHxF1mKBWlJa+ulwh+qn6rg/L/5jv0Yd0py100kzr8X0ihP
-	pRRPxb2RqnT2Zc0u4ABu7EtQXWGfwV54GUiMwgkPc+zTb/bkxdZp/QMPJQnFH6E8
-	++TGtQ==
-Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j98ud82rd-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-edac@vger.kernel.org>; Mon, 30 Nov 2026 12:29:50 +0000 (GMT)
-Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b410059690so2070175a91.0
-        for <linux-edac@vger.kernel.org>; Mon, 30 Nov 2026 04:29:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796041790; x=1796646590; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=a104owN33FSJigvdIY9sL5NCO7pvpOJzg+0k4OzKY04=;
-        b=OTcirGW6ilfs37aJGrhluvB6fGShlZJIB1lXhOwG2gWpPBsUcOIAQqvOAbRZli7RZx
-         qSPQKxRGtctwgXth3XpQrAgkxFj/BVHXMoxUaenGA1hsp2aM5BZ/Y+apJxVaKn/KMyxQ
-         n4dbTGBTIYjv/yX8hIC7k1pUWh0mwZYqAmrjPdBWa75C0G60BCytDHao3FPpT6arxwC+
-         UTQ9phIZwiP5lnfCKj8J8PvodiZqVf/4+kT848DvYSmjFRNCZod7ffb1Q9ECsCwbA3ZO
-         OpJA1yyYBAYIqDe/X3tVyDwOojUkryzYtw6mQN5dpzKji+6UDkFX4E7wB+c9Sw1Tk7Iv
-         ZQiA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796041790; x=1796646590;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=a104owN33FSJigvdIY9sL5NCO7pvpOJzg+0k4OzKY04=;
-        b=cgIgSAXQexuXcc0BDgEXcKoCc7tXMIava8CVZ3WyzVSdhttHzyn5fCqxl5nUj3ptF+
-         gbBRIFZdNoJQnYWuzb/AG8f3kT88k58THl9ySVSVONOKdaEQ9QglURs+ynTHeFfgoPDf
-         ld5bptqj70na+yzO8aIiCfMJi9hkzRyEaCf/q5ZCJanw8eJtb6Pbo448yOl2yGrEg8PC
-         4f3AqR7tdXW5JJ2WbtQ7AVQSBnfxkSQIIu3Igwk83AwHmo5f/1j+5c4V1/fgt049+I9k
-         mBTi5oqq/C5ANUf+S+rh4SKpo79mELRkMiCQ2WKOhYtdQJE1+QdIDovpJRO0PYj97oJJ
-         KPHA==
-X-Forwarded-Encrypted: i=1; AL+hErEyxWEbRlgWDRyRnxCVdYO59igpTC/TCp7rH0JN663F55nxko7FCKVp5HfHiq/X21TMO5cdMxlqOtsu@vger.kernel.org
-X-Gm-Message-State: APuU4Z9xKAk7KAFTC4vI97hqocE0syu/cqgwrGETbJmnrIaiiVWAyHm+
-	JnvnM3Ho3A6lsvlwUUAd8CoJWrzaU1XaFZFG+SMIsXRqAF/FpmPo5VS+DnGJO+G5hJ+MIc5eBKc
-	sCvglwcL42aXqYHEWtkVY8vaFKolQRY0YWTvxoqypGuhE34pbTQYknJM7xuTUvCvU
-X-Gm-Gg: AZFdTZfo/YdTowI81gA1erZRgDYRY+PKuj5djiQv0P4P+hMutevCCpwWNMNXwAyQgg2
-	kAqc+DS4voHGiv+1rqVIGnlgO8/0y96t8MTLPxuLzh8Q6B09NoKwCxCAZnMPYnwKius2Jg5aI3r
-	iajZfdE3HLmH+xzv6Ob6snVPXRhiDhodbvs6sf/zqSWZqW9F30f5DTZMvKghnaxTLTx4fPjl/ei
-	pfGZ8ICt0MROxaJjmd272Hr5JxZ7lHlsCxQ5hKaCYh6l1eL+/W6k77JIvrgkPtmXHEsW3jzhvJy
-	qk0dWxFea2+BG7ZzW6U4s8E6NbhguyXlF02uPX8vIip9YcDxsbxw0h6Ie4U4x13ByrwdDaMXh6i
-	fVPS9Gna+iBzIFe130JOwqBvtKGPw2Nq5qcR2+Uyp4qA0S9kyyljigcWdCUr0DLv3nEJkug3U2n
-	+XbHs/
-X-Received: by 2002:a17:90b:48c9:b0:3b5:4208:81f5 with SMTP id 98e67ed59e1d1-3b542088567mr15390730a91.3.1796041789838;
-        Mon, 30 Nov 2026 04:29:49 -0800 (PST)
-X-Received: by 2002:a17:90b:48c9:b0:3b5:4208:81f5 with SMTP id 98e67ed59e1d1-3b542088567mr15390688a91.3.1796041789350;
-        Mon, 30 Nov 2026 04:29:49 -0800 (PST)
-Received: from [10.217.216.194] ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b41ad92c07sm53237682a91.13.2026.11.30.04.29.42
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 30 Nov 2026 04:29:48 -0800 (PST)
-Message-ID: <1fd73960-577d-4a79-9666-05175997237e@oss.qualcomm.com>
-Date: Mon, 30 Nov 2026 17:59:40 +0530
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ZJOSLoip
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=ll
+	Dggxype5KbLSiynB4bvtZrKcBazAKI83DSyFtSGKk=; b=ZJOSLoip0JnZ5P1rVy
+	WnWmQFYwE61+zdEFiNgHoXy+38S5tcT0UZl9ICG+hzGTpkryFDs1ri2oRqHTuZ4k
+	edRm0odfQyye9N7//UgzlTNrshwh6Gp5Qh5asslpZ41xzxQvmEFwl3X2MEnKopkw
+	TbhS/ZfJ5bs6oi9ZzDD/y4e4U=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-0 (Coremail) with SMTP id _____wD3Xzszew1r2kVuMA--.59088S2;
+	Mon, 30 Nov 2026 21:33:40 +0800 (CST)
+From: Pengpeng Hou <hppiscas@163.com>
+To: bp@alien8.de
+Cc: tony.luck@intel.com,
+	kflin@nuvoton.com,
+	yschu@nuvoton.com,
+	andrew@codeconstruct.com.au,
+	avifishman70@gmail.com,
+	tmaimon77@gmail.com,
+	tali.perry1@gmail.com,
+	venture@google.com,
+	yuenn@google.com,
+	benjaminfair@google.com,
+	linux-edac@vger.kernel.org,
+	openbmc@lists.ozlabs.org,
+	linux-kernel@vger.kernel.org,
+	hppiscas@163.com
+Subject: [PATCH] EDAC/npcm: Select REGMAP_MMIO
+Date: Mon, 30 Nov 2026 21:33:37 +0800
+Message-ID: <20261130133337.85474-1-hppiscas@163.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-edac@vger.kernel.org
 List-Id: <linux-edac.vger.kernel.org>
 List-Post: <mailto:linux-edac@vger.kernel.org>
@@ -116,127 +71,45 @@ List-Unsubscribe: <mailto:linux-edac+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-edac+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 2/5] arm64: ras: Add Device Tree frontend
-To: Rob Herring <robh@kernel.org>
-Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Ruidong Tian <tianruidong@linux.alibaba.com>,
-        Tony Luck
- <tony.luck@intel.com>, Borislav Petkov <bp@alien8.de>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>,
-        Richard Cochran <richardcochran@gmail.com>,
-        Catalin Marinas <catalin.marinas@arm.com>,
-        Will Deacon <will@kernel.org>,
-        Lorenzo Pieralisi <lpieralisi@kernel.org>,
-        "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>,
-        Robin Murphy <robin.murphy@arm.com>,
-        Peter Zijlstra <peterz@infradead.org>,
-        James Morse <james.morse@arm.com>,
-        Sudeep Holla <sudeep.holla@kernel.org>, linux-arm-msm@vger.kernel.org,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-        linux-acpi@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-        linux-edac@vger.kernel.org,
-        Avaneesh Dwivedi <avaneesh.dwivedi@oss.qualcomm.com>
-References: <20261118-aest-devicetree-support-v4-0-936587251e8f@oss.qualcomm.com>
- <20261118-aest-devicetree-support-v4-2-936587251e8f@oss.qualcomm.com>
- <20261118192543.GA261024-robh@kernel.org>
-Content-Language: en-US
-From: Umang Chheda <umang.chheda@oss.qualcomm.com>
-In-Reply-To: <20261118192543.GA261024-robh@kernel.org>
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA0OSBTYWx0ZWRfXxDlNny4WPmfy
- qFiNIt65B01EIfDuGoJ30qsKJuUgSNbOEKGY1dNBX+OZ5luI0fr81wmbJ/LypHMKR9LwXtXwRgv
- CSW5G6Ujel9eXjpEP+mdWv/dNwaPc4U=
-X-Authority-Analysis: v=2.4 cv=edqo7LEH c=1 sm=1 tr=0 ts=6b0d6c3e cx=c_pps
- a=vVfyC5vLCtgYJKYeQD43oA==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
- a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
- a=EUspDBNiAAAA:8 a=-iMsp4SClMSE_NrrK3kA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=rl5im9kqc5Lf4LNbBjHf:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA0OSBTYWx0ZWRfX7/NIEazHzfHc
- 0A/sHGytt4jjAD2ceUd9P2CA2PwsH74ObLCMJT82x3NxwpetZ0rD2HHv+qc+8UY44uKTryfgB6N
- 6OzP4XM13z53xyEtEniu/ir2gwBYFYTaddT5TB3B2L6EWrAqDB5apB2nDqA4jwccMNZCO7sjhHO
- GQv86+6dt42wpnWyqZK5baeepmGxSADCNr8kx94spECEmOdP3B3mPPYHhAqVgWb7DD0znyItLU3
- Um9ggB9HwAzx0PIGWCpnNO2g2GBXDhsMkZ3jnfyAce9QN7O8DxI73dqSSO3NW4HuodL53/An6pT
- ju9xRZcFsbbsw1otK837NVU1FhzqbBitOdEdYiEB/P7KbnYoD7+HptpXkaFpr3W2rkugNn3E7io
- cR6qSYeeVeVvYxvngv2G1QYGmOL6fzvAsVhA5csMo/NxN2/vd1xqHQpWePyBDefW5+usD/taWD9
- wJyKuOmokDIrJ46tKWA==
-X-Proofpoint-GUID: KOFJBFKJTXB4b_299RcF5HgpOqDJC2O-
-X-Proofpoint-ORIG-GUID: KOFJBFKJTXB4b_299RcF5HgpOqDJC2O-
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-11-30_03,2026-11-27_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 impostorscore=0 bulkscore=0 lowpriorityscore=0 malwarescore=0
- phishscore=0 spamscore=0 adultscore=0 suspectscore=0 priorityscore=1501
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300049
+X-CM-TRANSID:_____wD3Xzszew1r2kVuMA--.59088S2
+X-Coremail-Antispam: 1Uf129KBjvdXoWruw17CFykuF4UGF1UZw4fZrb_yoWkuFg_uF
+	ZYqF47Ja1q9rWDCrnrXF4SvrWFkan5ur17JanFgwn3ZryfZFZ2qrs0kFWqqw17Gw4UGFn0
+	q39YyrWxCw17JjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7VUUgdjtUUUUU==
+X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7RQK0msNezSW6wAA31
 
-Hello Rob,
+npcm_edac.c initializes an MMIO regmap using
+devm_regmap_init_mmio(), but EDAC_NPCM does not select REGMAP_MMIO.
+The driver can therefore be enabled without the required
+register-transport implementation and fail to build.
 
-On 11/19/2026 12:55 AM, Rob Herring wrote:
-> On Wed, Nov 18, 2026 at 12:48:21AM +0530, Umang Chheda wrote:
->> Add a Device Tree frontend for the ARM64 RAS driver, allowing it
->> to be used on platforms without ACPI firmware.
->>
->> The error sources defined in DT are registered as arm64_ras platform
->> devices at boot. The frontend produces the same software fwnode properties
->> as the ACPI path, so the core driver probes DT and ACPI nodes identically
->> without any firmware-specific knowledge.
->>
->> Signed-off-by: Umang Chheda <umang.chheda@oss.qualcomm.com>
-> 
-> [...]
-> 
->> +	ret = platform_device_add(pdev);
->> +	if (ret)
->> +		goto err_put;
->> +
->> +	pr_debug("registered RAS node %pOF as arm64_ras.%d\n", np, pdev->id);
->> +	return 0;
->> +
->> +err_put:
->> +	platform_device_put(pdev);
->> +	return ret;
->> +}
->> +
->> +static int __init ras_of_init(void)
->> +{
->> +	const struct of_device_id *match;
->> +	struct device_node *np;
->> +	int index = 0, ret;
->> +
->> +	if (!acpi_disabled)
->> +		return 0;
->> +
->> +	for_each_matching_node_and_match(np, ras_of_match, &match) {
->> +		u8 node_type = *(const unsigned long *)match->data;
->> +
->> +		ret = ras_of_init_one_node(np, node_type, index++);
-> 
-> Why are you rolling your own platform device creation? The DT 
-> infrastructure will create devices for you. And likely you are getting 2 
-> devices for every node because you are not setting flags on the nodes to 
-> prevent that. But setting the flag is not the right thing. Moving all 
-> this code to driver probe is the right thing. That probably means some 
-> refactoring have a common probe function that the DT and ACPI probe 
-> functions can call (assuming there can't just be one common probe).
+Select REGMAP_MMIO so the backend is enabled at the linkage level
+required by this consumer, rather than relying on another driver to
+pull it in.
 
-Thanks for the review. The intent was to reuse the existing ACPI flow,
-but I agree this is not the right DT approach.
+The issue was found by our static-analysis tool and manually reviewed.
 
-I'll rework this to use normal DT device population and refactor the
-common initialization logic so it can be shared between the ACPI and DT
-paths.
- 
+Fixes: d244c610f1d9 ("EDAC/npcm: Add NPCM memory controller driver")
+Signed-off-by: Pengpeng Hou <hppiscas@163.com>
+---
+AI assistance: gpt 5 (patch preparation and review).
 
-> 
-> Rob
+ drivers/edac/Kconfig | 1 +
+ 1 file changed, 1 insertion(+)
 
-Thanks,
-Umang
+diff --git a/drivers/edac/Kconfig b/drivers/edac/Kconfig
+index 4c70729..7e6f17d 100644
+--- a/drivers/edac/Kconfig
++++ b/drivers/edac/Kconfig
+@@ -550,6 +550,7 @@ config EDAC_ZYNQMP
+ config EDAC_NPCM
+ 	tristate "Nuvoton NPCM DDR Memory Controller"
+ 	depends on (ARCH_NPCM || COMPILE_TEST)
++	select REGMAP_MMIO
+ 	help
+ 	  Support for error detection and correction on the Nuvoton NPCM DDR
+ 	  memory controller.
+
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
 
