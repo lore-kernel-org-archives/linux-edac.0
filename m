@@ -1,41 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796009330;
-	b=CRiLyEWwSeo11DdY7R1SPBjiRXYZSHKOfpm0w6lA8dx2uEYqBWwtuwMGvdhDo3IsfCL5
-	 usYkL+NgggOVXYUJRVl/qWnXXAc8iZWwLddRt7zci1iAulIFBc2RqD2XkLD1S+LpHDpKn
-	 C0dj8tonlpcRWBrvF1rW0ntUYw31WZP7MVT/vsoTJcxiDOpaprPZYNqyeXqS8UXZ0H+KU
-	 /AVEcpYuh/SaREg8DKQ1/0LOSLfIXcVTKyovD/2FrdxyGSMFagehSP8av7WfY3GgjzMle
-	 6Wj2EvCzxm9nUcrcWruC9GswlZ8EXsfA5GEqGJU0YY6Vw/kd9376loJ5n5sAHtgE6lA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796009330;
-	h=DMARC-Filter:Received:Received:Message-ID:Date:MIME-Version:
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.27
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796018728;
+	b=acJ4nAh/YB/g8L05pl7XNtkA9a2ZE3dUs2UlyZEXhfEY+wrzWPOASALcGLA2bhQHGOW+
+	 tYyP+lYDqVjIgaraT2zew8WDx9nbpHsPAcDOa+Evoo4sEJhLZD+HVEVj4BMonBKTdoJWr
+	 sd9V2Vq9/2TKaSCzOY/hhS0CTwsHKAwVkadZ0dtNfcGtFu56A6JXJaodOFfyRcp8vUZen
+	 lTkVBO2AWY2JFAPVqiaYKcMiDv0JH+FSNGSmhDsg0HcMreCeRR/0iuznQHKoeU00whOgY
+	 qjYreqUML7fzL573wsBFXvZ7H9ivIPInWXawkHfw3K+3vBClwLjM95p5grad/XJt7Jw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796018728;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
 	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:X-CM-SenderInfo:
-	 X-Coremail-Antispam;
-	bh=WzsYHjh7lQCDdyqDH29Eeg03plVeNITgEMglQsdUmsI=;
-	b=f6R/CQ2jdzccR1creBuMyiasV9/YmDd4EQ5beeGLLtalBhEfIL3Lf5HdoI98xqkSHhL2
-	 kktWWIbVu6iDlkaIAcTE7CrLQnKpE4HrfTSqkFv1s5RXXUtJHvGKXcXJ56TbI5ODg2/EX
-	 bony7TaEJ+AdU3lY/wkyDBF3m4XLtjakFVEj6rOm9I0lF5F8oIf8JnQL/GybcLG1l+dm1
-	 gW0ExK8gcLKumGBmxiYW5VcjaSYb/B6i8A5mwqk8AbmGk8/9MajGrcTnlTXE+LXWF9eRQ
-	 ukUSCQ0jmApvD38dNzxON4do1ivXM5jqa9ke3Kt4cE0kyFpg4Cyj5Sfb/A0hzd9xjjg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=loongson.cn;
-	spf=pass smtp.mailfrom=loongson.cn;
-	arc=none smtp.remote-ip=114.242.206.163
-Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B2B22606A31C;
-	Mon, 30 Nov 2026 03:28:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2B22606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
-Received: from loongson.cn (unknown [10.20.42.102])
-	by gateway (Coremail) with SMTP id _____8BxLNJu7Qxr5yQkAA--.36383S3;
-	Mon, 30 Nov 2026 11:28:46 +0800 (CST)
-Received: from [127.0.0.1] (unknown [127.0.0.1])
-	by front1 (Coremail) with SMTP id qMiowJAxFs1n7QxrySs4AA--.53551S2;
-	Mon, 30 Nov 2026 11:28:41 +0800 (CST)
-Message-ID: <3e501ed9-799f-4542-b4e0-923ee7ad3de7@loongson.cn>
-Date: Mon, 30 Nov 2026 11:25:50 +0800
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-LD-Processed:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=utOm8hiY08SFCRTpJK6+cyKmCgWwxWK8LHJ+gO+DUCI=;
+	b=U7eHYloZyxyRNGYxzcTRf2w3GH1G/PxtbdEbOW42BqlcC3NGKxQzXcW3UTwToxLkk6YJ
+	 71IG3vLveAfFZ4yAevL6CCY1Q2x7AXFBH8iGF4jIa2zWrN7Di6mJ9ICqnjVU9YPi7Ti+S
+	 wdjSRWUC7Y5l/2kIDz5iV/sri/N6VIsXtfWRSgeUOQlvoo1e6dIXCvvqUnMbfqtsYYc4N
+	 kYQ/RGnfQYNdVLwOm0mtxiuBfnBdph3e2vAYW6IHxN5zwakn/nHybTA/xbMFS0Br6YVQk
+	 vW6VVPtVb13HPwPyb6oPxViU8Terx+BJ9wxNelMr2bSHXiOehgJoANrNTDs1+geqALw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=mIOfecJ4;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.27
+Received: from CO1PR03CU002.outbound.protection.outlook.com (mail-westus2azon11010027.outbound.protection.outlook.com [52.101.46.27])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05A7F606A31C;
+	Mon, 30 Nov 2026 06:05:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05A7F606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=mIOfecJ4
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=xJ1tG/Mrd6eUVTKsMuZZc+IKucutsEG+LroxAEuhXG33KanmWEenpONQf/xPP2sOit+Ebn4vTlLPehcZR/oLW68qJ7ls2yYnfGCOL+pN8TzmrFaJjfougoVSnRr9mtSwHvNaMyRZqGWwov/Lzjzj9B8a5V6UOk2pJMj59szB25vlxHOD1SBLdzWKU1iqV35ZXyuntk8T5cGup8aQXX+3bYyXDblwI3kP4/xTHBVdJmfoY0BugLs6L77Q61EY55AyxOMnA78tGR3Cka/kh+awD6MWjqE0x5ahHdoO8gHZuawNL3+YP0BaaDShbdQ+qFCx8r9a94abj8+zHnHFN+im9g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=utOm8hiY08SFCRTpJK6+cyKmCgWwxWK8LHJ+gO+DUCI=;
+ b=rWY7hW1cmUjl6u+7JlspRMTSWKKcme1z+xwj11W3RRPgJSX4Q6dWyA67Gosb/Q0b5u5F8bzKtaau/LYHPcYrn84FFlUQW0KBqwvKmFHEoBiA9xbtV78SkKC53jmKsffjMci90GHN9dTCTZ6bFdeHWramuyogPKHWcol7zMRXtJlD9n58me8vxTefWaBEri1y3S8UWBRrA/PD2nJPE7YktLnAHeOn8M3Vg8YcHRszhyLbgfeo8pYZOasHwO1BtzPExgPw8Cp5NrHbqbEqkkkFLN3D1ca0EGnktiDuQa91QBCD+rAJGubAHBLgvPscorSW29GLsRcT9twTpPaqYMTv/A==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=utOm8hiY08SFCRTpJK6+cyKmCgWwxWK8LHJ+gO+DUCI=;
+ b=mIOfecJ4nfF2xW9Lz2xUKgqSjRTE2KllujAi9z61RFl1arRy3tcW3TiifPsle8W34pI2lYAR2e8sKI+SYWGQT+CxfhoVkeTDwKBGooYkUxu/wz5YgsOHJQychF1AZXkfDVdmXQsqKv1Zqwx6VFSjLgR/fcS7kAiV3F85FPkMHLY=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from CY1PR12MB9697.namprd12.prod.outlook.com (2603:10b6:930:107::6)
+ by MW4PR12MB7214.namprd12.prod.outlook.com (2603:10b6:303:229::8) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.11; Mon, 30 Nov
+ 2026 06:05:23 +0000
+Received: from CY1PR12MB9697.namprd12.prod.outlook.com
+ ([fe80::3a41:55a0:8203:596d]) by CY1PR12MB9697.namprd12.prod.outlook.com
+ ([fe80::3a41:55a0:8203:596d%4]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
+ 06:05:22 +0000
+Message-ID: <277d4a54-4686-4076-9183-682b1553d40e@amd.com>
+Date: Mon, 30 Nov 2026 11:35:15 +0530
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 1/7] EDAC/versalnet: Add bounds validation in
+ rpmsg_cb()
+To: Shubhrajyoti Datta <shubhrajyoti.datta@amd.com>,
+ linux-kernel@vger.kernel.org, linux-edac@vger.kernel.org
+Cc: git@amd.com, shubhrajyoti.datta@gmail.com,
+ Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>,
+ Borislav Petkov <bp@alien8.de>, Tony Luck <tony.luck@intel.com>,
+ Sai Krishna Potthuri <sai.krishna.potthuri@amd.com>
+References: <20261127163853.3563991-1-shubhrajyoti.datta@amd.com>
+ <20261127163853.3563991-2-shubhrajyoti.datta@amd.com>
+Content-Language: en-US
+From: "Pandey, Radhey Shyam" <radheys@amd.com>
+In-Reply-To: <20261127163853.3563991-2-shubhrajyoti.datta@amd.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: PN4PR01CA0034.INDPRD01.PROD.OUTLOOK.COM
+ (2603:1096:c01:273::7) To CY1PR12MB9697.namprd12.prod.outlook.com
+ (2603:10b6:930:107::6)
 X-Mailing-List: linux-edac@vger.kernel.org
 List-Id: <linux-edac.vger.kernel.org>
 List-Post: <mailto:linux-edac@vger.kernel.org>
@@ -45,93 +102,144 @@ List-Unsubscribe: <mailto:linux-edac+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-edac+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 4/4] EDAC/loongson: Add CS4-7 timeout filter for
- cross-node access
-To: Borislav Petkov <bp@alien8.de>, Qunqin Zhao <zhaoqunqin@163.com>
-Cc: tony.luck@intel.com, linux-edac@vger.kernel.org, chenhuacai@kernel.org,
- linux-kernel@vger.kernel.org, Wu sheng <wusheng@loongson.cn>,
- Wang Jinwei <wangjinwei@loongson.cn>
-References: <20261118030330.25779-1-zhaoqunqin@163.com>
- <20261118030330.25779-5-zhaoqunqin@163.com>
- <20261127232542.GRawoRdgSyv0fBqyXb@fat_crate.local>
-Content-Language: en-US
-From: Qunqin Zhao <zhaoqunqin@loongson.cn>
-In-Reply-To: <20261127232542.GRawoRdgSyv0fBqyXb@fat_crate.local>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:qMiowJAxFs1n7QxrySs4AA--.53551S2
-X-CM-SenderInfo: 52kd01pxqtx0o6or00hjvr0hdfq/
-X-Coremail-Antispam: 1Uk129KBj93XoW7ZFW3CrWDCr1rKr1xurWkXwc_yoW8tr1fpF
-	WfA3Z8Kr4kKr48Cws7K34xZF15C395XFWkXFZrt345W3s8Xas0ka9xAF4DZFZxuFyrK3Wj
-	v3sxGr4jk3W7XFXCm3ZEXasCq-sJn29KB7ZKAUJUUUUr529EdanIXcx71UUUUU7KY7ZEXa
-	sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
-	0xBIdaVrnRJUUUvEb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
-	IYs7xG6rWj6s0DM7CIcVAFz4kK6r1Y6r17M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
-	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
-	0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv6xkF7I0E14v2
-	6r4UJVWxJr1ln4kS14v26r1Y6r17M2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI12
-	xvs2x26I8E6xACxx1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1Y
-	6r17McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr4
-	1l42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1l4IxYO2xFxVAFwI0_Jrv_
-	JF1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17
-	CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0
-	I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I
-	8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73
-	UjIFyTuYvjxU2MKZDUUUU
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CY1PR12MB9697:EE_|MW4PR12MB7214:EE_
+X-MS-Office365-Filtering-Correlation-Id: 068fc850-0919-4cfb-ee75-08df4ea7eb5f
+X-LD-Processed: 3dd8961f-e488-4e60-8e11-a82d994e183d,ExtAddr
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|1800799024|23010399003|376014|10067099003|56012099006|261026121527099003|261026140227099003|261028144727099003|261022075727099003|261022113327099003|261022105027099003|261021121427099003|261102123227099003|261009223027099003|18002099003|22082099003|5023799004|11063799006|4143699003;
+X-Microsoft-Antispam-Message-Info:
+	zlO9Vx90oC7sAdV1Vhif0b9tJVxHAsZt12MdTDUJeaAaDk59mBj3sN/UNBRoxVKuaFTbru12gVzRWVPDlRVnaWYzxdc/Zh5HvZnTwG4WXaTlM0yO6gnsKObUNvt5oI6rHVyznn2iduzPzbc8MCUSPRRvLn0Gy9B9xpW40zHLYgwBZRfq0AIveeYw+pBe0MXASeqGlnX5dTmdyD45LjOGlotYGxS0DyaO5+bDYh+etuw0Hj+chYjsO5xcI+/icPhOe4fASxSb5GyE3py2OOY8gPqlzMmA2DBoYJYLlAJEkZ6N4wLWSHFk+uuFPls4MHd65krm6acvXRc0EIcvvKOPBCkUSCjlVywPpnvFnIXuNFs+MoB8aNlZIKSIlNjn9N+A1RALKsgGHaV9ZMRx+DicLU6fHbfMA11WFTfYvgHz0kNUL5TgnKJH1zl69KHoq5dI7gVHsMBFUZKQBoec7CxB8Mljf83osgA+MjMTc3TBMg37ZQauilGEboW8Em0B3Ejqro9z1Mo9R5uX67mk3sSHO2Ds2B3AOsGhErTQl+6Vy6RmncHXoKIDgotBmeHF+8YlXy5qw4SUsyPbiIy+u/8UY3hoTpt1EYb1IsGwyhMZmgy8tbbyHQHoXaep25mzPdFdmV8C9nZkbZEP389crmfrC63SI2xQ0dd7rIopfNRZWWQ=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CY1PR12MB9697.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(23010399003)(376014)(10067099003)(56012099006)(261026121527099003)(261026140227099003)(261028144727099003)(261022075727099003)(261022113327099003)(261022105027099003)(261021121427099003)(261102123227099003)(261009223027099003)(18002099003)(22082099003)(5023799004)(11063799006)(4143699003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?Q2xyRGF2WUc0SUZ5N25JcUFZNC85RkpyeHkyaXB1VEg3QmUvdDFkRTFjMW9K?=
+ =?utf-8?B?TkgzZzY1b0xMNDRXN1BkclNWcUNLOTVOY1ZrSXo4MC9Id2lFcDErd0cxU205?=
+ =?utf-8?B?Y2U1ck5RNTJmeHpMeGg3UXNXN0FpTEJxMVh5R0cyQlhoWGxwbHZiODZhNW1l?=
+ =?utf-8?B?SzJSTmVzWGxTY0FkZVh1WXZOdjlNYmEvN2dkMHY0Z0J6RnVoRzdsTWFlamJJ?=
+ =?utf-8?B?dzJYS0NpZnVFd2M4SlBvMVc2cTFNeEVPM05jamU5a3QwWUxJQUc0SHlTQThj?=
+ =?utf-8?B?RGJUK2ppUkxlYXdoT0tqMWh1dUVvNXdKcXhRRCthTnVYNDFpT3RjNmJSQ0s1?=
+ =?utf-8?B?anlzbDZUMXJVb2hNajVCcVJ0NHJnV2w5UVBMTVJPbzB5Nm5IQUIwWEhzTW15?=
+ =?utf-8?B?ZjBra0phTGNxelpjN2pMVXpoZklGRTNxM3V3M3drR1phMDJyU1R5bmhkQ2l2?=
+ =?utf-8?B?L3QxSkJydUJoa0xsTHdQVkJVQW83UzNoZlZDZHRxekxPNUY4bFc1bFNtVWU1?=
+ =?utf-8?B?cVI1ZVlMUE9KaFhWT2hqVUtBVC9JVEJKSFFoSE5RMG56eUFOVWdDWU12ZEFz?=
+ =?utf-8?B?cDdSbmdNOXFITnpXZW9LTjNnVENkSXJoOXE2cUNzNGd1TFh5SzJOWGFzcjZX?=
+ =?utf-8?B?MlE0VVk3dDBmcXRFQkcxUWFZSC9oNjFQdUVqL09lWnk2WHVIMExJSTMrVGZ0?=
+ =?utf-8?B?KzlHZ2pZMEozUkt2emFYdW9Ed2Z0a0FXb2hmcEhCNFlGbTB1UlJoNnNKdm9J?=
+ =?utf-8?B?NURjNWN6RDhxT0tYN3ZWaWZDazVQMWF6S0E1U1B3WVlQWlM0aDNYSHVOYy94?=
+ =?utf-8?B?NlFSMGZPSjQ0Y0xvalNPaE1iZjZNdzN4akN0cThBc21oNXNZZ2pYc3U5QlF0?=
+ =?utf-8?B?T214eWRBWXVTcUg1aGRrQTVWQlpQRG1IRllGMXRMSWlRR3RXTkdNcUMzVHJ4?=
+ =?utf-8?B?TmlmcEZXQm1QT0FRVU43RVo1a1NFdkV4MlhzajFQc25GclFJbjdOT0tFcHh2?=
+ =?utf-8?B?SnJ3YzlWRENZTmkvNjdtNGFJeE4xWEhiWDNrU2Y0aW5XclVpYkJVckl6OFl1?=
+ =?utf-8?B?M3JvSlhiNEhNdVNRS2wrS1dWU3BzejV0VVVicUY3ZUlTSkxrNDR6WFpjaU9R?=
+ =?utf-8?B?RkZXWHlBVW1XWkk5MjdENWphS3k5THV5eGZOZExDYzdscytnYVFFWUIxalpK?=
+ =?utf-8?B?UU1KRDdmSE1TR0pXQ1BvZG5JUHpSZEVBMDRNRnQwYzBQUWd5clBXZFQvNnNw?=
+ =?utf-8?B?SjRqeVVIY2pNTHYrVjgrNldJTVU1YmpzaVlZdHRtYlB4cXlNM1A5aVNjUE42?=
+ =?utf-8?B?Yi9LK3BhMllUY3ZOQVFxMmQxQnB2MXh6TkxuQkJ2UG1GaFExZnI1TnVGTUFw?=
+ =?utf-8?B?UHhjenpRdlE0bzk2SDZOWUc0K2ttVEV5MkNlbkR2WDBmc0tWYWdEUEF1dkpN?=
+ =?utf-8?B?TitLTFExMHVEZGxyL2liZWIwdlZ1Y0tDREhwODZ2TEFHQVJHYWxnbkQ0SWZL?=
+ =?utf-8?B?TDlZZkpDbzhwYnFqcE5NaG50d0VGSURNS2NqeVhiZ0FNSzIwNjNMV1M3UmQz?=
+ =?utf-8?B?ZFplVTN2cjdSbmZIQWRxdmtUNFp5Ulk1SzNVcVZTb2YrbDB4dnUyNStEYjQ0?=
+ =?utf-8?B?dGxQamRVWTZCUFMwbGNpdTBLa0NPdlBLZi9GNXd6RFVMYVhJdjMzV1Z2OEY2?=
+ =?utf-8?B?czZuT2EwdlE1RHRUZGlZQ0FpMmRyTWJMckRQcHEydlB5U3draTNXejVLSXQx?=
+ =?utf-8?B?RERZYitwaFdXMjYvNmZJZmJhWmsyMEludWM0Q1BxYnowS0tpd25SZUVTaWM5?=
+ =?utf-8?B?LzdKS1UwaDVET3lEUDlYeTlINjMwSDBvQi9tbjFQZ1MyUXk4akp4bFRTdzhx?=
+ =?utf-8?B?Y1FDU3lWcll3ZlJhS1FVRWRyd2pnVmZWaFpROHJ3UUpjSUdKbmVOdHE0VTVj?=
+ =?utf-8?B?V0lvalVGNUVrRFNoVVRUUXpZemdXQmhiRjRPNzNwcVQrc2NPV042S2dCMVJZ?=
+ =?utf-8?B?cFcwUDljREdnUlVMYko1VVd6NkpPZ2l1WmhLY1pSMGNGSE45Y0pkcmdBMzJw?=
+ =?utf-8?B?MlluTCtGQ3lZWC9kNkl4VVVMWnRQZlVKNzRiSEdoM3hNWVJsVU44ZlNNa0or?=
+ =?utf-8?B?ekE3dGs1bWlUU0FZK0s5cDlBbDUyUTNCUlB6TThSaEVJREFpR3I0NXBVT0hx?=
+ =?utf-8?B?Nm5rR3A3SFFtUEd5RlNTQSsvTG1kdTJVd1gvYW1UWVBjK3RTUkFFbVB4d0pl?=
+ =?utf-8?B?bXgyOUdDU3FHdkxLeFNCWk84UFJ1SC9XQVB6MS9qYjdOTUJVZG53MUdBVS9t?=
+ =?utf-8?Q?Uj94iGc8jy/bgjyXGC?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 068fc850-0919-4cfb-ee75-08df4ea7eb5f
+X-MS-Exchange-CrossTenant-AuthSource: CY1PR12MB9697.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 06:05:22.7078
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: sctOcQJxqECUXVeuDXK95bW3WIUQ18LsJhvwV2h9LIDuUxfdw+FKLCQDh1cuifNY
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW4PR12MB7214
 
+On 11/27/2026 9:59 PM, Shubhrajyoti Datta wrote:
+> The firmware-supplied offset and length values from the RPMsg payload
+> are used without validation to index mc_priv->regs[] (REG_MAX entries).
+> A malformed or buggy firmware message could access past the end of the
+> array, corrupting adjacent structure members or kernel memory.
+> 
+> Add bounds checks for the offset and length before accessing the array.
+> 
+> rpmsg_cb() supports messages split across two RPMsg callbacks. If
+> validation fails for either part of a split message, discard the entire
+> message.
+> 
+> Fixes: d5fe2fec6c40 ("EDAC: Add a driver for the AMD Versal NET DDR controller")
+> Signed-off-by: Shubhrajyoti Datta <shubhrajyoti.datta@amd.com>
 
-在 2026/11/28 07:25, Borislav Petkov 写道:
-> On Wed, Nov 18, 2026 at 11:03:30AM +0800, Qunqin Zhao wrote:
->> From: Qunqin Zhao <zhaoqunqin@loongson.cn>
->>
->> On Loongson 3C6000 multi-node systems, when the EDAC driver running
->> on one node accesses the memory controller registers of another node,
->> the read operation may timeout and return random values. This causes
->> false CE error reports because the random values in CS0-3 (low 32 bits)
->> are misinterpreted as valid ECC error counts.
->>
->> For cross-node accesses, check CS4-7 (high 32 bits) of the ECC
->> count register. If the valid-cs-bits firmware property is set and
->> the high bits are non-zero, it indicates a timeout or random value,
->> so skip the report and return the previous count.
->>
->> To avoid undefined behavior on 8-CS systems where valid_cs_bits=64,
->> guard the shift with a bounds check (valid_cs_bits < 64).
-> Do NOT explain the diff in the commit message!
-Will fix.
->
->> Signed-off-by: Wu sheng <wusheng@loongson.cn>
->> Signed-off-by: Wang Jinwei <wangjinwei@loongson.cn>
->> Signed-off-by: Qunqin Zhao <zhaoqunqin@loongson.cn>
-> Do you know how SOB chains work?
->
-> Please refresh on the documentation:
->
-> https://docs.kernel.org/process/development-process.html
-> https://www.kernel.org/doc/html/latest/process/submitting-patches.html
+Copied from internal sashiko run. Seems valid, please review/fix.
 
-As documented in  https://www.kernel.org/doc/html/latest/process/submitting-patches.html
+The new check bounds length only against REG_MAX, but nothing compares
+length against the len argument of rpmsg_cb(). Can this read past the 
+end of the received RPMsg buffer?
 
-"Any further SoBs (Signed-off-by:’s) following the author’s SoB are from people 
+rpmsg_cb() reads result[ERROR_LEVEL], result[ERROR_ID],
+result[TOTAL_ERR_LENGTH], result[MSG_ERR_OFFSET] and 
+result[MSG_ERR_LENGTH] without checking that len covers the header.
 
-handling and transporting the patch, but were not involved in its development. SoB 
+Should the patch also check that len is at least the header size, and 
+that (ERROR_DATA + length) * 4 <= len?
 
-chains should reflect the real route a patch took as it was propagated to the maintainers 
+Is the offset != mc_priv->part_len condition safe for messages that are
+dropped or interrupted? part_len persists across callbacks, so an
+interrupted split sequence leaves it non-zero.
 
-and ultimately to Linus, with the first SoB entry signalling primary authorship of a 
+> ---
+> 
+> Changes in v3:
+> If it is a split message tben discard both the messages
+> 
+> Changes in v2:
+> Sashiko comment
+> "This is a pre-existing issue, but are offset and length validated before
+> being used as indices?"
+> 
+>   drivers/edac/versalnet_edac.c | 16 ++++++++++++++++
+>   1 file changed, 16 insertions(+)
+> 
+> diff --git a/drivers/edac/versalnet_edac.c b/drivers/edac/versalnet_edac.c
+> index 2019a0f102c6..405d994303c7 100644
+> --- a/drivers/edac/versalnet_edac.c
+> +++ b/drivers/edac/versalnet_edac.c
+> @@ -607,6 +607,22 @@ static int rpmsg_cb(struct rpmsg_device *rpdev, void *data,
+>   	length = result[MSG_ERR_LENGTH];
+>   	offset = result[MSG_ERR_OFFSET];
+>   
+> +	/*
+> +	 * For a message that is part of a split sequence, offset must
+> +	 * continue exactly where the previously accumulated data
+> +	 * (mc_priv->part_len) left off; otherwise either a fragment was
+> +	 * dropped or this is an unrelated/replayed message. Reject it and
+> +	 * reset part_len so a bad fragment cannot desync, or be used to
+> +	 * smuggle data into, subsequent split messages.
 
-single author."
+Trim this explanation. Few checks are self explanatory.
 
-Perhaps I should do it this way:
-
-Co-developed-by: Wu sheng <wusheng@loongson.cn> Signed-off-by: Wu sheng <wusheng@loongson.cn>
-Co-developed-by: Wang Jinwei <wangjinwei@loongson.cn> Signed-off-by: Wang Jinwei <wangjinwei@loongson.cn>
-Signed-off-by: Qunqin Zhao <zhaoqunqin@loongson.cn>
-
-Qunqin,
-
-Thanks.
-
->
+> +	 */
+> +	if (length > REG_MAX || offset > REG_MAX - length ||
+> +	    result[TOTAL_ERR_LENGTH] > REG_MAX || offset != mc_priv->part_len) {
+> +		dev_warn_ratelimited(&rpdev->dev,
+> +				     "Rejecting the faulty message\n");
+> +		mc_priv->part_len = 0;
+> +		return -EINVAL;
+> +	}
+> +
+>   	/*
+>   	 * The data can come in two stretches. Construct the regs from two
+>   	 * messages. The offset indicates the offset from which the data is to
 
