@@ -1,47 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796062433;
-	b=4ie/IG/AahqgH8XhYSj33Bw1O9S2uO3Ss+V/uhbeeBMq8VYf7QuanqM0TxYvIHIHUugh
-	 pu9mCPiER+dVZU1Ge8nG2hvSBJEUuOf4GFunNrhbsVeRTekrkpX6KHYeJM7QpVP0R5JvQ
-	 ca3R+SdD1f4LU/MsNHvuJ8+e92lCMBpCIXRrsVcDiroL5SIxs0575ja8z7y2xmVgyYff8
-	 1pZA+dKKztx4gzocJqfif9y++NRvyn8ydPZPcqTrIkL6Srq6xCVf7sQLlOI/AP2mmWroe
-	 +M4aK4my08xPE9plM4CTwuESDll1NOTGMghmOnVzjdZYIOun4xaST0gDJa+TUyFumUA==
+	t=1796064177;
+	b=httU6nvdA1Qrm/K8IEIiasx++0F8sjl4lnoxo12NAXeHpLFI20ejJJ+4DqyjBQ79nATg
+	 lNjZnCU4FASWoIxaXQP9UdetV0BWsIylshhgTZjHCq0p6sUJSy9A4JwsoTEYWw3/OAPpq
+	 DAIfn3+2jMrnCtF9VuCX+S58nMwIqfxnXmjygbtBGMJA+I2S2cNwdrBddjEQwSSaLpNF9
+	 bXNTh9qdZ2BfbYOY1/Es7G+u7zM8Xfuf91+h6H0GRHi2etL9UZABLsf+8zV9+vLFIhrCs
+	 p7aFkiRFSvwWWisms9NjhnPHnV05GNmbZhwDFTAnY7jpl6zGro4zsSgvmlPJFhK0R5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796062433;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:Cc:References:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=e9NqH62ugchJhSmEZIxRyj6ajuHFV2ISKhqDH9/eJCE=;
-	b=uqQm4FyR7ZPYjNygUNp5HglOmAGMDAgpnrt1wg5190+VEL6LmsBdoJwEhypJZalqs0D2
-	 2/zzCWFQaIX7hKsHv0uiO5ZlUnFc4EjntNo4/0y76XkKtbIF8r3BQU2Y3PEg0aaYN1e8/
-	 Bp0aL+awPWl4XRJQhc9tmNpbQuwuOTSQgDSCxcGx/n81PbJTMNX6Q07cfkA6F+HYnNYkH
-	 S7ZktOCqDnLqBwuyAFQY8fmsUOQyDv+H3eMTYOXcfdB79dC62bu6q2+KKFRFwkLdgWE7S
-	 WZf/v6UJlveJOo/+jsU9bqSLbBqUgCCMc4/jnZhqAPKGmxgE4lkXgtx66t1ckabUY/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796064177;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Content-Transfer-Encoding;
+	bh=S1/yefOREAG1wZwPJDqaShnqpcEYWfveAjAtcrMnUHg=;
+	b=po4+gKuT/lJidgzFlmUk05n31/3Hpgb0MlY/7LVv1Yay+xtiuPe5oGB6Dgmqg+XYsHTe
+	 WokHz9h0w9LFGHOcN9xofwR8KjLzHMriWAZU2ENxmKFQlMle363FSgWjNU5EbKJmE/naB
+	 oM+jAi2dHfCFXdoWieFb2Hbh2buwd3GCIgEVUCwqiNK6lks9m31xJwpqOppzGcopnzIyC
+	 H9kcIerGALDy6nitrQjmhXWp3HAtWvelRSs3gg5HLunxSDIghfVN92Jz8xH3tcazD7R2T
+	 CIdjtO/YNxwPKbaaI7irQr77hzwmtoa+RCuT9HdH/Zb8bBXTpOYfhprtbb/SvRdoMcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mn0Ftxvt;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=alien8.de;
+	spf=pass smtp.mailfrom=alien8.de;
+	arc=none smtp.remote-ip=65.109.113.108
+Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15C29606A31C;
-	Mon, 30 Nov 2026 18:13:52 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mn0Ftxvt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED6BC1F00899;
-	Mon, 30 Nov 2026 18:13:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796062432;
-	bh=e9NqH62ugchJhSmEZIxRyj6ajuHFV2ISKhqDH9/eJCE=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=mn0FtxvtcyrCpUqhvWPOrgfymKPj2ws6cNZiSRfHXux1zeifJ2OWcCjERkFOn5Rg0
-	 FUGB9V0IPKSPc2AEIjUJVqVg/sFozwrpBmSUc4tjfeSTldQEsp+OZwntNRT3Eam2t5
-	 FnSaPtyhkNMZMJ1Ce0RSdXoh6eUIVRFJeUDOgyl7MwicoD/s91rhba0xgVDCfz+6Rt
-	 fWsn+kbesJBgy3BmsUfzn+o72sO+wazvXF9c10tU/K4CUw7B8OyTfnf5+rIKI16yCC
-	 srdExVujHMPaKc39Nvi9dSLgsuakZ705MRsiJk7CbdWPrUaDtu7h+SOMid7unHtWaA
-	 2QrzWPy75JHZA==
-Message-ID: <a66f3a0e-4724-4b73-9768-4b9d8305ed55@kernel.org>
-Date: Mon, 30 Nov 2026 12:13:51 -0600
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62CA2606A31C;
+	Mon, 30 Nov 2026 18:42:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62CA2606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 754ED40E0140;
+	Mon, 30 Nov 2026 18:42:54 +0000 (UTC)
+X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
+Received: from mail.alien8.de ([127.0.0.1])
+	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
+	with ESMTP id UuphyEuxAfwq; Mon, 30 Nov 2026 18:42:49 +0000 (UTC)
+Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::2b])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
+	(No client certificate requested)
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id D2D8840E0218;
+	Mon, 30 Nov 2026 18:42:35 +0000 (UTC)
+Date: Mon, 30 Nov 2026 10:42:32 -0800
+From: Borislav Petkov <bp@alien8.de>
+To: Qunqin Zhao <zhaoqunqin@loongson.cn>
+Cc: Qunqin Zhao <zhaoqunqin@163.com>, tony.luck@intel.com,
+	linux-edac@vger.kernel.org, chenhuacai@kernel.org,
+	linux-kernel@vger.kernel.org, Wu sheng <wusheng@loongson.cn>,
+	Wang Jinwei <wangjinwei@loongson.cn>
+Subject: Re: [PATCH v8 4/4] EDAC/loongson: Add CS4-7 timeout filter for
+ cross-node access
+Message-ID: <20261130184232.GCaw3DmLel3MXp5qrr@fat_crate.local>
+References: <20261118030330.25779-1-zhaoqunqin@163.com>
+ <20261118030330.25779-5-zhaoqunqin@163.com>
+ <20261127232542.GRawoRdgSyv0fBqyXb@fat_crate.local>
+ <3e501ed9-799f-4542-b4e0-923ee7ad3de7@loongson.cn>
 X-Mailing-List: linux-edac@vger.kernel.org
 List-Id: <linux-edac.vger.kernel.org>
 List-Post: <mailto:linux-edac@vger.kernel.org>
@@ -51,127 +66,44 @@ List-Unsubscribe: <mailto:linux-edac+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-edac+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCHv4 1/4] EDAC/altera: use flag to differentiate 64-bit
- platforms
-Content-Language: en-US
-To: Yazen Ghannam <yazen.ghannam@amd.com>
-Cc: bp@alien8.de, tony.luck@intel.com, rounakdas2025@gmail.com,
- niravkumar.l.rabara@altera.com, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org, linux-edac@vger.kernel.org,
- linux-kernel@vger.kernel.org, devicetree@vger.kernel.org
-References: <20261116202854.3087673-1-dinguyen@kernel.org>
- <20261125203753.GP2156781@yaz-khff2.amd.com>
-From: Dinh Nguyen <dinguyen@kernel.org>
-In-Reply-To: <20261125203753.GP2156781@yaz-khff2.amd.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <3e501ed9-799f-4542-b4e0-923ee7ad3de7@loongson.cn>
+Content-Transfer-Encoding: quoted-printable
 
+On Mon, Nov 30, 2026 at 11:25:50AM +0800, Qunqin Zhao wrote:
+> "Any further SoBs (Signed-off-by:=E2=80=99s) following the author=E2=80=
+=99s SoB are from people=C2=A0
+>=20
+> handling and transporting the patch, but were not involved in its devel=
+opment. SoB=C2=A0
 
+This says "NOT involved in its development" - "not" capitalized by me.
 
-On 11/25/26 14:37, Yazen Ghannam wrote:
-> On Mon, Nov 16, 2026 at 02:28:51PM -0600, Dinh Nguyen wrote:
->> In commit (d4486fc3098e "EDAC/altera: Use ECC manager compatible to select
->> A10/S10 IRQ layout"), it added a way to only differentiate Stratix10 from
->> a 32-bit platform. In preparation to add support for Agilex5, it needs a
->> way to make a further differentiation.
->>
->> Make use of the driver match data to hold a flag for different platforms,
->> specifically Stratix10 and Agilex5.
->>
->> Signed-off-by: Dinh Nguyen <dinguyen@kernel.org>
->> ---
->> v4: no changes
->> v3: no changes
->> v2: use enum for altr_platform_idx
->>      use SOCFPGA_A10 for A10 platforms
-> 
-> The first revision had a cover letter but the follow ups don't. Is this
-> intentional?
+> chains should reflect the real route a patch took as it was propagated =
+to the maintainers=C2=A0
+>=20
+> and ultimately to Linus, with the first SoB entry signalling primary au=
+thorship of a=C2=A0
+>=20
+> single author."
+>=20
+> Perhaps I should do it this way:
+>=20
+> Co-developed-by: Wu sheng <wusheng@loongson.cn> Signed-off-by: Wu sheng=
+ <wusheng@loongson.cn>
+> Co-developed-by: Wang Jinwei <wangjinwei@loongson.cn> Signed-off-by: Wa=
+ng Jinwei <wangjinwei@loongson.cn>
+> Signed-off-by: Qunqin Zhao <zhaoqunqin@loongson.cn>
 
-Yes, I didn't think it needed one. I'll add one to v5.>
->> ---
->>   drivers/edac/altera_edac.c | 20 +++++++++++---------
->>   drivers/edac/altera_edac.h |  8 +++++++-
->>   2 files changed, 18 insertions(+), 10 deletions(-)
->>
->> diff --git a/drivers/edac/altera_edac.c b/drivers/edac/altera_edac.c
->> index bb95dab847b3c..78f4a1b0fc64a 100644
->> --- a/drivers/edac/altera_edac.c
->> +++ b/drivers/edac/altera_edac.c
->> @@ -1489,7 +1489,7 @@ static int altr_portb_setup(struct altr_edac_device_dev *device)
->>   	int edac_idx, rc;
->>   	struct device_node *np;
->>   	const struct edac_device_prv_data *prv = &a10_sdmmceccb_data;
->> -	bool is_s10 = device->edac->is_s10;
->> +	unsigned long flag = (unsigned long)device->edac->flag;
-> 
-> Why is the cast needed? 'device->edac->flag' is already unsigned long.
+However, you're marking Sheng and Jinwei as co-authors and you're the mai=
+n
+author.
 
-Will remove.
+Does that accurately represent how this patch came to be?
 
-> 
->>   
->>   	rc = altr_check_ecc_deps(device);
->>   	if (rc)
->> @@ -1538,7 +1538,7 @@ static int altr_portb_setup(struct altr_edac_device_dev *device)
->>   	 */
->>   
+--=20
+Regards/Gruss,
+    Boris.
 
-<snip>
-
->>   	{},
->>   };
->>   MODULE_DEVICE_TABLE(of, altr_edac_a10_of_match);
->> diff --git a/drivers/edac/altera_edac.h b/drivers/edac/altera_edac.h
->> index 9387056fd65e3..4a9da28fa96ba 100644
->> --- a/drivers/edac/altera_edac.h
->> +++ b/drivers/edac/altera_edac.h
->> @@ -351,6 +351,12 @@ struct altr_sdram_mc_data {
->>   #define ECC_READ_EOVR                     0x2
->>   #define ECC_READ_EDOVR                    0x3
->>   
->> +enum altr_platform_idx {
->> +	SOCFPGA_A10,
->> +	SOCFPGA_S10,
->> +	SOCFPGA_AGILEX5
-> 
-> AGILEX5 isn't used yet, so it could be added in the patch that first
-> uses it.
-> 
-> Also, consider having a comma (,) for the last entry, so that new
-> entries can be added without changing multiple lines.
-> 
-
-Will do in v5.
-
->> +};
->> +
->>   struct altr_edac_device_dev;
->>   
->>   struct edac_device_prv_data {
->> @@ -394,7 +400,7 @@ struct altr_arria10_edac {
->>   	struct irq_chip		irq_chip;
->>   	struct list_head	a10_ecc_devices;
->>   	struct notifier_block	panic_notifier;
->> -	bool is_s10;
->> +	unsigned long		flag;
-> 
-> So it looks like this 'flag' is used to store the 'enum
-> altr_platform_idx' values, correct?
-> 
-> It does not contain flags.
-> 
-> Consider using a more explicit name and defining the field with the enum
-> type. Something like 'enum altr_platform_idx platform'.
-> 
-> Also, '_idx' reads as 'index', but these aren't used that way. So you
-> could remove '_idx' from the enum definition above.
-> 
-
-Will address in v5.
-
-Thanks for the review!
-
-Dinh
-
+https://people.kernel.org/tglx/notes-about-netiquette
