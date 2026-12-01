@@ -1,22 +1,22 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796093213;
-	b=h+bwhk6veI9YyB6qIKDcN8DJ3wCfaodOF9Ah7PdCJKo90TQT74636hq3wlLw2TBXPNWe
-	 /yt3QtWMSCTtwGudqkSTUUgtCRlBVRmzo6enOaHB2qbrMwRAhiZ5400131+7wd3Wv9LYC
-	 2Xp3pwp0CrAm3gPHpb+4NzvzhWswMxFf5FN2yMcZRAyVTCIB0yBqUdemVudQQtuydcRvH
-	 7h2uRuZQHW0Be9MYzVWNKRzhWXrkFAMs9YE4J7XACvgC+G22JCWdXbIElUf9iYTmcdO3L
-	 thn0rd5J2FEaenDwc3c14+RGzGZgGNLs9Z6Z4okqx4Ay6OZsODNNyVWNOq+ogwrKasQ==
+	t=1796094500;
+	b=OD1zeY39jRciIvXJPg1+xJdI61gWZjsuEWgCxcPwe6wXW9xTHQTSovsz3E5/qgsMjQxt
+	 J5rcF21yF0L9k0lLlAN8GcpsuqmH5DFcLmB2dkgk7GY5BXlAPqMuNGKiGmBX3K+CkLP3u
+	 pdgWBe7oSFenWk31nx9DuoRkQZNuRZuCLldIydtykzsuMG9UyrizOCQitSG0Im8cVMve1
+	 22fMU/1tTN1r0YQSAdL/PI6IGagKkKZwBqW3qQb0hIIaW3cBIK8m1IGsHebWCOGFztK/F
+	 6pV5oLhCo/OCH2Q7uC+MuShtd6akkIxow9eWwdciM3XQJGKxrfFf/KPgCl74R5cF5cA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796093213;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796094500;
 	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Content-Transfer-Encoding;
-	bh=SNY8z5W8T2deX7vgqNKaRc+FHnwEMAONlWstpsaU+N0=;
-	b=5HdWu5BMW5U5dkZJmAvearvZjqFDJtnQiH+fsWueYd9pTR6q1BCR90ULd9mPtrEN7nPz
-	 KW3lbF8Oy8gt2LoE1oqI3pgZP9KuLkpfoYqeeuOtn0S+q9RiLEpXZt/UQKmjxdBu4/5Gx
-	 62U5ievFzIXSkw1pjuF01MicvoZRjKq1dlZusI5L1/040N43PsSl5q1szhBHtxCC8v3jl
-	 s13TYi598ZFsL+q8sjOI9x4LDiCKVwBlhzAALTYQXTwdAcTDqohqjq1beFsUv+jnhgzoP
-	 htZ98jxi6gH+oQTEd14BdCWFxVkgAcTbAR6ffMGgZEfkeM5DjDsz9SnZEftl7nnvlyg==
+	 Content-Disposition:In-Reply-To;
+	bh=NMjZUT6iRUzgUYxkze8l6g16YnDTp0p1LCM52Ul6/M8=;
+	b=J6wag3SLPRksKz0JJnacugaPu98E/InjShj5+mVMgtfmzpdYq1nDvEeVkfQitnc91ErM
+	 YxbgudCOS8NX77JU8EWYULIPgy0e4zrlWO2dCeYYDx+zrxptluAQiwhNfv+idK5sDHdbU
+	 U0YR0x9/NOuugACuzEALR7j8z4skpIsBYOt/ej9RguNwFfeiVyBa4VmfBhh36OO0Y1Syd
+	 eP/ZpYYL7J8BwOCU7HAqgeDDpg1gAAx5/uYWK8bX/+A1aKEFoUDlyoV1ZMdY8UgJG6Frx
+	 DaE1iRqzXUnGl+YfpunwBQn+BsAxkCTij9ZdkySG7e8c5ZYyNOyBFD6q7jhoDKe/Lvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=alien8.de;
 	spf=pass smtp.mailfrom=alien8.de;
@@ -25,40 +25,33 @@ Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84623606A31A;
-	Tue,  1 Dec 2026 02:46:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84623606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47DC5606A31A;
+	Tue,  1 Dec 2026 03:08:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47DC5606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
 Received: from localhost (localhost.localdomain [127.0.0.1])
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 2E07340E0140;
-	Tue,  1 Dec 2026 02:46:50 +0000 (UTC)
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 6DADB40E0219;
+	Tue,  1 Dec 2026 03:08:18 +0000 (UTC)
 X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
 Received: from mail.alien8.de ([127.0.0.1])
 	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
-	with ESMTP id VcPxgrqO_lY4; Tue,  1 Dec 2026 02:46:47 +0000 (UTC)
+	with ESMTP id sTu0nwVVHpSp; Tue,  1 Dec 2026 03:08:15 +0000 (UTC)
 Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::2b])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
 	(No client certificate requested)
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id B16B040E0218;
-	Tue,  1 Dec 2026 02:46:38 +0000 (UTC)
-Date: Mon, 30 Nov 2026 18:46:36 -0800
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 5303840E0140;
+	Tue,  1 Dec 2026 03:08:08 +0000 (UTC)
+Date: Mon, 30 Nov 2026 19:08:05 -0800
 From: Borislav Petkov <bp@alien8.de>
-To: Qunqin Zhao <zhaoqunqin@loongson.cn>
-Cc: Qunqin Zhao <zhaoqunqin@163.com>, tony.luck@intel.com,
-	linux-edac@vger.kernel.org, chenhuacai@kernel.org,
-	linux-kernel@vger.kernel.org, Wu sheng <wusheng@loongson.cn>,
-	Wang Jinwei <wangjinwei@loongson.cn>
-Subject: Re: [PATCH v8 4/4] EDAC/loongson: Add CS4-7 timeout filter for
- cross-node access
-Message-ID: <20261201024636.GHaw41DGkSSmZcfRLr@fat_crate.local>
+To: Qunqin Zhao <zhaoqunqin@163.com>
+Cc: tony.luck@intel.com, linux-edac@vger.kernel.org, chenhuacai@kernel.org,
+	zhaoqunqin@loongson.cn, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v8 0/4] EDAC/loongson: Improvements for Loongson EDAC
+ driver
+Message-ID: <20261201030805.GJaw46FfkSF5sHlp5E@fat_crate.local>
 References: <20261118030330.25779-1-zhaoqunqin@163.com>
- <20261118030330.25779-5-zhaoqunqin@163.com>
- <20261127232542.GRawoRdgSyv0fBqyXb@fat_crate.local>
- <3e501ed9-799f-4542-b4e0-923ee7ad3de7@loongson.cn>
- <20261130184232.GCaw3DmLel3MXp5qrr@fat_crate.local>
- <b5fa2b84-2d42-4f56-b1e8-4c4bbc69ec9c@loongson.cn>
 X-Mailing-List: linux-edac@vger.kernel.org
 List-Id: <linux-edac.vger.kernel.org>
 List-Post: <mailto:linux-edac@vger.kernel.org>
@@ -70,22 +63,35 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <b5fa2b84-2d42-4f56-b1e8-4c4bbc69ec9c@loongson.cn>
-Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <20261118030330.25779-1-zhaoqunqin@163.com>
 
-On Tue, Dec 01, 2026 at 10:40:43AM +0800, Qunqin Zhao wrote:
-> Sheng contributed the if condition inside read_ecc(),=C2=A0
->=20
-> Jinwei added the handling code inside this if block and prepared the in=
-itial patch.=C2=A0
->=20
-> I added the remaining code and posted the first version of the patch..
+On Wed, Nov 18, 2026 at 11:03:26AM +0800, Qunqin Zhao wrote:
+> From: Qunqin Zhao <zhaoqunqin@loongson.cn>
+> 
+> This series contains four patches for the Loongson EDAC driver:
+> 
+> Patch 1: Rename driver-local symbols to remove the "edac_" prefix.
+> 
+> Patch 2: Encode node and MC info into mc_idx so that on multi-node
+> systems, sysfs entries uniquely identify each controller.
+> 
+> Patch 3: Get DIMM size from ACPI _DSM method instead of using hardcoded
+> values, enabling correct display of memory size in sysfs.
+> 
+> Patch 4: Add CS4-7 timeout filter for cross-node access on 3C6000
+> multi-node systems to prevent false CE error reports.
+> 
+> Changes in v8:
 
-Oh wow, talk about pair programming... :-D
+Ok, all queued:
 
-Ok, lemme take a look at your newest version.
+https://git.kernel.org/pub/scm/linux/kernel/git/ras/ras.git/log/?h=edac-for-next
 
---=20
+You can do some more testing now, while there's time.
+
+Thx.
+
+-- 
 Regards/Gruss,
     Boris.
 
