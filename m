@@ -1,72 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796246081;
-	b=i2UNdoktBbBKTL47NEincgwGfMWY6Ew/Lp+UlHu1ZNpyAJyvNc1qCxxR3WJv3mzHtGIO
-	 aQZ4/aTwQbzijM2gpkimbTl6dLKfpk7t1hgr5QtKBuEGR7wm6W7dzcu7ASDbkjyM2W7so
-	 ALn3Q5OYUiyFJjCwBROruhYGrqKmMfH7nI84e+P8+QLp7HlW4+D93wkv/A7j4DwapyhC1
-	 7RkiX3BzqaqwhtZHDkFIWkGev68yBabprw6ijeZiBOKZt9sJgyXv21p2VA6kbiLlKj0GW
-	 zjQKj/i0XbsMr0f0c9V4o/K3gnvStmIMWryEUXVztxEuINcBlX59L0FdPwOxYLVnYKg==
+	t=1796264037;
+	b=TDMaduvMUhYd0/vELpL4bToazQDpkyVPnP58+xh3rjeGAJThxSWBogC242G1gTf0M+Hw
+	 myaCgoAUDOCfSUBaSjueN1rGRzJMQKQ7flXFB/PNY3i7QL7utl/EX6YHjc4zfP1sKxrzO
+	 fM7JC11KrvTI9LQlNFQRtVnwWkRUbdWoSC5OqscJSDG5BEXp2nrWeSuCrkxsRPZ+pTvDA
+	 +Ty+xkYfJPSNiFQZs99DZDeEGVVgId/sRPtjsvAKA9FdGzDpsXfI1gErMnAhTbvbHFCp7
+	 clPjyTk3Y/D3ln0U6lYoje/LZCsRqJHtnODoMlVIysqqTeO5XEI/23CufBdl4EGgJ3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796246081;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=cO/Zmm8WORL1Wczb0vltngW54PffKWzdzv5erQLDKuE=;
-	b=M6jdsDXnz9P5zFa6NLZYIDE1cecwzQaHYKwgJWPr/NrKAuBbCcLloI4BwaOumOUv+7g8
-	 bN9gGXscerPla32FU05ICvve2GmqperH37yLGN5QttTriyrpWDn52QWDExaWWxHJTGvx9
-	 vl/XmgFl2tpW7nY40Ayv6C0hhlTN+LVZAX1a1q1xc0WdoM2HyN+SNCfDzdF0tp/ZH4RpF
-	 eyveFoxauwmqIPKn89UVuFaAFHlYTiQpvRoHXXJwg12d0MXscbLgqyC9IRCnIwIJbkrg6
-	 26jH45f65Vp9klZraIjqgT5NtpHCuiMgaeGWPxHh3C+Zyv3ocB6qa4tvjRHv2QCirMw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796264037;
+	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
+	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=NTY3MpSYRrgE7SrkPrkMmI/UB6zhWGfwos6oSLcjK1s=;
+	b=JfJdCJfbRmBivqyCS3TJh8fGSXbIjqox5ny3otb0MhqhstDA+1PMGvpaSi/Al5xrQQHu
+	 v1tdlZ9rJVu715m2La6PXfCvHW/0yenxWMBWux+np3FwQvox6BW688+iG0vCxKkoYt58i
+	 GErj0YJzhT+v8UHXjQ6P21e+1Wt0cxPznFH4IIpIaIf0fBxVdhRku1pxIE0h5Bb+mkHBG
+	 vIUySjPw+cBXHmI4rm0lbgZWyR21yquWGS5+dyn8uq8O6yZ7A0mhqF7GDuZ+SIdhFDiIY
+	 SPITY80rkbOc3YbenynrS/E54ZJp/ugKBpI6jxEdvAhMGBl4u1+l+7R6z61604muojA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=alien8.de;
-	spf=pass smtp.mailfrom=alien8.de;
-	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=SWIUMGbl;
-	arc=none smtp.remote-ip=65.109.113.108
-Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 525B1606A322;
-	Wed,  2 Dec 2026 21:14:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 525B1606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
+	dmarc=pass header.from=cmss.chinamobile.com;
+	spf=pass smtp.mailfrom=cmss.chinamobile.com;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=GAiBoTTC;
+	arc=none smtp.remote-ip=111.22.67.137
+Received: from cmccmta4.chinamobile.com (cmccmta4.chinamobile.com [111.22.67.137])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8B915606A322;
+	Thu,  3 Dec 2026 02:13:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B915606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=SWIUMGbl
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 31A8B40E0242;
-	Wed,  2 Dec 2026 21:14:38 +0000 (UTC)
-X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
-Authentication-Results: mail.alien8.de (amavisd-new); dkim=pass (4096-bit key)
-	header.d=alien8.de
-Received: from mail.alien8.de ([127.0.0.1])
-	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10024)
-	with ESMTP id rRkq2aTOnsAj; Wed,  2 Dec 2026 21:14:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
-	t=1796246075; bh=cO/Zmm8WORL1Wczb0vltngW54PffKWzdzv5erQLDKuE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=SWIUMGbl3vnu2EX7Y3CswnuyEoTf/LJBeAQi54vSg8bUXpOZkNjT9isC9TiF6TJH1
-	 wPIL6+vEpXh6nbmL0xYiLM4jOU+tsVu4Kk4+nSjbfYK3BOKJ9Lh9Nous9oEtVxqreY
-	 ftF4SHzTaJl6wjGXwxrB7UzoP7TwLJsoB9t15ebRuJPzei3WLBzkmy4TZi5NiR/ROh
-	 UGsRk+WcnHptm1zq3fPwsqNpTQFXRunSM6rm9GdfhBXHgwLF+TBwO+Px0ZTrp/oStz
-	 7dGGwe7GvkG7u8eJIsbl+2uReb12CFRjrNWKB2lr8QbFx2nNjq4G7syUBn3frxJbJC
-	 N4meoffSCJzj9XJT23XvxtmguwbNyAbllI2y9VFZFVAj1JyZH/SHv7c5Yso9c/B846
-	 BMQmVzcqKkl1qcuLeZEc4BWpLwuW2Syex8U/4uSEx7ostP/4kbLLT17dvCzqsC+nh0
-	 Y63LMQHS3CFJacYqxQJ/TWA6RFNfx87J1aaihIJP+RxiYze/eny+qg0pRBTa9IvZGj
-	 UU5dkiI8gr8Q9XCSCMIO9cSwMyffMlC50KwsNdj4CnnTLLr7o0YcDC1ScvFqQF46x2
-	 2BephnpWzXnbJTVf3C8rA89wwKbI/lB1TmzSTCHDwqY9iY66mxzcCKhmtpskqS0ksZ
-	 3xX5S8a7PVoLa3qhlnKdvXV4=
-Received: by mail.alien8.de (SuperMail on ZX Spectrum 128k, from userid 1005)
-	id 4E80040E0252; Wed,  2 Dec 2026 21:14:35 +0000 (UTC)
-Date: Wed, 2 Dec 2026 21:14:35 +0000
-From: Borislav Petkov <bp@alien8.de>
-To: Aibing Chen <chenaibing@cmss.chinamobile.com>
-Cc: Tony Luck <tony.luck@intel.com>, Qiuxu Zhuo <qzhuo@nvidia.com>,
-	linux-edac@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] EDAC: enlarge the DIMM label buffer to cover the worst
- case
-Message-ID: <20261202211435.GAaxCKO984UgP1llg5@fat_crate.local>
-References: <20261126050905.1745-1-chenaibing@cmss.chinamobile.com>
+	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=GAiBoTTC
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=GAiBoTTCeVS3ZdYnCtdVO/GQvwE6ikPGFcVl2pCgd7q5UI4J9/FqtTRUazQ3XUreU+4XUTBMuTR9u
+	 A3+RFnWNXO9ZHxt8vpRuv7Cm2ocspDa027b3l3R9Zc+e9aTWC98zrPkshTIWZ8xTWcy09nV4dZUaD7
+	 QNCv0m4QVWgh6Hr0=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app04-12004 (RichMail) with SMTP id 2ee46b10d0605e4-352f2;
+	Thu, 03 Dec 2026 10:13:52 +0800 (CST)
+X-RM-TRANSID:2ee46b10d0605e4-352f2
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from FHD-W7400297 (unknown[10.55.1.70])
+	by rmsmtp-syy-appsvr05-12005 (RichMail) with SMTP id 2ee56b10d05e375-59302;
+	Thu, 03 Dec 2026 10:13:52 +0800 (CST)
+X-RM-TRANSID:2ee56b10d05e375-59302
+From: Aibing Chen <chenaibing@cmss.chinamobile.com>
+To: Borislav Petkov <bp@alien8.de>
+Cc: linux-edac@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] EDAC: enlarge the DIMM label buffer to cover the worst case
+Date: Thu,  3 Dec 2026 10:13:49 +0800
+Message-ID: <20261203021349.462-1-chenaibing@cmss.chinamobile.com>
+X-Mailer: git-send-email 2.50.1.windows.1
+In-Reply-To: <20261202211435.GAaxCKO984UgP1llg5@fat_crate.local>
+References: <20261202211435.GAaxCKO984UgP1llg5@fat_crate.local>
 X-Mailing-List: linux-edac@vger.kernel.org
 List-Id: <linux-edac.vger.kernel.org>
 List-Post: <mailto:linux-edac@vger.kernel.org>
@@ -76,44 +69,43 @@ List-Unsubscribe: <mailto:linux-edac+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-edac+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261126050905.1745-1-chenaibing@cmss.chinamobile.com>
+Content-Transfer-Encoding: 8bit
 
-On Thu, Nov 26, 2026 at 01:09:04PM +0800, Aibing Chen wrote:
-> The DIMM labels are assembled with snprintf() into label[EDAC_MC_LABEL_LEN
-> + 1], a 32 byte array, with formats such as
-> "CPU_SrcID#%u_MC#%u_Chan#%u_DIMM#%u" in skx_common.c and
-> "CPU_SrcID#%u_Ha#%u_Chan#%u_DIMM#%u" in sb_edac.c.
-> 
-> The worst case gcc computes for these formats is 34 characters plus the
-> terminator, i.e. 35 bytes, while the array only holds 32.  The labels fit
-> in practice, but -Wformat-truncation is enabled for W=1 builds and
-> COMPILE_TEST configurations turn it into an error through CONFIG_WERROR,
-> so these two files do not build today:
-> 
->   drivers/edac/skx_common.c:790:87: error: '_DIMM#' directive output may
->     be truncated writing 6 bytes into a region of size between 0 and 9
->     [-Werror=format-truncation=]
->   drivers/edac/skx_common.c:839:79: error: '_DIMM#' directive output may
->     be truncated writing 6 bytes into a region of size between 0 and 9
->     [-Werror=format-truncation=]
->   drivers/edac/sb_edac.c:1670:85: error: 'snprintf' output may be
->     truncated before the last format character
->     [-Werror=format-truncation=]
-> 
-> Raise EDAC_MC_LABEL_LEN to 34 so that label[] is 35 bytes and covers the
-> worst case: struct dimm_info and struct edac_raw_error_desc grow by three
-> bytes per label, 24 bytes for the eight labels of the latter, and the
-> stack buffers that the drivers size with this constant grow by the same
-> three bytes.
+Hi Boris,
 
-So you're basically saying that we should "fix" the code in order to
-accomodate gcc's wrong estimate? I.e., wag the dog?
+On Wed, Dec 03, 2026 at 05:14:35AM +0100, Borislav Petkov wrote:
+> So you're basically saying that we should "fix" the code in order to
+> accomodate gcc's wrong estimate? I.e., wag the dog?
 
-And a W= build should be -Werror?
+Fair point - src_id and lmc are u8 and the channel/DIMM indices are small,
+so the labels always fit in practice.  The change only tries to keep the
+build green.
 
-That second one sounds particularly nuts. A W= build is there to issue
-those additional, false positive warnings and -Werror should be explicitly off there.
+> And a W= build should be -Werror?
+> A W= build is there to issue those additional, false positive
+> warnings and -Werror should be explicitly off there.
 
-IMNSVHO.
+I don't think W=1 should imply -Werror either.  What I hit is a different
+thing: CONFIG_WERROR has "default COMPILE_TEST", so an allmodconfig build
+with W=1 does turn these warnings into errors:
+
+  $ make allmodconfig
+  $ make W=1 drivers/edac/skx_common.o
+  drivers/edac/skx_common.c:790:87: error: '_DIMM#' directive output may be
+    truncated writing 6 bytes into a region of size between 0 and 9
+    [-Werror=format-truncation=]
+  cc1: all warnings being treated as errors
+
+Given that, the options I see:
+
+ 1. drop the patch - the labels are fine, gcc is just conservative;
+ 2. use scnprintf() at the two call sites, which bounds the write and
+    does not grow struct dimm_info / edac_raw_error_desc;
+ 3. keep the EDAC_MC_LABEL_LEN bump as sent.
+
+I'm fine with 1 or 2 - which do you prefer?
+
+Thanks,
+Aibing
+
+
