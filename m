@@ -1,99 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796345840;
-	b=sljEO2CxjwFJcwN0ptXsa6UycrSQ+nWH7FH+PJQ46FA/WVJiguW4Oo3D5fnkTPovhZyK
-	 rfwAnrDcQlp02I1VWkKnaKdvXAsKn7psLzs8KLQJc7RbqOVp5P6urodWcWeIm6fb0lPnw
-	 InBk4bCp8tbvZHR281ACSvfV0QdBxxWwQ5H8wle2LdiCMhwRSh9JHg4xs+O3K5XjWc9op
-	 F0i4RETyeWW0Sz21VrMCjSJkSKTXQ4DrwjbkzdG1tbnH1YAArAAluvNsAmvyfJcFOdJ1N
-	 QhqJhBChMbo9KcAXIkQ5IksX2wBLvgZBu9VTK2jV85DWHPP1dtevDD12ZTerBSk9yqw==
+	t=1796349362;
+	b=OrMZ+gVnT/umh2MKN76MiwYUbmxVTdHjWkevqOShND4kB1s2/eobttWMUFC4RCTfoyJQ
+	 jykpeEg6qZ+zIZ4pGKvjrERg0L7Tb4vi/jVZavhBJd2FUmOQMwK3k3QlF4H12qmtm+8nf
+	 55Xfy9IhDLJXARvpT7S+98RkTVm0m7T1Bg9VIy3k7eZ+Z4j6IbIaf/vwW3GfYQulmfJG6
+	 4vWPhWdzVCOGGsU/k4Ns2RID0WJMA1jE4abvbUMwZ3oFkwpGbvFT5CkC/s2RmzW1xpBuG
+	 94fQV9Gigct/UG0eg+RWI1MapBFmexLFdgC9g8ZTRcfD1qzqTdMRNtNm4/a7+av836Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796345840;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=qLbF7q3hPNhpqDYYSIbbmtqSY1/QWZrWb0kSvliYUSs=;
-	b=FTPJ+6ZI7C/7dMStLd6WsWbrVBtIGY+Xjo1yXpHcIXG/ZcMDjX+OqKpJpANdqHOr/4Tb
-	 Hcl0z1fK3Mm2mq+bJjD/OPRGVTSWLDDCw8pNv1ipnS2ULGlc3gio+IGeAwpWEtVsQPP/y
-	 aA9hYAmUep1GI20QFIAoA2CCpP09mOA700GULwDKFADpHSRda8F8so8kgMECXl5kPXfc1
-	 zs2Xgk21pGyrELCSO4nB1CKKFqcwSiYjyGSJzySuuIBHYmtYWFUK3SOhxx9cHHw51NWC9
-	 20QP4D5/yhGgwKcywBAo9Epthf0wjW+7C41Go2kGpwzXqCyqz0FC3o+Xc2J0NVkQ95g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796349362;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=l/YEDpmqjZIvUMajA8+6T/ekpAnSPmMVnmaNGSmNRWs=;
+	b=Iw75Ovcc78XgY85FEGacax2DCnkJiai+VYal6PSJMTmevFts73Mlw4rRrvkZnR2tBTjx
+	 qGWg8D8blfZesA+pIl1+UYy1/38aclPshdimvHGjo4v8j5QveJG1wzoZOTt/O+1A/fqiH
+	 a1vJPE94um6ZIe/boXTmbvyiV6SV7bbFkC9qfUC1vzokLcnPdwF/yt0JfUMoaCcYosMFz
+	 LdmTUpETsbYXC6puOaDcmbIKVsPBLaEyAn/XXNz6hwMt8EGFZdS75BWMNO3tYl0PMYmFH
+	 ShDzmssx1c1oAj2/pL1rtm0gwypw6PXoKWuomVDq9aDYVCtKtE05kXxowvho9PdhPOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CF2j3IUq;
-	arc=none smtp.remote-ip=209.85.214.173
-Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=OyQlRt20;
+	arc=none smtp.remote-ip=220.197.31.5
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C718606A322
-	for <linux-edac@vger.kernel.org>; Fri,  4 Dec 2026 00:57:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C718606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97699606A322;
+	Fri,  4 Dec 2026 01:55:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97699606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CF2j3IUq
-Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f07a960666so4329325ad.1
-        for <linux-edac@vger.kernel.org>; Thu, 03 Dec 2026 16:57:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796345839; x=1796950639; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=qLbF7q3hPNhpqDYYSIbbmtqSY1/QWZrWb0kSvliYUSs=;
-        b=CF2j3IUqci8xLkTs8jigPugzvN5TVaqz4MzMUrFsJNSNkpshs2kz+Na0yO9KFYiMfD
-         azV+j4+xg/U2PNQe43PKxp8LRLXUdd/SoGN7TXtMSo9OLGFFfTwnK1ZkEkTG7zGztQQl
-         /LdgwmpeHjXTMI/0Uy4q98/66F3+DL8if6uP/1wIkfEMk0/L4grFmy5F/s66BGJyd+2O
-         eQ4eBQuNEKSxRTZKHjf7ENKEqT0cvIOIB3+16s0MbP5ZHnBah+9eVboRQXuZHc7+YJI1
-         3w5uicR03vqD+NI4u7mFiD5HJfeCBoDlJTinnJeptSHuFlV11pfdc6dC8KTKDNuFaXnA
-         jWTA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796345839; x=1796950639;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=qLbF7q3hPNhpqDYYSIbbmtqSY1/QWZrWb0kSvliYUSs=;
-        b=SLtwkzGXRBzbB9xX9s43UfEvFcT2SrZEdkn/N9hA4MatoLFQ6fX1rQwFUpdebUsy5v
-         Egv3nXfcrg8iTcMa3xxbI+CfbI/Q5muPvDQgpgyUkqEGa5wGoQkyUTdipzPlwpvdXc6w
-         Gbf2yOEomRJiWj1k0Mk6VT/VJUFKkTZVN1aj2Z7BmCJK2TmE9/gxYSLjdIE2Swd8DK0+
-         aXyLDCKvh7LfdVUZlfaHjG3Xr+0vltbrDa5U2niGdA+WPImRPf5Y8iYLjEf/0mzwGLdq
-         TvWyDHQm98BRxBKHlrOL0bztZMY57rEpW8K/gftyTztNXWfpsYjDtavnRZHTW0c6Fkuc
-         uJyQ==
-X-Forwarded-Encrypted: i=1; AL+hErGF0MLcuGZ+7fXR25+MnRnQuSigLZ5mvygYqQl9f6pr8qAarwkc6dOpmhm0SKy6wQLsfwwij06/7DYR@vger.kernel.org
-X-Gm-Message-State: APuU4Z+oRR4yLJl1HhUzsEjAAuFtuT0lERWnq/qH0iPpM5X7ljLcPUle
-	TiiWkKvIdZtHevUC5sVCtq1FoHscs9MO738AMuxrjeCmUBLtm2HktyZJ
-X-Gm-Gg: AZFdTZd9bmupYsu8NA3Dq68XiOPoPvi15Ativ8JELcJl+x/pu/h9XwCIMSFbg5yoaqo
-	A8LBsUix//v+yVbZu9mbjxdNKTberj+B54myi7VMWEqOW0iI74EdxtT95RYA8AyhlaRf9nWb0W9
-	eBbaD6PYlTy2rKRyfDdvYPFiZ4OBsvJVLJK6n7u5gGQNq/KSHxBdomDTN21ANY1sezTikyPMflv
-	ZRtWFBtJu4XL7AzUjUxb7ZpsqpXXoQdi8C4Ocy8BuqcDUQTK3yU7jeveb2Tkpeo2Mqg+n7VdTZA
-	ipGjUeY+hMNzFUOFUMFliWPE7cXj6Ckd9tyht1bz4k641JJuTRMe9TqLWSQUBx+qpuewsWQQ2pP
-	PCBDZmI8wjY4Oyn92810JqzWVGAb1Ugxjj8rVDfZm2icV7HYk60zL8Dudv037bapLhaBF4wSy4i
-	9A5QKSihcl8dB6EgDm6OA1IvyGG8yR6kUEH3LBPs0cxSn+msflTGokWHVkEtWjLe0xgv5rSPaCk
-	FbZOcMY1pFFvc7IJVKptQGBSTyF7X9xKueLabLAfOtiYCPwrdWSqE/7YVmcj//bfttY6LJ+Li6C
-	oFg4KLj0/+EFkIt5A+aqB75YU4wOxm4pqXgJw9jD0Od2P6pr4vvayef35cKYPxy7sUpLZOoCDqW
-	638N/YhvB8ggUxRE=
-X-Received: by 2002:a17:902:da90:b0:2ed:21fb:e764 with SMTP id d9443c01a7336-2f1ba13c22dmr2960465ad.16.1796345839243;
-        Thu, 03 Dec 2026 16:57:19 -0800 (PST)
-Received: from eric-N-A (61-220-246-151.hinet-ip.hinet.net. [61.220.246.151])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b7962452sm2114405ad.60.2026.12.03.16.57.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 16:57:18 -0800 (PST)
-From: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
-To: Stefan Schaeckeler <sschaeck@cisco.com>,
-	Borislav Petkov <bp@alien8.de>,
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=OyQlRt20
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=l/
+	YEDpmqjZIvUMajA8+6T/ekpAnSPmMVnmaNGSmNRWs=; b=OyQlRt20YW22l+4C9h
+	z7fLloip7WCCuxp5aX3FGvib08S3lcE6CmPk+B26M9SGMisK7M43/fxBI4bvO6JR
+	ru9Y86phCH/M77r3ROwvSs5BYsylKJdDxA5f/BP2jQs15GfIOsqiMo3An1qXr7Gk
+	BhuYc3XjcguZg69EL1vThf500=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g1-3 (Coremail) with SMTP id _____wDHr6SXHRJriX7QLw--.33666S2;
+	Fri, 04 Dec 2026 09:55:36 +0800 (CST)
+From: Pengpeng Hou <hppiscas@163.com>
+To: Borislav Petkov <bp@alien8.de>,
 	Tony Luck <tony.luck@intel.com>
-Cc: Joel Stanley <joel@jms.id.au>,
-	Andrew Jeffery <andrew@codeconstruct.com.au>,
-	Ryan Chen <ryan_chen@aspeedtech.com>,
-	Billy Tsai <billy_tsai@aspeedtech.com>,
-	linux-edac@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-aspeed@lists.ozlabs.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] EDAC/aspeed: do not fail probe when ECC is disabled
-Date: Fri,  4 Dec 2026 08:56:37 +0800
-Message-ID: <20261204005637.2354401-1-ericyunlinchiang@gmail.com>
-X-Mailer: git-send-email 2.53.0
+Cc: linux-edac@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Pengpeng Hou <hppiscas@163.com>,
+	Jan Luebbe <jlu@pengutronix.de>
+Subject: [PATCH] EDAC/armada_xp: depend on EDAC=y
+Date: Fri,  4 Dec 2026 09:55:34 +0800
+Message-ID: <179634933395.74470.15626417286098195338@163.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-edac@vger.kernel.org
 List-Id: <linux-edac.vger.kernel.org>
 List-Post: <mailto:linux-edac@vger.kernel.org>
@@ -104,48 +63,48 @@ List-Owner: <mailto:linux-edac+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wDHr6SXHRJriX7QLw--.33666S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7Kw43uFyUGry8uFy5Aw1DWrg_yoW8Xw47pa
+	9xK3y7Cry8Ja4fArZrX3WfuFy8GwsxXryUKFy7Ga4j9ry7ZFy2vws3tFWUZa4UCrs3A3y2
+	v3WFgw1Y9F1DArUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pRJPE3UUUUU=
+X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7hjMlWsSHZhtMQAA3P
 
-Running an AST2600 without DRAM ECC is a normal setup, but
-aspeed_probe() returns -EPERM in that case, so every such board logs
-"probe with driver aspeed-edac failed with error -1" at boot.
+EDAC_ARMADA_XP can be selected as a built-in suboption when EDAC=m,
+although the EDAC directory then does not supply that built-in object.
 
-Return -ENODEV, which the driver core does not report as a probe
-failure, and lower the message to dev_info.
+Limit this option to built-in EDAC. This removes the inconsistent
+combination; providing the DDR and L2 drivers in a modular EDAC
+configuration is a separate change.
 
-Fixes: 9b7e6242ee4e ("EDAC, aspeed: Add an Aspeed AST2500 EDAC driver")
-Signed-off-by: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
+The issue was found by our static-analysis tool and manually reviewed.
+
+Fixes: 7f6998a41257 ("ARM: 8888/1: EDAC: Add driver for the Marvell Armada XP SDRAM and L2 cache ECC")
+Signed-off-by: Pengpeng Hou <hppiscas@163.com>
 ---
-v2:
-- Shorter changelog; the AI note moved below the --- line (Ryan Chen).
-- v1: https://lore.kernel.org/all/20261118151907.3949719-1-ericyunlinchiang@gmail.com/
+The original patch was prepared with Gemini. Codex assisted with this
+review and revision (Assisted-by: gpt 5).
+Starting from the ARM mvebu_v7 defconfig, the Armada option resolved to
+y with EDAC=m before the change and to n afterwards. EDAC=y still
+allowed the driver. This was a Kconfig test using the kernel dummy cross
+tools; no target binary was built.
 
-Tested: on QEMU ast2600-evb, mainline d06ce6f1eb5e prints
-"probe with driver aspeed-edac failed with error -1"; with this patch
-only the info line "ECC mode is not configured in u-boot" remains.
-Both kernels booted to the initramfs, which then stopped because no
-flash image was attached. Not tested on hardware.
+ drivers/edac/Kconfig | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-This change was prepared with the help of an AI coding assistant
-(Claude); I reviewed it and stand behind it.
-
- drivers/edac/aspeed_edac.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/edac/aspeed_edac.c b/drivers/edac/aspeed_edac.c
-index 6e069b255..e6f8cf78a 100644
---- a/drivers/edac/aspeed_edac.c
-+++ b/drivers/edac/aspeed_edac.c
-@@ -295,8 +295,8 @@ static int aspeed_probe(struct platform_device *pdev)
- 	/* bail out if ECC mode is not configured */
- 	regmap_read(aspeed_regmap, ASPEED_MCR_CONF, &reg04);
- 	if (!(reg04 & ASPEED_MCR_CONF_ECC)) {
--		dev_err(&pdev->dev, "ECC mode is not configured in u-boot\n");
--		return -EPERM;
-+		dev_info(&pdev->dev, "ECC mode is not configured in u-boot\n");
-+		return -ENODEV;
- 	}
+diff --git a/drivers/edac/Kconfig b/drivers/edac/Kconfig
+index 4c70729b0d3af3d1edf5aea67a28c2f6edecab66..518730ccd22c7cf6362cfba3cf0304fb36d73c25 100644
+--- a/drivers/edac/Kconfig
++++ b/drivers/edac/Kconfig
+@@ -477,7 +477,7 @@ config EDAC_SIFIVE
  
- 	edac_op_state = EDAC_OPSTATE_INT;
--- 
-2.53.0
+ config EDAC_ARMADA_XP
+ 	bool "Marvell Armada XP DDR and L2 Cache ECC"
+-	depends on MACH_MVEBU_V7
++	depends on EDAC=y && MACH_MVEBU_V7
+ 	help
+ 	  Support for error correction and detection on the Marvell Aramada XP
+ 	  DDR RAM and L2 cache controllers.
+
+base-commit: d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
 
