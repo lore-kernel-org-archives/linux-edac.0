@@ -1,87 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796344696;
-	b=RYN3ijvieAEPpaxYV4EkU5FqRrtELImNGSKzB+LTYz89SHslbTnhnvWkcLmKirALACvK
-	 3ApxWTNeCsHso1Rku6MgeEFWO06/wkOuS0VsrMIvbP3HqA50yVFArhHVJbsy0NcHuoTkq
-	 G1EPu1xDjFbx+XpItpBZwIkiRLAA0D+JZyU57tU+iktVC9GTEE3MOIiWUtwpAQgrr7hoY
-	 EYi4oR6wMayGrlZfKOTKFPXRHBeUosEMRFMuz4T39gvuFdXCXs0dvqzckIqKCh6XI96dG
-	 1EuRCEKYMwTi7gZQdLN+OOe92KQhyUwOloT8vruza4GsRI7CYXrwmp40ZPLPKcdEJjw==
+	t=1796345840;
+	b=sljEO2CxjwFJcwN0ptXsa6UycrSQ+nWH7FH+PJQ46FA/WVJiguW4Oo3D5fnkTPovhZyK
+	 rfwAnrDcQlp02I1VWkKnaKdvXAsKn7psLzs8KLQJc7RbqOVp5P6urodWcWeIm6fb0lPnw
+	 InBk4bCp8tbvZHR281ACSvfV0QdBxxWwQ5H8wle2LdiCMhwRSh9JHg4xs+O3K5XjWc9op
+	 F0i4RETyeWW0Sz21VrMCjSJkSKTXQ4DrwjbkzdG1tbnH1YAArAAluvNsAmvyfJcFOdJ1N
+	 QhqJhBChMbo9KcAXIkQ5IksX2wBLvgZBu9VTK2jV85DWHPP1dtevDD12ZTerBSk9yqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796344696;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=UbWcTXAtSXQWM83sdWbOpgye8JNmrekUYGD1s0GhsQI=;
-	b=o2K6KBtDUELMq8uL8toB/Smn+ZaDYaiQfdBx/ObAlfXAGtnYEncb6JS1CjH4Uh45Mi+B
-	 l0MXErfvyIioSXp7XsJoLUnDjn5pg5A74Jz1fh/Oa0noKspCU4B1g2Fhv/4OCuEBzIYaJ
-	 YcLnF4qdJyuzjpGDyojzLcu1XWdYIoCqou5QwN4lgxd0HNKMQ0IUKuHpUA4QsF3pdq2mp
-	 pYXu+wcPI6WoooPpnAYGqXrXqq9CtCjpkaI9D0VWKr+xejQtycXpY3g5nNAyNUBIzT1MR
-	 n6JdBanRVpmxEhCL2VnTSaLiBn9P1awg6bNFCj7UNud0XjCc/qJNlbpJaJ5j+81J0PA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796345840;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=qLbF7q3hPNhpqDYYSIbbmtqSY1/QWZrWb0kSvliYUSs=;
+	b=FTPJ+6ZI7C/7dMStLd6WsWbrVBtIGY+Xjo1yXpHcIXG/ZcMDjX+OqKpJpANdqHOr/4Tb
+	 Hcl0z1fK3Mm2mq+bJjD/OPRGVTSWLDDCw8pNv1ipnS2ULGlc3gio+IGeAwpWEtVsQPP/y
+	 aA9hYAmUep1GI20QFIAoA2CCpP09mOA700GULwDKFADpHSRda8F8so8kgMECXl5kPXfc1
+	 zs2Xgk21pGyrELCSO4nB1CKKFqcwSiYjyGSJzySuuIBHYmtYWFUK3SOhxx9cHHw51NWC9
+	 20QP4D5/yhGgwKcywBAo9Epthf0wjW+7C41Go2kGpwzXqCyqz0FC3o+Xc2J0NVkQ95g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=alien8.de;
-	spf=pass smtp.mailfrom=alien8.de;
-	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b="MN919g/D";
-	arc=none smtp.remote-ip=65.109.113.108
-Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CF2j3IUq;
+	arc=none smtp.remote-ip=209.85.214.173
+Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9C2A606A322;
-	Fri,  4 Dec 2026 00:38:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9C2A606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C718606A322
+	for <linux-edac@vger.kernel.org>; Fri,  4 Dec 2026 00:57:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C718606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=MN919g/D
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 82BA840E024A;
-	Fri,  4 Dec 2026 00:38:13 +0000 (UTC)
-X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
-Authentication-Results: mail.alien8.de (amavisd-new); dkim=pass (4096-bit key)
-	header.d=alien8.de
-Received: from mail.alien8.de ([127.0.0.1])
-	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
-	with ESMTP id pZfb9P2VSpga; Fri,  4 Dec 2026 00:38:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
-	t=1796344690; bh=UbWcTXAtSXQWM83sdWbOpgye8JNmrekUYGD1s0GhsQI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=MN919g/DkwIKsBX/SuIBLShE/oKxxzfE+c0FZtbVUEenB4+WkDAUcDsnv9rigOj7D
-	 SdhI7GRsV5oLutHTdOJqAp+X4dwpLrB0nhfBov4rtdWtqJKATfPSQqQXUeZbA2syAa
-	 CIX9MFYpNr4a3O0p020UoIqIs4pu64qhPuBH8EzeyAEDaLasg6h4/KUdtrH8Re+PLg
-	 y9lNCDJl0xUggxaq4tYB7/sOMWU7kSkkFzRXJd4Rr6BDxTDqxUtSvAvTUXdWmwuxwr
-	 l6C5E/S9bb5v0WAfE+CW2tQBdF59pcE7OgQidZO9s4oAn2jFhKKw6cdlr0QOuh2uoL
-	 jpkppWm6qThVVp1K4WWFuCHsyfRDOjOgeZD70a1MKvlMb5EMQYBzbqzhn6WIDplf3C
-	 WjDQkQWTkcdW8ukqnxYn7VUImIJPsf89KQlNmab/TriF0oSIJORJf6HsnFolRwGC0l
-	 LtMyUxjEkLeMs/r97JupTc4NZEFR+KFgLcQhI4LgfozWuAif4EIm+vz0Pc4I/WmFJd
-	 1treR2gJ4sDsPntW8XOfE0DVu4jIb2IhG9wkkCpa/AyYAdFhELtZqQS/96jKFfPgrY
-	 H2/rbAP2pt/0MmCFpwsSsfDRYnw4HChJpzvZ8cLBV9lblqixCjpLecq0/qCdTZdcrO
-	 KD1+GRFASCos3bIspS45aMjs=
-Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::2b])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
-	(No client certificate requested)
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 966BA40E0140;
-	Fri,  4 Dec 2026 00:37:56 +0000 (UTC)
-Date: Thu, 3 Dec 2026 16:37:53 -0800
-From: Borislav Petkov <bp@alien8.de>
-To: Dexuan Cui <DECUI@microsoft.com>
-Cc: "tony.luck@intel.com" <tony.luck@intel.com>,
-	"tglx@kernel.org" <tglx@kernel.org>,
-	"mingo@redhat.com" <mingo@redhat.com>,
-	"dave.hansen@linux.intel.com" <dave.hansen@linux.intel.com>,
-	"x86@kernel.org" <x86@kernel.org>, "hpa@zytor.com" <hpa@zytor.com>,
-	"linux-edac@vger.kernel.org" <linux-edac@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	Kameron Carr <kameroncarr@microsoft.com>,
-	Naman Jain <namjain@linux.microsoft.com>,
-	Yazen Ghannam <yazen.ghannam@amd.com>,
-	Naman Jain <namjain@microsoft.com>
-Subject: Re: [EXTERNAL] Re: [PATCH v2] x86/mce: Report unavailable MCE
- support at informational level
-Message-ID: <20261204003753.GJaxILYWe-nBosYtkh@fat_crate.local>
-References: <20261119185811.565606-1-decui@microsoft.com>
- <20261124021820.GDawTz7EeTyDB6SB8G@fat_crate.local>
- <LV5PR21MB4874944AD14F3ACFE673BADABF4A2@LV5PR21MB4874.namprd21.prod.outlook.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CF2j3IUq
+Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f07a960666so4329325ad.1
+        for <linux-edac@vger.kernel.org>; Thu, 03 Dec 2026 16:57:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796345839; x=1796950639; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=qLbF7q3hPNhpqDYYSIbbmtqSY1/QWZrWb0kSvliYUSs=;
+        b=CF2j3IUqci8xLkTs8jigPugzvN5TVaqz4MzMUrFsJNSNkpshs2kz+Na0yO9KFYiMfD
+         azV+j4+xg/U2PNQe43PKxp8LRLXUdd/SoGN7TXtMSo9OLGFFfTwnK1ZkEkTG7zGztQQl
+         /LdgwmpeHjXTMI/0Uy4q98/66F3+DL8if6uP/1wIkfEMk0/L4grFmy5F/s66BGJyd+2O
+         eQ4eBQuNEKSxRTZKHjf7ENKEqT0cvIOIB3+16s0MbP5ZHnBah+9eVboRQXuZHc7+YJI1
+         3w5uicR03vqD+NI4u7mFiD5HJfeCBoDlJTinnJeptSHuFlV11pfdc6dC8KTKDNuFaXnA
+         jWTA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796345839; x=1796950639;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=qLbF7q3hPNhpqDYYSIbbmtqSY1/QWZrWb0kSvliYUSs=;
+        b=SLtwkzGXRBzbB9xX9s43UfEvFcT2SrZEdkn/N9hA4MatoLFQ6fX1rQwFUpdebUsy5v
+         Egv3nXfcrg8iTcMa3xxbI+CfbI/Q5muPvDQgpgyUkqEGa5wGoQkyUTdipzPlwpvdXc6w
+         Gbf2yOEomRJiWj1k0Mk6VT/VJUFKkTZVN1aj2Z7BmCJK2TmE9/gxYSLjdIE2Swd8DK0+
+         aXyLDCKvh7LfdVUZlfaHjG3Xr+0vltbrDa5U2niGdA+WPImRPf5Y8iYLjEf/0mzwGLdq
+         TvWyDHQm98BRxBKHlrOL0bztZMY57rEpW8K/gftyTztNXWfpsYjDtavnRZHTW0c6Fkuc
+         uJyQ==
+X-Forwarded-Encrypted: i=1; AL+hErGF0MLcuGZ+7fXR25+MnRnQuSigLZ5mvygYqQl9f6pr8qAarwkc6dOpmhm0SKy6wQLsfwwij06/7DYR@vger.kernel.org
+X-Gm-Message-State: APuU4Z+oRR4yLJl1HhUzsEjAAuFtuT0lERWnq/qH0iPpM5X7ljLcPUle
+	TiiWkKvIdZtHevUC5sVCtq1FoHscs9MO738AMuxrjeCmUBLtm2HktyZJ
+X-Gm-Gg: AZFdTZd9bmupYsu8NA3Dq68XiOPoPvi15Ativ8JELcJl+x/pu/h9XwCIMSFbg5yoaqo
+	A8LBsUix//v+yVbZu9mbjxdNKTberj+B54myi7VMWEqOW0iI74EdxtT95RYA8AyhlaRf9nWb0W9
+	eBbaD6PYlTy2rKRyfDdvYPFiZ4OBsvJVLJK6n7u5gGQNq/KSHxBdomDTN21ANY1sezTikyPMflv
+	ZRtWFBtJu4XL7AzUjUxb7ZpsqpXXoQdi8C4Ocy8BuqcDUQTK3yU7jeveb2Tkpeo2Mqg+n7VdTZA
+	ipGjUeY+hMNzFUOFUMFliWPE7cXj6Ckd9tyht1bz4k641JJuTRMe9TqLWSQUBx+qpuewsWQQ2pP
+	PCBDZmI8wjY4Oyn92810JqzWVGAb1Ugxjj8rVDfZm2icV7HYk60zL8Dudv037bapLhaBF4wSy4i
+	9A5QKSihcl8dB6EgDm6OA1IvyGG8yR6kUEH3LBPs0cxSn+msflTGokWHVkEtWjLe0xgv5rSPaCk
+	FbZOcMY1pFFvc7IJVKptQGBSTyF7X9xKueLabLAfOtiYCPwrdWSqE/7YVmcj//bfttY6LJ+Li6C
+	oFg4KLj0/+EFkIt5A+aqB75YU4wOxm4pqXgJw9jD0Od2P6pr4vvayef35cKYPxy7sUpLZOoCDqW
+	638N/YhvB8ggUxRE=
+X-Received: by 2002:a17:902:da90:b0:2ed:21fb:e764 with SMTP id d9443c01a7336-2f1ba13c22dmr2960465ad.16.1796345839243;
+        Thu, 03 Dec 2026 16:57:19 -0800 (PST)
+Received: from eric-N-A (61-220-246-151.hinet-ip.hinet.net. [61.220.246.151])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b7962452sm2114405ad.60.2026.12.03.16.57.16
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 16:57:18 -0800 (PST)
+From: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
+To: Stefan Schaeckeler <sschaeck@cisco.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Tony Luck <tony.luck@intel.com>
+Cc: Joel Stanley <joel@jms.id.au>,
+	Andrew Jeffery <andrew@codeconstruct.com.au>,
+	Ryan Chen <ryan_chen@aspeedtech.com>,
+	Billy Tsai <billy_tsai@aspeedtech.com>,
+	linux-edac@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-aspeed@lists.ozlabs.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] EDAC/aspeed: do not fail probe when ECC is disabled
+Date: Fri,  4 Dec 2026 08:56:37 +0800
+Message-ID: <20261204005637.2354401-1-ericyunlinchiang@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-edac@vger.kernel.org
 List-Id: <linux-edac.vger.kernel.org>
 List-Post: <mailto:linux-edac@vger.kernel.org>
@@ -91,40 +103,49 @@ List-Unsubscribe: <mailto:linux-edac+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-edac+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <LV5PR21MB4874944AD14F3ACFE673BADABF4A2@LV5PR21MB4874.namprd21.prod.outlook.com>
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 04, 2026 at 12:14:38AM +0000, Dexuan Cui wrote:
-> Some internal monitoring tool flags all pr_err() messages in dmesg as
-> failures. When I looked into "mce: Unable to init MCE device (rc: -5)",
-> I felt using pr_info() for the unavailable case made sense.
+Running an AST2600 without DRAM ECC is a normal setup, but
+aspeed_probe() returns -EPERM in that case, so every such board logs
+"probe with driver aspeed-edac failed with error -1" at boot.
 
-Put that in your commit message. Because I have no clue why your patch exists.
+Return -ENODEV, which the driver core does not report as a probe
+failure, and lower the message to dev_info.
 
-And drop the
+Fixes: 9b7e6242ee4e ("EDAC, aspeed: Add an Aspeed AST2500 EDAC driver")
+Signed-off-by: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
+---
+v2:
+- Shorter changelog; the AI note moved below the --- line (Ryan Chen).
+- v1: https://lore.kernel.org/all/20261118151907.3949719-1-ericyunlinchiang@gmail.com/
 
-	pr_info("MCE is unavailable\n");
+Tested: on QEMU ast2600-evb, mainline d06ce6f1eb5e prints
+"probe with driver aspeed-edac failed with error -1"; with this patch
+only the info line "ECC mode is not configured in u-boot" remains.
+Both kernels booted to the initramfs, which then stopped because no
+flash image was attached. Not tested on hardware.
 
-print.
+This change was prepared with the help of an AI coding assistant
+(Claude); I reviewed it and stand behind it.
 
-No need to say anything there - either the user knows she disabled MCE or
-machines without X86_FEATURE_MCA are outdated junk which no one uses. Then
-your tool won't have anything to ignore and everyone's happy.
+ drivers/edac/aspeed_edac.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-But srsly, to go to that effort to patch the kernel instead of teaching your
-internal tool to ignore prints, that does sound like your tool needs to be
-taught to ignore prints faster.
-
-Because you've probably found yourself in a whack'a'mole game already and will
-soon realize that wagging the dog simply doesn't cut it.
-
-But ok, we can do it this one time. :)
-
-Thx.
-
+diff --git a/drivers/edac/aspeed_edac.c b/drivers/edac/aspeed_edac.c
+index 6e069b255..e6f8cf78a 100644
+--- a/drivers/edac/aspeed_edac.c
++++ b/drivers/edac/aspeed_edac.c
+@@ -295,8 +295,8 @@ static int aspeed_probe(struct platform_device *pdev)
+ 	/* bail out if ECC mode is not configured */
+ 	regmap_read(aspeed_regmap, ASPEED_MCR_CONF, &reg04);
+ 	if (!(reg04 & ASPEED_MCR_CONF_ECC)) {
+-		dev_err(&pdev->dev, "ECC mode is not configured in u-boot\n");
+-		return -EPERM;
++		dev_info(&pdev->dev, "ECC mode is not configured in u-boot\n");
++		return -ENODEV;
+ 	}
+ 
+ 	edac_op_state = EDAC_OPSTATE_INT;
 -- 
-Regards/Gruss,
-    Boris.
+2.53.0
 
-https://people.kernel.org/tglx/notes-about-netiquette
