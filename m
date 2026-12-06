@@ -1,51 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.175.24.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796555387;
-	b=kuzN9VvYe1q4ecJO4hFTSsQITGm8/rr/E/cmCb6sWiGdDc+wsJJuOig0kun1myyf7J2f
-	 1U6agAArBDje+nEmzEQAa0RHIE39SwotAjykp+Zj+GiSh1CfFYKXhPbU8jfXxeYY9k9Gn
-	 rSxn82a4Zk5YXCKUJaxGCDuF66WoUzhNB0kho11z58oi+kdk4cz5bTc5MqhfhuG+wJhtZ
-	 3tejkfGEtMI7U5Iaca2kmV3dglcE56dFs2sh6P1ImdnoPk44gx8NyN+lMhz+5f1gyhLxX
-	 ROW6r4Ph+0lOluCr7Bybio9F19sYS0nmv6/Bc+sO+ohQ67yyAOYV5OjuGjGOqZo0SKA==
+	t=1796567312;
+	b=jpSWDhp4bAx5Lo0dkIJd+1i5aq59Xm7DWGPtuAGFBYPfLin9Gbz3wARoP2DO+o+hhetX
+	 kDO4dWX1XX5T02BcRNxmuX+1mCGpMP1GKMRsRBi2reYDSkTC6wpWLcU1+21TURrUSbPFq
+	 DQ50ufIHaukuoHoKSqU1l+hhnnZvJ6Jkx4hRjVyqwbBd/S+nx7K8Y+dOv2Fq8vbZtpHv9
+	 w4zjF67UhNMEp6EJhBAvCC/3Kq5nmTvZudmS8zRA27pNHwMk5O/hVczdoqAuKYXfs3mVn
+	 E8fr8HbB/TMfN5Ph8DMRVwb3NKLqXFRCsLHLpb1CifoedzbN51lmy5fgxJco8TqIHTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796555387;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=684T+KG+xg51hR10joiAS83DMiBOagaQDyOzlI1z92I=;
-	b=qUCwMpYyZ13v9MhmNBZkrgBmK6HChioCEDb/3PYXvhCVM2Pry534fmohpc9tzBmbdaXB
-	 yJ8yu6LnIe6/y0+2Y9qyNvI9ZxmxWU8ZER5WSLzXF+Zo0TTeRP9LNbN0ahCY+ENgkAKFd
-	 1W38pViWbBLXq6A9g279hXEGDYDxpmj5jpgxQaDHGN6eXUcahXgsAc2whaaZY2p4ns+j4
-	 2sVUp78mqEDOz4tiwdiCP0Z2AliNS3mL+YGAzkcwqRCcM218xohz6qzSQkUrKorbiIbpf
-	 EVvTq2QJ7DMgbpRSeJwi5lAp0YwdGQJ+WK5ATTmbPfqOg2YdPIUVB9P8uQaf2mSGpzg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796567312;
+	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
+	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=8gCpvIPYztlPo6iWjHC0GLbrVeN61/TqP3R3pSI2Ppo=;
+	b=AIJv3GgQDdMtcmN9pes0lLeZ2z3mxbWHZRbCUB0Pqa/U04hxsIdEUU2LqKEb0oKzmEOE
+	 wRSoB6+yZttlJ2HKWHf5R+e+b0Uwtj9gMqWMhuo4vOys+Bu5eFAL4eju9G9NFoXPalGW7
+	 u1Thn4/wpnEySJOdp4n8khmSiX96IVUZMAKKAdv1LlrFiB2Jhloy9tjULYvthmFW3fh9r
+	 F23yNF/gzIJT+cfJThzcvOT3A5mXxxb79L0tfHdC/MOVS/OmqP9joiURh/Gq+ERqjd1jm
+	 SnDbi6sVaOd+sf8uafj/na4Hr4XHyTUfe21NzRqjtL4mVNKRz8LcoRxX4sTghZ3wz4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=alpha.franken.de;
-	spf=pass smtp.mailfrom=alpha.franken.de;
-	arc=none smtp.remote-ip=193.175.24.41
-Received: from elvis.franken.de (elvis.franken.de [193.175.24.41])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B7A0606A31F;
-	Sun,  6 Dec 2026 11:09:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B7A0606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=alpha.franken.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alpha.franken.de
-Received: by elvis.franken.de (Postfix, from userid 10)
-	id 0500710045F; Sun,  6 Dec 2026 12:09:44 +0100 (CET)
-Received: by alpha.franken.de (Postfix, from userid 1000)
-	id 3FB3FC0193; Sun,  6 Dec 2026 12:09:35 +0100 (CET)
-Date: Sun, 6 Dec 2026 12:09:35 +0100
-From: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
+	dmarc=pass header.from=cmss.chinamobile.com;
+	spf=pass smtp.mailfrom=cmss.chinamobile.com;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=DTa4e2UD;
+	arc=none smtp.remote-ip=111.22.67.151
+Received: from cmccmta8.chinamobile.com (cmccmta8.chinamobile.com [111.22.67.151])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 54AB0606A31F;
+	Sun,  6 Dec 2026 14:28:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54AB0606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=DTa4e2UD
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=DTa4e2UD0367EgkLgi5qUVByNerEtYd2M9uOooHniK07SOL9ufoie6+nQLo5DUfLkd9Hd3l8RfmOO
+	 aoNOzS8R1YyKXwmDdefQ6u1/Ibcr0tnntLMprrPUDNkeClGJpjcajqtH0UFilwetLZB6GDQTlzZAjw
+	 1lsu2hMKr31yrjKs=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app02-12002 (RichMail) with SMTP id 2ee26b157103ee6-edfb9;
+	Sun, 06 Dec 2026 22:28:22 +0800 (CST)
+X-RM-TRANSID:2ee26b157103ee6-edfb9
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from FHD-W7400297 (unknown[10.55.1.70])
+	by rmsmtp-syy-appsvr01-12001 (RichMail) with SMTP id 2ee16b157104cd2-d85bb;
+	Sun, 06 Dec 2026 22:28:22 +0800 (CST)
+X-RM-TRANSID:2ee16b157104cd2-d85bb
+From: Aibing Chen <chenaibing@cmss.chinamobile.com>
 To: Borislav Petkov <bp@alien8.de>
-Cc: Aibing Chen <chenaibing@cmss.chinamobile.com>,
-	Tony Luck <tony.luck@intel.com>, linux-edac@vger.kernel.org,
-	linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org
+Cc: Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	linux-edac@vger.kernel.org,
+	linux-kernel@vger.kernel.org
 Subject: Re: [PATCH] EDAC/octeon: enlarge the L2C error message buffer
-Message-ID: <axVCb8cPgDKIr-3u@alpha.franken.de>
-References: <20261114121516.1306-1-chenaibing@cmss.chinamobile.com>
- <axP2Vz4eg87Tybol@alpha.franken.de>
- <20261205181924.GAaxRVrOE5VXIlb8n1@fat_crate.local>
- <axRsZT8JY1vsCps4@alpha.franken.de>
- <20261205220020.GCaxSJdPF6fAxai7YF@fat_crate.local>
+Date: Sun,  6 Dec 2026 22:28:21 +0800
+Message-ID: <20261206142821.101-1-chenaibing@cmss.chinamobile.com>
+X-Mailer: git-send-email 2.50.1.windows.1
+In-Reply-To: <20261205220020.GCaxSJdPF6fAxai7YF@fat_crate.local>
+References: <20261205220020.GCaxSJdPF6fAxai7YF@fat_crate.local>
 X-Mailing-List: linux-edac@vger.kernel.org
 List-Id: <linux-edac.vger.kernel.org>
 List-Post: <mailto:linux-edac@vger.kernel.org>
@@ -55,31 +70,42 @@ List-Unsubscribe: <mailto:linux-edac+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-edac+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261205220020.GCaxSJdPF6fAxai7YF@fat_crate.local>
+Content-Transfer-Encoding: 8bit
+
+Hi Boris, Thomas,
 
 On Sat, Dec 05, 2026 at 02:00:20PM -0800, Borislav Petkov wrote:
-> On Sat, Dec 05, 2026 at 08:56:21PM +0100, Thomas Bogendoerfer wrote:
-> > I've reverted it.
-> 
-> Thanks!
-> 
-> Btw, I'm still open about fixing this buffer thing properly if it is actually
-> a problem but not based on some heuristic only.
-> 
-> Alternatively, we can deprecate those drivers if no one uses them. There's no
-> point in wasting energy with them...
+> Btw, I'm still open about fixing this buffer thing properly if it is
+> actually a problem but not based on some heuristic only.
 
-[    4.656628] EDAC MC: Ver: 3.0.0
-[    5.024039] EDAC DEVICE0: Giving out device to module octeon-cpu controller cache: DEV octeon_pc_edac (INTERRUPT)
-[    5.034536] EDAC DEVICE1: Giving out device to module octeon-l2c controller octeon_l2c_err: DEV octeon_l2c_edac (POLLED)
-[    5.045544] octeon_lmc_edac octeon_lmc_edac.0: Disabled (ECC not enabled)
+You are right, and after checking the field widths I do not think this is
+a real problem.  buf1 is built with
 
-while it's disabled in this box, I do have (offline) machines with ECC.
+  snprintf(buf1, sizeof(buf1), "type:%d, syn:0x%x, way:%d", ...)
 
-Thomas.
+and the fields are
 
--- 
-Crap can work. Given enough thrust pigs will fly, but it's not necessarily a
-good idea.                                                [ RFC1925, 2.3 ]
+  type:   2 bits  -> 1 digit
+  syn:   10 bits  -> "0x3ff", 3 hex digits
+  wayidx:18 bits  -> 6 digits
+
+so the longest possible buf1 is
+
+  "type:3, syn:0x3ff, way:262143"    (29 characters)
+
+The longest prefix used for buf2 is "Tag Single bit error (corrected):"
+at 32 characters, so buf2 tops out at 62 bytes and the 80 byte array is
+enough.  gcc derived its 97 bytes from the size of buf1 (63 characters),
+not from what that format can actually produce.
+
+Please drop the patch; sorry for the noise.  I will be more careful with
+-Wformat-truncation reports where the source buffer cannot be reached at
+its full length.
+
+The DIMM label patch is the same class of report, so I will not insist on
+growing the buffer there either - I will follow whatever you prefer.
+
+Thanks,
+Aibing
+
+
