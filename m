@@ -1,66 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=24.110.76.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796664992;
-	b=JrSRRRdXc1szGFA9pCPyF+ZDTVV3VtBFco4ntoPxPjIUBtrtP3AF4T8XJUzbziEPs5L7
-	 m68ZY/eQjWgbJj1EcTV6scE+xhD5g6OXkFx4V1gC9fCt7Kd6h+kJJuygTWek6EvlHJK9S
-	 4Px5uCK8fEMOq640E9HUKjD2owtq4zTPNDaGUUnJ2L1PHpyo19xycRELV3yJ0xPAubbu9
-	 2sZNQgep1DmmsodfEWXsndxymCg6ugbD90dsD0lLzo/13cVXK6Xeo9NpNRWGhG9Jx7Yse
-	 MxAGa+k0yjL9heskN07o04O+QHl5nVBes4F2hRW4qP9XMdbMR+MR5QMdDUGZAyGxGQg==
+	t=1796671130;
+	b=5fvAygPxbJGzCuNgt0zPaymDcYSijHqjSWN4i/DVJL6l5a6ywtoN7nhgaM1ED8C7oQzh
+	 s9sbJCLSPsX3YrP+Y4i1qInZBDX4LJng/kLexKLJZsm1r5jKGwk/v1MsHujupeyTrC+8Y
+	 CSrxAgwu2f2hKtmaxVZx89GnZHAnePO+v2mtqRKu+wY9mX5MfdRxq4Ie6KF1Ku1T8rFqy
+	 J+Y1SsooFY1cKBnJ59VmFgbofX2OorS3pRMJClN5Hpd/KynSVWXMb1mI9bmo/N1/8CoQl
+	 JLR5Fx7Q3uto819SGRZmNc6cE4MsZX9CrbfwkQIJFF9JgLEHMFk4RLj/psFHl21zdeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796664992;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 Feedback-ID:X-SES-Outgoing;
-	bh=O5adYt2HIc0XFw3O3yv4Frh8YNxeTAM6Y1vhtupzA0E=;
-	b=AY1vvuMKaU5vs994q00py3YhSpFL9SnkFmkIq6XZRByWfOGrM6xahJnz7X5bCmAUt9ru
-	 72WUByMH9l+DtfqjqTKp+v+cPCKd8WAVHnAR5eFadY+VAZbFILepqR4aGQ9wPYlxCwbSS
-	 YfThPchuVhrqHCc5oNK40VtS2Zi5MnmXle2ZS0oI6ZXvBMT4Hr0325UkWRcOXfJ/rS2oV
-	 Gi8rTtj8jgZBT9Q1yNdHRrdSVFdFB2je8eMtkz9sY6UvRKUiapNyg8oAhO8Wamya6ywnS
-	 uAAYzhY3YaaNSWNP9kOpzNEE5pZHpxZtKSkKucrgSz36KFu5Vtv29TgLIgOdhePoz/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796671130;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=LYpD807jZq3EEsfqpsNnjPBR4627SkYJ9tSzApC5TSo=;
+	b=EQCgBiOu/ldmGwGRJsLKYbuagHxcCdSnXwNw6keveV4aLEhDHToKUrmOXPJsoim/V/TY
+	 y9KgoN7vPm/XplZiu6s+Mndc8e5E9U2O9dNENGWw1PCvmwH3Urh1g8H3dsPxD1dd8FN9W
+	 HOMa6T2xK5wtwCFsyo/FLT2gAu1es/u+7M+bEdaQgmD6U1/ABvgKze7RNpArCVvSbmCpM
+	 HlxIobaBaZLSRyp+Hfu4bu7YRwdd6bxq2GYbZeF6/c5v2CeGjeOeZjqZ0M+k5bSuL/YZG
+	 rRNFtsufQADWDWVEYFCasZdapkNASxMpecKkllOX5y678KCodJQPSCXhnJPx5EJK7kA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=drivenets.com;
-	spf=pass smtp.mailfrom=notifications.drivenets.com;
-	dkim=pass header.d=drivenets.com header.i=@drivenets.com header.a=rsa-sha256 header.s=2ngj7kjimbgwlaksid3duu3caqiyw6cw header.b=nlqKOw0A;
-	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=shh3fegwg5fppqsuzphvschd53n6ihuv header.b="Pk7/ay10";
-	arc=none smtp.remote-ip=24.110.76.197
-Received: from i76-197.smtp-out.eu-west-1.amazonses.com (i76-197.smtp-out.eu-west-1.amazonses.com [24.110.76.197])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="m9seWj/E";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1AB8606A321
-	for <linux-edac@vger.kernel.org>; Mon,  7 Dec 2026 17:36:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1AB8606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=drivenets.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=notifications.drivenets.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5154E606A31D;
+	Mon,  7 Dec 2026 19:18:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=drivenets.com header.i=@drivenets.com header.a=rsa-sha256 header.s=2ngj7kjimbgwlaksid3duu3caqiyw6cw header.b=nlqKOw0A;
-	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=shh3fegwg5fppqsuzphvschd53n6ihuv header.b=Pk7/ay10
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=2ngj7kjimbgwlaksid3duu3caqiyw6cw; d=drivenets.com; t=1796664990;
-	h=From:To:Cc:Subject:Date:Message-Id:MIME-Version:Content-Transfer-Encoding;
-	bh=6dzkbg5ZmHOZ8EmbEEAJCY5D6ROYmdu1jGhFJ5J43hA=;
-	b=nlqKOw0ASzv8gBzZFrd6EulhEymF8v1DfzPAXbGEZKxlZJXjLjuX7BCfCdCbUcTg
-	0+emFkcAk3q+eU24IQJLZUagE176jLmRAabSgv8aZHlJ3c7ruarVpFOk9MeppagFkgF
-	62LMBnkLeQxWIyiEZ3QMk/vYul4s3o/noPHaDibAHn81doc5EeABN4nSD52xHokOHb6
-	AqU/cCBTvb81uGcCvdUyBUTP6eUXdu4XwNRHAXvwJ+YRsQl6wzjswToGwwC06c+GnYK
-	knRqtlxwbEy9gYZhMUsq0f9kmbyi2HHLsYMATkb9jShzr+Y5gWXNaiSjjPeZyZyR4E7
-	+BxjAYQmwg==
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=shh3fegwg5fppqsuzphvschd53n6ihuv; d=amazonses.com; t=1796664990;
-	h=From:To:Cc:Subject:Date:Message-Id:MIME-Version:Content-Transfer-Encoding:Feedback-ID;
-	bh=6dzkbg5ZmHOZ8EmbEEAJCY5D6ROYmdu1jGhFJ5J43hA=;
-	b=Pk7/ay106T7Htz3MZwUbIcc5xs+fGpZrW9UWajaxwVUM74C3iSdtsEyvYtX/WmJv
-	/nJJUgoJLpZ0S+obe8OV5zboasR0cCv7kIvZsPjZ+LC6Fpyve80BuqXQB2gpU+C0l2D
-	0xzw0BqUKkyPk4p7MQ1HRUW3cywRs3gTcscZYw2Y=
-From: Niv Bromberg <nbromberg@drivenets.com>
-To: Yazen Ghannam <yazen.ghannam@amd.com>, linux-edac@vger.kernel.org
-Cc: Devang Vyas <devangnayanbhai.vyas@amd.com>, 
-	Ramesh Garidapuri <ramesh.garidapuri@amd.com>, 
-	Borislav Petkov <bp@alien8.de>, Tony Luck <tony.luck@intel.com>
-Subject: [PATCH] EDAC/amd64: Select the v2 UMC register layout for Family 19h Models 40h-4fh
-Date: Mon, 7 Dec 2026 17:36:30 +0000
-Message-ID: <010201a251941ac1-42446785-6193-46f0-877a-9fccba67585a-000000@eu-west-1.amazonses.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m9seWj/E
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F6661F00936;
+	Mon,  7 Dec 2026 19:18:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796671130;
+	bh=LYpD807jZq3EEsfqpsNnjPBR4627SkYJ9tSzApC5TSo=;
+	h=From:To:Cc:Subject:Date;
+	b=m9seWj/EjjjAHnoPmF/D9AVCF02rvdbd784xCNggZ9jYorZ51llODA8oPFGrXBJ3i
+	 0PQNMAf9U1mFQFRQh2AUbNLPRmUiZMAfmasPwChhBOwdn3xjEUj1MajTw3sDgZQi29
+	 H+e7UzjO2f4/60+1HBFs0S4VYishGWDbj9iPjCG+j9kIXc+C7xWx2pG9hOtqi1DT1n
+	 G8F6DtZGFAOZW/wAJbiQ7YheCkRW7MBgXdmoi9yMMHIZuKr8jU5/zjBV0Mj0G1F3Og
+	 CTIb4sLZ4LAIOzY07FiHxyZuJYLrT7pZBVAiBHHfIKJCaxgf5FAZI/cZIVMBQECDbW
+	 M+gqsNE/9UNZQ==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Jiang <djiang@mvista.com>,
+	Dave Peterson <dsp@llnl.gov>,
+	dave_peterson@pobox.com,
+	Dinh Nguyen <dinguyen@kernel.org>,
+	Doug Thompson <norsk5@xmission.com>,
+	Hanjun Guo <guohanjun@huawei.com>,
+	linux-acpi@vger.kernel.org,
+	linux-edac@vger.kernel.org,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Qiuxu Zhuo <qiuxu.zhuo@intel.com>,
+	Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>,
+	Sergey Temerkhanov <s.temerkhanov@gmail.com>,
+	Shuai Xue <xueshuai@linux.alibaba.com>,
+	Shubhrajyoti Datta <shubhrajyoti.datta@amd.com>,
+	Thor Thayer <tthayer@opensource.altera.com>,
+	Tony Luck <tony.luck@intel.com>,
+	Yazen Ghannam <yazen.ghannam@amd.com>,
+	Ying Huang <huang.ying.caritas@gmail.com>
+Subject: [PATCH 00/14] EDAC: Fix 14 critical and high bugs across EDAC core and drivers
+Date: Mon,  7 Dec 2026 19:17:12 +0000
+Message-ID: <20261207191843.1919506-1-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 X-Mailing-List: linux-edac@vger.kernel.org
 List-Id: <linux-edac.vger.kernel.org>
 List-Post: <mailto:linux-edac@vger.kernel.org>
@@ -70,52 +76,75 @@ List-Unsubscribe: <mailto:linux-edac+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-edac+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Feedback-ID: ::1.eu-west-1.3U9o3KJ/2kQvj+TvM/rG99/IlgDcztBDpzkiTUryktE=:AmazonSES
-X-SES-Outgoing: 2026.12.07-24.110.76.197
 
-The 19h:40h-4fh initialization path enumerates four UMCs but leaves
-zn_regs_v2 clear. This causes the driver to skip the type check and report
-installed DDR5 memory as Unbuffered-DDR4.
+These issues were reported by Sashiko.
 
-Set zn_regs_v2 for this model range so the driver uses the DDR type field
-in UMC_CFG and the v2 register layout.
+This series addresses fourteen critical and high issues across GHES,
+EDAC PCI core, ThunderX, Altera, Versal NET, i82875p, i10nm, and
+AMD64, grouped by driver.  The fixes cover CPER location buffer
+bounds, EDAC PCI kobject lifecycle and private data release, ThunderX
+string bounds and IRQ teardown, Altera Port B unwinding, Versal NET
+RPMsg validation, address decoding, logging, and teardown, PCI
+refcounting, i10nm munit discovery, and AMD64 ECC state restoration.
 
-Signed-off-by: Niv Bromberg <nbromberg@drivenets.com>
----
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>
+Cc: Borislav Petkov <bp@alien8.de>
+Cc: Dave Jiang <djiang@mvista.com>
+Cc: Dave Peterson <dsp@llnl.gov>
+Cc: dave_peterson@pobox.com
+Cc: Dinh Nguyen <dinguyen@kernel.org>
+Cc: Doug Thompson <norsk5@xmission.com>
+Cc: Hanjun Guo <guohanjun@huawei.com>
+Cc: linux-acpi@vger.kernel.org
+Cc: linux-edac@vger.kernel.org
+Cc: Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: Qiuxu Zhuo <qiuxu.zhuo@intel.com>
+Cc: Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>
+Cc: Sergey Temerkhanov <s.temerkhanov@gmail.com>
+Cc: Shuai Xue <xueshuai@linux.alibaba.com>
+Cc: Shubhrajyoti Datta <shubhrajyoti.datta@amd.com>
+Cc: Thor Thayer <tthayer@opensource.altera.com>
+Cc: Tony Luck <tony.luck@intel.com>
+Cc: Yazen Ghannam <yazen.ghannam@amd.com>
+Cc: Ying Huang <huang.ying.caritas@gmail.com>
 
-We observed the DDR4 misidentification on two 19h:44h systems. All UMCs
-returned UMC_CFG=0x80001701, with the DDR-type field matches the driver's
-DDR5 encoding.
+Lee Jones (14):
+  efi/cper, EDAC/ghes: Pass remaining buffer size to
+    cper_dimm_err_location()
+  EDAC/pci: Fix kobject lifecycle and cleanup on sysfs creation failure
+  EDAC/pci: Free pci->pvt_info on instance release
+  EDAC/thunderx: Use scnprintf() in decode_register()
+  EDAC/thunderx: Free threaded IRQs before freeing EDAC control
+    structures
+  EDAC/altera: Tear down SDMMC Port B via devm action on Port A failure
+  EDAC/versalnet: Validate RPMsg message length and offsets in
+    rpmsg_cb()
+  EDAC/versalnet: Fix channel count calculation in init_one_mc()
+  EDAC/versalnet: Fix bit shifts and 64-bit arithmetic in
+    convert_to_physical()
+  EDAC/versalnet: Avoid NULL cdx->rpdev dereference in mcdi_request()
+  EDAC/versalnet: Guard against NULL mci in remove_one_mc()
+  EDAC/i82875p: Balance overflow PCI device reference counting
+  EDAC/i10nm: Acquire common PCI munits before DDR and HBM discovery
+  EDAC/amd64: Restore ECC state if enable_ecc_error_reporting() fails
 
-With zn_regs_v2 set, the driver correctly reported Unbuffered-DDR5 and
-accounted for the full installed capacity with both single-rank and
-dual-rank DIMMs. On the dual-rank system, CS0 and CS1 were enabled on every
-UMC.
+ drivers/edac/altera_edac.c    | 32 +++++++++++---
+ drivers/edac/amd64_edac.c     |  4 +-
+ drivers/edac/edac_pci.c       |  1 +
+ drivers/edac/edac_pci.h       |  3 ++
+ drivers/edac/edac_pci_sysfs.c | 52 +++++++++++++----------
+ drivers/edac/ghes_edac.c      |  3 +-
+ drivers/edac/i10nm_base.c     | 27 ++++++++----
+ drivers/edac/i82875p_edac.c   |  9 ++--
+ drivers/edac/thunderx_edac.c  | 79 +++++++++++++++++++++--------------
+ drivers/edac/versalnet_edac.c | 54 +++++++++++++++---------
+ drivers/firmware/efi/cper.c   | 21 ++++------
+ include/linux/cper.h          |  3 +-
+ 12 files changed, 186 insertions(+), 102 deletions(-)
 
-In an earlier off-list email, Yazen said he suspected the v2 layout was
-correct and would try to confirm it from the product documentation. Can AMD
-confirm whether the full UMC v2 register layout selected by zn_regs_v2
-applies to all Family 19h Models 40h-4Fh, or whether we should narrow the
-patch to specific models?
-
- drivers/edac/amd64_edac.c | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/drivers/edac/amd64_edac.c b/drivers/edac/amd64_edac.c
-index a8e76a79833b..93bfba2c1b7d 100644
---- a/drivers/edac/amd64_edac.c
-+++ b/drivers/edac/amd64_edac.c
-@@ -3862,6 +3862,7 @@ static int per_family_init(struct amd64_pvt *pvt)
- 			break;
- 		case 0x40 ... 0x4f:
- 			pvt->max_mcs			= 4;
-+			pvt->flags.zn_regs_v2		= 1;
- 			break;
- 		case 0x60 ... 0x6f:
- 			pvt->flags.zn_regs_v2		= 1;
-
-base-commit: be2576b8de45d175095346c514e9eb6676bb2108
 -- 
-2.34.1
+2.56.1.915.g69d5ec7298-goog
 
