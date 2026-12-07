@@ -1,47 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=24.110.76.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796655652;
-	b=3ZMb/rW93CDP0dHoUZGbEwNkiBoZ6ayRE+/MIJ//moviOnRQX2/e67UCPe5w0hufHU6v
-	 Y/uQDiZyM5KV72NvZOh3KP4LpPWHFsyfsWeBzpBblayjYBA37BwCq0bHwiuiBmjCnJfXb
-	 8xFPEoirsS2u3wnPRYoQHDj3zJx8hwdI7bMvawAlniSNT4V6+lXIlkyOjFht1++7b2Moy
-	 dz07siMc1aD6CKPkXFUezgfQIMeKoiQSYTS/f6MK++bGvJQRor76JGNAqX6ymsJIQq5ff
-	 ni5wdLFc1DUYTfWO07g+sf9GzB+wVTmcZdyEh2QMZZCqKRUiwM6hzDSzdgwa1NEm5uw==
+	t=1796664992;
+	b=JrSRRRdXc1szGFA9pCPyF+ZDTVV3VtBFco4ntoPxPjIUBtrtP3AF4T8XJUzbziEPs5L7
+	 m68ZY/eQjWgbJj1EcTV6scE+xhD5g6OXkFx4V1gC9fCt7Kd6h+kJJuygTWek6EvlHJK9S
+	 4Px5uCK8fEMOq640E9HUKjD2owtq4zTPNDaGUUnJ2L1PHpyo19xycRELV3yJ0xPAubbu9
+	 2sZNQgep1DmmsodfEWXsndxymCg6ugbD90dsD0lLzo/13cVXK6Xeo9NpNRWGhG9Jx7Yse
+	 MxAGa+k0yjL9heskN07o04O+QHl5nVBes4F2hRW4qP9XMdbMR+MR5QMdDUGZAyGxGQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796655652;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:Cc:References:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=D5UwAZIlCTKixQxATKu7Eix7BjjxQblBgM/fo8+KbO8=;
-	b=3Kz6W5PGk3RtsviTiyswGto/KdTkyKFmkXRJcwtHzq1xFF2qSp3btA3YXL62ikPPBMdW
-	 eTsxeqWzbM8zNRcrV/ActU5LuWGYTyYKXIBoyAc5GdNId6KTutiovlJbYiFwXn1lDMal6
-	 4dYS11axR+TYj0UigQhusncaq5odugG7ud68JT3hbrM7iGRnl1d/l/cNsZ1tgkEgpR/72
-	 5cZwc/cp41RxFAjhrIsOx3Jk2BxcTB41G88RiLj8eQhBj/wiL5mbhGtzDjjUpkXGYyzio
-	 4mQ28eKxRnWfbGRj0KuGD7IZWkLFuTvHgpdwsr7LPG11Z86n6oBiotfziC6m6WCxY4A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796664992;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 Feedback-ID:X-SES-Outgoing;
+	bh=O5adYt2HIc0XFw3O3yv4Frh8YNxeTAM6Y1vhtupzA0E=;
+	b=AY1vvuMKaU5vs994q00py3YhSpFL9SnkFmkIq6XZRByWfOGrM6xahJnz7X5bCmAUt9ru
+	 72WUByMH9l+DtfqjqTKp+v+cPCKd8WAVHnAR5eFadY+VAZbFILepqR4aGQ9wPYlxCwbSS
+	 YfThPchuVhrqHCc5oNK40VtS2Zi5MnmXle2ZS0oI6ZXvBMT4Hr0325UkWRcOXfJ/rS2oV
+	 Gi8rTtj8jgZBT9Q1yNdHRrdSVFdFB2je8eMtkz9sY6UvRKUiapNyg8oAhO8Wamya6ywnS
+	 uAAYzhY3YaaNSWNP9kOpzNEE5pZHpxZtKSkKucrgSz36KFu5Vtv29TgLIgOdhePoz/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mxxq9tId;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=drivenets.com;
+	spf=pass smtp.mailfrom=notifications.drivenets.com;
+	dkim=pass header.d=drivenets.com header.i=@drivenets.com header.a=rsa-sha256 header.s=2ngj7kjimbgwlaksid3duu3caqiyw6cw header.b=nlqKOw0A;
+	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=shh3fegwg5fppqsuzphvschd53n6ihuv header.b="Pk7/ay10";
+	arc=none smtp.remote-ip=24.110.76.197
+Received: from i76-197.smtp-out.eu-west-1.amazonses.com (i76-197.smtp-out.eu-west-1.amazonses.com [24.110.76.197])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B314606A332;
-	Mon,  7 Dec 2026 15:00:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1AB8606A321
+	for <linux-edac@vger.kernel.org>; Mon,  7 Dec 2026 17:36:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1AB8606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=drivenets.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=notifications.drivenets.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mxxq9tId
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 150121F00A12;
-	Mon,  7 Dec 2026 15:00:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796655652;
-	bh=D5UwAZIlCTKixQxATKu7Eix7BjjxQblBgM/fo8+KbO8=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=Mxxq9tIdUbQiQ4zLj6+H7kZxoP1V5AVOF8w85tJCloZQm7WFlz6pXjhFLuAKmKlZl
-	 le/KcrYzPkvOjhBJvtAoHObWVGvuMG/D74ccHojMp5q0RYOxpoyl8dW5kKr4Ihze58
-	 dec/kX+SORHCf85B9xeNAmH6Tb0M6StPMWkjbk8n6nmWBKAUOcUBmFuShTRiD17+ln
-	 2s/BKcmuxHidtGFnYfVHXRyAR1wwvb/N2eVssMZ8cjlQhFDHlX8aBeLqxjIKbpdUU9
-	 R6QSr06tKSAfkIlhnseuDLdtrdtPL0njJhgWX8cENff+CRtGoCQM2360Q+B0Izlerb
-	 79id0EZ2h/p/g==
-Message-ID: <2663c67f-fb7d-4f81-bf0f-014292d855e0@kernel.org>
-Date: Mon, 7 Dec 2026 09:00:51 -0600
+	dkim=pass (2048-bit key, unprotected) header.d=drivenets.com header.i=@drivenets.com header.a=rsa-sha256 header.s=2ngj7kjimbgwlaksid3duu3caqiyw6cw header.b=nlqKOw0A;
+	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=shh3fegwg5fppqsuzphvschd53n6ihuv header.b=Pk7/ay10
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=2ngj7kjimbgwlaksid3duu3caqiyw6cw; d=drivenets.com; t=1796664990;
+	h=From:To:Cc:Subject:Date:Message-Id:MIME-Version:Content-Transfer-Encoding;
+	bh=6dzkbg5ZmHOZ8EmbEEAJCY5D6ROYmdu1jGhFJ5J43hA=;
+	b=nlqKOw0ASzv8gBzZFrd6EulhEymF8v1DfzPAXbGEZKxlZJXjLjuX7BCfCdCbUcTg
+	0+emFkcAk3q+eU24IQJLZUagE176jLmRAabSgv8aZHlJ3c7ruarVpFOk9MeppagFkgF
+	62LMBnkLeQxWIyiEZ3QMk/vYul4s3o/noPHaDibAHn81doc5EeABN4nSD52xHokOHb6
+	AqU/cCBTvb81uGcCvdUyBUTP6eUXdu4XwNRHAXvwJ+YRsQl6wzjswToGwwC06c+GnYK
+	knRqtlxwbEy9gYZhMUsq0f9kmbyi2HHLsYMATkb9jShzr+Y5gWXNaiSjjPeZyZyR4E7
+	+BxjAYQmwg==
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=shh3fegwg5fppqsuzphvschd53n6ihuv; d=amazonses.com; t=1796664990;
+	h=From:To:Cc:Subject:Date:Message-Id:MIME-Version:Content-Transfer-Encoding:Feedback-ID;
+	bh=6dzkbg5ZmHOZ8EmbEEAJCY5D6ROYmdu1jGhFJ5J43hA=;
+	b=Pk7/ay106T7Htz3MZwUbIcc5xs+fGpZrW9UWajaxwVUM74C3iSdtsEyvYtX/WmJv
+	/nJJUgoJLpZ0S+obe8OV5zboasR0cCv7kIvZsPjZ+LC6Fpyve80BuqXQB2gpU+C0l2D
+	0xzw0BqUKkyPk4p7MQ1HRUW3cywRs3gTcscZYw2Y=
+From: Niv Bromberg <nbromberg@drivenets.com>
+To: Yazen Ghannam <yazen.ghannam@amd.com>, linux-edac@vger.kernel.org
+Cc: Devang Vyas <devangnayanbhai.vyas@amd.com>, 
+	Ramesh Garidapuri <ramesh.garidapuri@amd.com>, 
+	Borislav Petkov <bp@alien8.de>, Tony Luck <tony.luck@intel.com>
+Subject: [PATCH] EDAC/amd64: Select the v2 UMC register layout for Family 19h Models 40h-4fh
+Date: Mon, 7 Dec 2026 17:36:30 +0000
+Message-ID: <010201a251941ac1-42446785-6193-46f0-877a-9fccba67585a-000000@eu-west-1.amazonses.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-edac@vger.kernel.org
 List-Id: <linux-edac.vger.kernel.org>
 List-Post: <mailto:linux-edac@vger.kernel.org>
@@ -51,37 +70,52 @@ List-Unsubscribe: <mailto:linux-edac+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-edac+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] EDAC/altera: Check device IRQ lookup results
-Content-Language: en-US
-To: Alex Guo <alexguo1023@gmail.com>, bp@alien8.de, tony.luck@intel.com
-Cc: linux-edac@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <CAAi4Z-dOp+TvmvtJbkepcFWVA9jsbrq00yd5d+LV86cizsc9vQ@mail.gmail.com>
-From: Dinh Nguyen <dinguyen@kernel.org>
-In-Reply-To: <CAAi4Z-dOp+TvmvtJbkepcFWVA9jsbrq00yd5d+LV86cizsc9vQ@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+Feedback-ID: ::1.eu-west-1.3U9o3KJ/2kQvj+TvM/rG99/IlgDcztBDpzkiTUryktE=:AmazonSES
+X-SES-Outgoing: 2026.12.07-24.110.76.197
 
+The 19h:40h-4fh initialization path enumerates four UMCs but leaves
+zn_regs_v2 clear. This causes the driver to skip the type check and report
+installed DDR5 memory as Unbuffered-DDR4.
 
+Set zn_regs_v2 for this model range so the driver uses the DDR type field
+in UMC_CFG and the v2 register layout.
 
-On 11/15/26 00:45, Alex Guo wrote:
-> altr_edac_device_probe() passes the single-bit and double-bit IRQ lookup
-> results directly to devm_request_irq(). If either lookup fails, the
-> request can mask the original error, including -EPROBE_DEFER.
-> 
-> Check both results and preserve the lookup error when unwinding the
-> probe.
-> 
-> A similar issue was fixed in commit 47c3e06ed95a
-> ("spi: tegra210-quad: Fix missin IRQ check in tegra_qspi_probe").
-> 
-> Fixes: c3eea1942a16 ("EDAC, altera: Add Altera L2 cache and OCRAM support")
-> Signed-off-by: Alex Guo <alexguo1023@gmail.com>
-> ---
-> Build-tested the affected driver object with Clang 18 for arm.
-> No hardware test was performed.
-> 
->   drivers/edac/altera_edac.c | 10 ++++++++++
->   1 file changed, 10 insertions(+)
-> 
-Acked-by: Dinh Nguyen <dinguyen@kernel.org>
+Signed-off-by: Niv Bromberg <nbromberg@drivenets.com>
+---
+
+We observed the DDR4 misidentification on two 19h:44h systems. All UMCs
+returned UMC_CFG=0x80001701, with the DDR-type field matches the driver's
+DDR5 encoding.
+
+With zn_regs_v2 set, the driver correctly reported Unbuffered-DDR5 and
+accounted for the full installed capacity with both single-rank and
+dual-rank DIMMs. On the dual-rank system, CS0 and CS1 were enabled on every
+UMC.
+
+In an earlier off-list email, Yazen said he suspected the v2 layout was
+correct and would try to confirm it from the product documentation. Can AMD
+confirm whether the full UMC v2 register layout selected by zn_regs_v2
+applies to all Family 19h Models 40h-4Fh, or whether we should narrow the
+patch to specific models?
+
+ drivers/edac/amd64_edac.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/drivers/edac/amd64_edac.c b/drivers/edac/amd64_edac.c
+index a8e76a79833b..93bfba2c1b7d 100644
+--- a/drivers/edac/amd64_edac.c
++++ b/drivers/edac/amd64_edac.c
+@@ -3862,6 +3862,7 @@ static int per_family_init(struct amd64_pvt *pvt)
+ 			break;
+ 		case 0x40 ... 0x4f:
+ 			pvt->max_mcs			= 4;
++			pvt->flags.zn_regs_v2		= 1;
+ 			break;
+ 		case 0x60 ... 0x6f:
+ 			pvt->flags.zn_regs_v2		= 1;
+
+base-commit: be2576b8de45d175095346c514e9eb6676bb2108
+-- 
+2.34.1
+
