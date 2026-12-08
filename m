@@ -1,75 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796745936;
-	b=SxFGCYdlYZyw6Vj/M315olAoQGL1ZdVDZYtU3pgdazGPkFYn/b20is1c9kfhsQO2lVlo
-	 RO4TpHDeuEZ7LQ2hWlU6WwFgPObTSzs005rJy5QKu6fEMCJczYAoh47pOLv2lkmoHJZui
-	 tsdYNesp6firWHt98iuP315hPrQYPBFcuBWOOrF5IARJEu0kh/3SWw5lxuEdUTZyrtCij
-	 eeuG8ESRW+UFmQJeuQ28L4/xEjzqBKgBTyR+I/iOCnaM2VngcG4vLVWRvQlnm8JZP9ief
-	 brYMPA7GwZk2fmoF369cpIywHtU3zTbX59KgRSm9IMboWtsY73B1/M3CnG+aCotB99A==
+	t=1796749953;
+	b=gdk6S3NrCoXOYKJOAnYxpiM4GEzwpbldm5eleTmsMavuKyg2jpSKqPqLFjoBm1MRJDMl
+	 2xMSeEBHPlnI1lEgKNG9nGJ5xZtIKLV2QJS9YJ1RdsD69d+ab3Elsjk5aX+NIiT4YZzvP
+	 7y81WWpYIOxW/1eKRwH0XvA5N4GBYL2mc+OBBglNNYoT4LviwTMT9ohG1CGH40Pkuhd3q
+	 yt60apZ7zOP8A5AYTU7MAh20zi5PSxLGIfRYJ32tcIR6g8QB7mGLAX3gYr3QlGDpdpbe2
+	 WrB5qNMyXt7okftlb6ihC/RWe1BnEmXdnVYqqW3aWYeNY4p1F1PqyD03fe0b4AWKpsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796745936;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796749953;
 	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
 	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
 	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=m6awbEEazH0qkmYx3m6Ja0xYj74PqnOtHcnde4LT9Ks=;
-	b=eWHf8YvwdV0U2puiK/49FuCxPLhzRtMcjk0kQ6VPOFP9n4H/2FFMlurIsZHamPoujkkd
-	 cCgVTgEDiyfKD/tTya5F69CRF31N0Vg1K264dFYG6HCpaDM8lZ4okMenB5Cm4eYChAe4x
-	 rGgcRhay14qrj5P9SLmqK3lkb7YNV+o0vOhZQom9gS7kZjvGSNSEGZzf+x7/iM/OKIIRO
-	 gtQf/UydiGcx7tWm4HgNkVaCID6xS/OV9jW3Nhjk2VRGdiHZaV+lftquot9jB8CiodvQz
-	 80oJBKxOy4h/1anAit7Zs1BdvuDenBi8IyvhO9DEir1nUkKFV7mc2tFmNjpuJbh1hXw==
+	bh=nnYuS9kRXYa4p++gLVnkmVkGN5uNK+3zufwNrG4+vx8=;
+	b=wws/7PcKEj0x/jR2Ff323Oo4WRLPwGoqcLuaxbWZlmhhBdy3tiXqQKgtcCdv1TfRc6+S
+	 1ANNWSHA3xE83szGp1ii4n7xSUs9y2HWt69p6XmRnV32E4Et7oAClGsUNRk5TB4cNVkGZ
+	 BHzXbVrshJY005u079vJ/B5sKSv4vUPxznb0rAFrqABXdTscHHRCuEfwjFx5a3b0oW1jC
+	 EKHcuLZiHk5nxiHAJG189oZV4SyHt5XTjC6C3lapWeMU0OmhCEU3pjugVnXh4lzSiVyZF
+	 6BKQzZkiJ2Csj7jJccxHO5wO/cyqFaV3B+2U+U2G2py+4KdSZI/rr76Lc7bZsKLgYqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=alien8.de;
 	spf=pass smtp.mailfrom=alien8.de;
-	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=H1qwoVft;
+	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=i86KabUg;
 	arc=none smtp.remote-ip=65.109.113.108
 Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 428E3606A31D;
-	Tue,  8 Dec 2026 16:05:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 428E3606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15B40606A32F;
+	Tue,  8 Dec 2026 17:12:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15B40606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=H1qwoVft
+	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=i86KabUg
 Received: from localhost (localhost.localdomain [127.0.0.1])
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 0173140E0279;
-	Tue,  8 Dec 2026 16:05:33 +0000 (UTC)
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id F0DCD40E0279;
+	Tue,  8 Dec 2026 17:12:30 +0000 (UTC)
 X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
 Authentication-Results: mail.alien8.de (amavisd-new); dkim=pass (4096-bit key)
 	header.d=alien8.de
 Received: from mail.alien8.de ([127.0.0.1])
 	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
-	with ESMTP id r9GA33blsidh; Tue,  8 Dec 2026 16:05:29 +0000 (UTC)
+	with ESMTP id DWNM4t8HtY7V; Tue,  8 Dec 2026 17:12:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
-	t=1796745928; bh=m6awbEEazH0qkmYx3m6Ja0xYj74PqnOtHcnde4LT9Ks=;
+	t=1796749947; bh=nnYuS9kRXYa4p++gLVnkmVkGN5uNK+3zufwNrG4+vx8=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=H1qwoVftZwwBEaWOTxwu6oHU5n8XumK9bERggrfECjdZXzn70TE+vWAWN66e/1jcl
-	 6dX8oqEBdV8utkJ+G/tPQIGCA8lZT9U+UGgNt9+bgGCBdsFMvI0F/gfh6Tk9Bplwgt
-	 lI2xYxrYiMhaSmmLLmAvFKgTDgR242wEfzJ3VQGUOcKoCZU+dx0lA0wjaF6RP2OhMN
-	 iuWodneRPJgkffrjU5Ki1EBl/v+MW6EHgJ/Mjs32UFSe8ldMOiwO/kaEp0nKwhTPty
-	 jNkZCn3wwBd3LfBCGWgXFbq8NMqqfmqQ1U2utX1+G8/NXa6E7rR0VN/Qzn82uQNVa0
-	 kd/AYBMnMIN8jcV1j1LXRIjovNv8ma2BqdSXEvx1mgd78laRrLTzwDST/1uPYbB+e8
-	 0cJVlg/8Aqzhp7c2t7n75MQJaDqT1d8RIuSUalr9lJXGORl1E8SIkaV/9ZlB+jzYc3
-	 PFdeO10nysp2lH0L0rp2SjjG9XcX6Ybjpv5Kait6s6Av6RzLaaXANV+4XUEDfvrqvs
-	 ZjYhOPRQ5QMxAxV8rtqyWEa/DXnRAky9R/ZQVk21Wvc8iBlv2RUSz0OgHuZY3Z/lQV
-	 0iSsqF+EXG0NTSVtXZVFqL6qjwPQicMZAm1esn3m8ZdVxwUAj6bWO2thZcdmG3W2t6
-	 xNEaMG4hR6F7TcJESDpMHz2o=
+	b=i86KabUgPiSBFTYzEqZ+sZVUjARrhG7RVRrPDvTOxEisxm9Nck5zsoEnrTK6dNgAy
+	 j0xB4Njk0GIhGaNI49Hn9jOEm7xv47S7Ol5woOPTm70ga/45L5IkbUwb/Wcvlf3JN8
+	 xHnDfqpP+ogUl0GwBPRYDt6JEZ7GAvvO4ZYWGaC9bDdBdLTHHZINeWgJG2V7VU58z3
+	 J8HIFQG6SXgXItWRo3nOoPzUqZrwMJaUqfZ2pRV3mXt822NgHVWeVazGnnFNiC+561
+	 Ilt8ltBZXe/FduYvqu3cQEKVy3exYDG/XTO1ZwmEwC0o4tCm5c9SKuTZixYrjupWV+
+	 mbxJeiqMpgLhAET/uVeQT9X52NTgCd8a333+TQp8x4f/LVsht6FAHkH3u8r3uRcjqJ
+	 jPCEw6U3IJ+fBawX64HOGJYEZzLLf40vkjhwUysdBD4bDzRKww3zk7efRBsvXbEiCT
+	 Z8n9/5uOcF/UoDv1fBL8WWsfiL1Q7LUNZJ3Gv/4h+G48/RlhSVak/p3InUAhhCBl5l
+	 zqwGaQtn66h0IAH2OZIIBXXHhUB7sDgrZb93WJ4v+YmT1woTaTR2YrsYKLnsDE0WQJ
+	 PJ8VP58h5Az1cc8ilDjcG8XAMt5SLseRBG8uDH60HskrBX9NXcvbCQE5rkzgh56tOx
+	 CNLoaIbM97x8jqzmQ/382C4s=
 Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::2b])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
 	(No client certificate requested)
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 5034440E026E;
-	Tue,  8 Dec 2026 16:05:23 +0000 (UTC)
-Date: Tue, 8 Dec 2026 08:05:20 -0800
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 2DD3640E0277;
+	Tue,  8 Dec 2026 17:12:17 +0000 (UTC)
+Date: Tue, 8 Dec 2026 09:12:14 -0800
 From: Borislav Petkov <bp@alien8.de>
-To: Rounak Das <rounakdas2025@gmail.com>
-Cc: Dinh Nguyen <dinguyen@kernel.org>, Tony Luck <tony.luck@intel.com>,
-	linux-edac@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] EDAC/altera: Refactor exit paths in altr_portb_setup()
-Message-ID: <20261208160520.GAaxgqwAQEruA7ko_U@fat_crate.local>
-References: <20261001171556.57548-1-rounakdas2025@gmail.com>
+To: Zak Brighton Knight <zakbrightonknight@gmail.com>
+Cc: Tony Luck <tony.luck@intel.com>, linux-edac@vger.kernel.org,
+	Yazen Ghannam <yazen.ghannam@amd.com>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] x86/mce/amd: Don't poll unpopulated SMCA banks
+Message-ID: <20261208171104.GCaxg6KFLUHay4JvCf@fat_crate.local>
+References: <20261117003700.4155635-1-zakbrightonknight@gmail.com>
 X-Mailing-List: linux-edac@vger.kernel.org
 List-Id: <linux-edac.vger.kernel.org>
 List-Post: <mailto:linux-edac@vger.kernel.org>
@@ -81,77 +84,62 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261001171556.57548-1-rounakdas2025@gmail.com>
+In-Reply-To: <20261117003700.4155635-1-zakbrightonknight@gmail.com>
 
-On Thu, Oct 01, 2026 at 10:45:56PM +0530, Rounak Das wrote:
-> @@ -1534,26 +1526,22 @@ static int altr_portb_setup(struct altr_edac_device_dev *device)
->  	dci->dev_name = ecc_name;
+On Tue, Nov 17, 2026 at 12:37:00AM +0000, Zak Brighton Knight wrote:
+> By default, the MCE init code will attempt to set MCi_CTL for all MCA
+> banks on a CPU. This includes unused MCA banks which are read-as-zero
+> (RAZ) and writes-ignored (WI). The init code will check for this by
+> reading back the MCi_CTL register. If no bits are set, then the bank is
+> marked as "not initialized".
+> 
+> However, "not initialized" only affects the MCE sysfs interface and
+> later writes to MCi_CTL. The bank's "ctl" value is still set, and this
+> is checked in the MCE polling functions.
+
+Except that this starts as a generic MCA issue where I would think that
+everyone needs a fix.
+
+> Normally this is benign, since an unused bank would return '0' for
+> MCi_STATUS. But in some cases, the MCi_STATUS register will have a value
+> with the "Valid" bit set. And this results in logging bogus errors.
+> They're determined to be bogus based on the combination of status bits
+> set. Also, they are logged from MCA banks that have an MCA_IPID value of
+> '0', i.e. reserved/unused.
+> 
+> Clear a bank's "ctl" value during SMCA init for unused banks. This will
+> save an unnecessary MSR read during normal operation, and it will avoid
+> logging bogus error values that may be present on some systems.
+
+But then it turns into an AMD-specific treatise due to the SMCA thing and MSRs
+which it defines, which is AMD only. And then I'm left confused - confusion
+which will be cleared only after looking at the actual diff...
+
+>  arch/x86/kernel/cpu/mce/amd.c | 4 ++++
+>  1 file changed, 4 insertions(+)
+> 
+> diff --git a/arch/x86/kernel/cpu/mce/amd.c b/arch/x86/kernel/cpu/mce/amd.c
+> index 1cc20b855b7e..9e6fe5798181 100644
+> --- a/arch/x86/kernel/cpu/mce/amd.c
+> +++ b/arch/x86/kernel/cpu/mce/amd.c
+> @@ -345,6 +345,10 @@ static void smca_configure(unsigned int bank, unsigned int cpu)
+>  	hwid_mcatype = HWID_MCATYPE(val.h & MCI_IPID_HWID,
+>  				    (val.h & MCI_IPID_MCATYPE) >> 16);
 >  
->  	/*
-> -	 * Update the PortB IRQs - A10 has 4, S10 has 2, Index accordingly
-> +	 * Arria10 lists four interrupts (PortA SBE/DBE, PortB SBE/DBE),
-> +	 * Stratix10 lists two (PortA, PortB).
->  	 */
-> -
-> -	/* Using compatibles to determine the IRQ Index */
-> -	if (is_s10)
-> -		altdev->sb_irq = irq_of_parse_and_map(np, 1);
-> -	else
-> -		altdev->sb_irq = irq_of_parse_and_map(np, 2);
-> +	altdev->sb_irq = irq_of_parse_and_map(np, is_s10 ? 1 : 2);
-
-How is that making it more readable than before?
-
-Are we trying to be slick here so that we can confuse future readers like me?
-
->  	if (!altdev->sb_irq) {
->  		edac_printk(KERN_ERR, EDAC_DEVICE, "Error PortB SBIRQ alloc\n");
->  		rc = -ENODEV;
-> -		goto err_release_group_1;
-> +		goto err_release_group;
->  	}
->  	rc = devm_request_irq(device->edac->dev, altdev->sb_irq,
->  			      prv->ecc_irq_handler, IRQF_TRIGGER_HIGH,
->  			      ecc_name, altdev);
->  	if (rc) {
->  		edac_printk(KERN_ERR, EDAC_DEVICE, "PortB SBERR IRQ error\n");
-> -		goto err_release_group_1;
-> +		goto err_release_group;
->  	}
+> +	/* Skip init for unused banks */
+> +	if (!hwid_mcatype)
+> +		this_cpu_ptr(mce_banks_array)[bank].ctl = 0;
+> +
+>  	for (i = 0; i < ARRAY_SIZE(smca_hwid_mcatypes); i++) {
+>  		s_hwid = &smca_hwid_mcatypes[i];
 >  
->  	if (is_s10) {
-> @@ -1561,21 +1549,21 @@ static int altr_portb_setup(struct altr_edac_device_dev *device)
->  		rc = of_property_read_u32_index(np, "interrupts", 1, &altdev->db_irq);
->  		if (rc) {
->  			edac_printk(KERN_ERR, EDAC_DEVICE, "Error PortB DBIRQ alloc\n");
-> -			goto err_release_group_1;
-> +			goto err_release_group;
->  		}
->  	} else {
->  		altdev->db_irq = irq_of_parse_and_map(np, 3);
->  		if (!altdev->db_irq) {
->  			edac_printk(KERN_ERR, EDAC_DEVICE, "Error PortB DBIRQ alloc\n");
->  			rc = -ENODEV;
-> -			goto err_release_group_1;
-> +			goto err_release_group;
->  		}
 
-So here irq_of_parse_and_map() succeeded.
+... and it clearly shows that it is an AMD-specific issue.
 
->  		rc = devm_request_irq(device->edac->dev, altdev->db_irq,
->  				      prv->ecc_irq_handler, IRQF_TRIGGER_HIGH,
->  				      ecc_name, altdev);
->  		if (rc) {
->  			edac_printk(KERN_ERR, EDAC_DEVICE, "PortB DBERR IRQ error\n");
-> -			goto err_release_group_1;
-> +			goto err_release_group;
->  		}
+So your commit message needs to be made AMD-specific.
 
-Here you go to release the group but nothing does irq_dispose_mapping().
-
-And looking at that driver, nothing does any IRQ disposing on the error path
-so that probably should be the next auditing that needs to happen here to make
-sure everything is unwinded properly...
+Some of the blurb which explains your observations on the machine would be
+good too.
 
 Thx.
 
