@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.200.31
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.25
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796734007;
-	b=Dk92Z/30YYytxbuTywTpoI4ThDPHCgK1PQkci1YhBjtG7KSMTsZpkWCc4o3qy294SVWT
-	 3KFrA2H46UbDxOnFQU4668GLsQSTuWGqZdNifsimwaFVd1SjJzreClejt7Uca0nULiF5J
-	 woDO0/PDWhRRjJf7Vkqn7TgmH9dBM6ZpAvNSURLNBusV4J+Guxk/Owsx+gDbdcl+8ebnd
-	 0tQcQ33XdoQHC8VK7yvWpfUXekpEtUB/fVAMixrk71No+3NhlDitpkGIzVXPgQIP2qFS+
-	 wkvWqS14lnCHKji3DXOocjWm3MTredCn1iS1GbRTW9eXWEyZSdw/04LdbuSRgPSVBow==
+	t=1796734009;
+	b=WvK3aEuNg/Z7pHZN+GfmANaq9DAf/aB67lLwuMlOqpDtdrlM4ZQfb7Oky/8GPduJ2/Ue
+	 tKW9r+gMXU7MYKrGKnGNzoKdi0WLKNwJOStIMkJ2rD/LDt9BRwsA4b9ee3ew7nG1OUi77
+	 RlsmrjFumM2FIl1pUcJFhQJjsQ9Dr96NZAR3TU2Cmec3gjYd4hQa1xBZmdqN1gAKhK81G
+	 4cnqzcXYHmAvswhq86Ga5T7iNALiuGBES1Uy9Wugl29p+9yZ7/S9pTpMj+tjAl/D5HDTh
+	 ZEYPWAppdmxjYf+b91uRfU6zQVwINnnhWF6J/yX1wGnj0nEgP+g/NQn5qEgFHyMi/KA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796734007;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796734009;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
 	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
@@ -26,53 +26,53 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=iwRnak8q0E+iPEkb09TSBlgzq58fID/5b3IwBp588C4=;
-	b=0UOTR/+p+3I9MSclhfaXql28TrIvWVknI//oqDLvVCvvos540zjCz8T/qx64BvgdRsgw
-	 f8M4podZkR5cVBP1VIpU7HevvuPZoBiEjTtO23O0wVkzI+8SIn8S2+HE89hTJWghZ2Vj+
-	 Ege7wvUuCtrZsI2p74jrbDyF/Dwd6n4V8LQgRSVdUz5LAOvi+8Q64UIlXu5SNVs4FgHkJ
-	 xbRA+dfHi5f7c7hI2RezLOzHVC6oSP8BRsz+Fa4mQpeHmzM7lToGr3NJSqVsu2UgIoNdI
-	 XVinwdrd53qpUHm5jkUN7Wzs2vu3c29RJP1mLp++TSAbv1BBtFX4UOqEcdgkhxS13Ow==
+	bh=zDgxsVjX5iHcjbPK1VYMKZlkP982KUUq1iAyGQAePHQ=;
+	b=K6ruIenepSOJv6cwlIsRIZ7jYlpgH38mqjnkbWfVYY5e7ugAOdIHNs7F3I9al872DXw/
+	 geA+AH+pJR3YdeDU2znu5qmuocdG17FRRevgvcCI8P5ksmpIzY8XIvoOkiUC1Vb99XfjJ
+	 /IdOtVW6pQVdP/RqcutY5pXRfoqql9ZCobGiGPFguj8LaBL3UJ/h5RzEWYf4DlSENDqDA
+	 XOif7v0xteOCmyv4Gsb/1wtalUJI5Uy6d1Rekk8k4kIlKVF4NswbSTHKnA6qT6uU9fF8m
+	 1bLjcihjGAjRgpqL674uZNlfb2nCVVMiNJqtsYpoB85WIhdIVBxA+cMFYPH3aHotq+g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=amd.com;
 	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=0IEeNhuA;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.200.31
-Received: from CH5PR02CU005.outbound.protection.outlook.com (mail-northcentralusazon11012031.outbound.protection.outlook.com [40.107.200.31])
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=njNzV3DC;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.25
+Received: from BL2PR02CU003.outbound.protection.outlook.com (mail-eastusazon11011025.outbound.protection.outlook.com [52.101.52.25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DEA7606A692;
-	Tue,  8 Dec 2026 12:46:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DEA7606A692
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAA11606A6BF;
+	Tue,  8 Dec 2026 12:46:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DAA11606A6BF
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=0IEeNhuA
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=njNzV3DC
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=YytAJEaC86jUj6bhCAkssIgVeDWnAVBx/mE6Epq1IUdyKj2klXm4FYII3dCJsFfyNA/EqQUAIqciZeqnhe8rj1/xrZThZaLgjRB+fHTJRze14zUYiPwXrIAJ2LFWLWbjwVsiJl9jV44/HQ9/gaxzATtg+tqmFstjzbUQwl5AlsA5Dm8hAk/f34YVYXo1XkNgeZMNxsbYzmzAko7Bx0RPrSPQ7ytIjw5UY1bvlJH7urGGIMucKqt88SRQVsIHrTwlU6L9BgV36I9vvLPsXe2OymVQEia8gE2tmfcDDQYvmWPLZzYfopamjYZ2pPeLRufCeDPntCrsQnpkI6Cgr2IAMg==
+ b=yHLNiktnehNzQ8vqVuE8+L0h03SGLqO9uSG9pl7ve54KMN8g/dpUBjiWNx/Lbt1tN5TuRmI8ypEVs6KH1BAoqPRWJJsejxBeAikOnPCu35M65w2rt0X00sb+Xvv7D3yuQhfMUOgFBwuGPZsdJ5EBcuDeubtCMor7qPYYm9eOE0R0k+1fk8tVF33wrg1jwa7rK1tuCU3XQ7vgrdoE5VI1yS8NGbSTYOdUkwadwgkWi/AjmVZLDYQ8T9IG3Bkz740NUg8DbVvmc/yPr/cyebPqMi3mpixb9YcNC4EArJoC2lmbo1Nh0hMAh4QEmFoRffCp9FnrBciGgMIo3TEY8aIOLw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=iwRnak8q0E+iPEkb09TSBlgzq58fID/5b3IwBp588C4=;
- b=o13Mf1VJnRalpRgBLQfRZyqfk9B8K3yVAZ+nLL+vofnV3KN46RLkLKuEA2BvANsk4czrzQV3IF+3Zp8AtpD20wjs/XXSXaGGNNr9wf/H+rxbWtx1GBpgHxwFsxaesFg3cQSsUIxuBg/yr3cKj++5NVtnnQlnGq2Duewz1MH7AmN/jjOaaK7l2kRfFxNxEHkTveTDP7xEDw9+RGN4R4UguKvA5yQccHwH97Osv8OpQIMWthzT+PsmU9IhFM34bb9Omp/0g0BgHqJkarqLbELuykTGDjBnZF2L7yoahi2wWJJT+ehuLpPXf3T3kHujxnIZ/DW6HBBh19BhwVtDYBK70g==
+ bh=zDgxsVjX5iHcjbPK1VYMKZlkP982KUUq1iAyGQAePHQ=;
+ b=KW7UbBqdrmM5ePVJfbga8KwirShzefrSFLQKto0oF39Wf+dg2DbfNtlj50LgR5B1xAZNKKzWwXP4oXLwXC4t+pbMtXjcHbfx90sb0L6rI+hjxqEvUClK1wOZnYlBsHBPU0actxj6t331CPUoi6k/TYINvKLxnHYUYDi1LvDTWQt6WQWF3gDxqKyC6m/8uj+BmGfdZ7m35KF7SIdTvkHM0WXwCwZuwOAxapNDoHv8oaK0nxTlS52fsjliux4Tk/gP8SyUz+mAi0Znn7u23S0j/FD3CZP2+SJgp5sG5WUWvegIyskW3qwXZCLuQLHAf0+bvPCk9tkKfj05U7hkdeq90w==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=vger.kernel.org smtp.mailfrom=amd.com;
  dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
  header.from=amd.com; dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=iwRnak8q0E+iPEkb09TSBlgzq58fID/5b3IwBp588C4=;
- b=0IEeNhuAwsJeD11UrQDd1IcPg4GNp7EJvbQ2z5oTmLw2Jn+cJmsH4V/ZIBEPMQgQAia6pLqtL3o2CqGb5clWwsqiOgTjwyIxyC7fpMZSgZNigixroJpb4x2yhrjNQORiFDVvli/1SEqVAfV7WroWw8y7jYtt4C/1ADpkFCss1Pk=
-Received: from CH0PR03CA0280.namprd03.prod.outlook.com (2603:10b6:610:e6::15)
- by BL1PR12MB5707.namprd12.prod.outlook.com (2603:10b6:208:386::10) with
+ bh=zDgxsVjX5iHcjbPK1VYMKZlkP982KUUq1iAyGQAePHQ=;
+ b=njNzV3DCoDJ+eZwnqBvfs2GtjVF3hwEfrLr+DggX0STUVVSfdCbei0kIq5mWinXiN+oPuOt/NukPXcYHQJzJHQdClIwSyTM+MLRz4nRxhaPGxY9I/1Nycax6SUVW8iWHpYnmIkFNu3BjlRuMxoGxuu2FLjN258jl5clR347jGWI=
+Received: from DS7PR03CA0006.namprd03.prod.outlook.com (2603:10b6:5:3b8::11)
+ by DSVPR12MB999309.namprd12.prod.outlook.com (2603:10b6:8:41f::23) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Tue, 8 Dec 2026
- 12:46:35 +0000
-Received: from DS8PEPF000000E3.namprd05.prod.outlook.com
- (2603:10b6:610:e6:cafe::9f) by CH0PR03CA0280.outlook.office365.com
- (2603:10b6:610:e6::15) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.15 via Frontend Transport; Tue, 8
- Dec 2026 12:46:34 +0000
+ 12:46:41 +0000
+Received: from DS8PEPF000000E0.namprd05.prod.outlook.com
+ (2603:10b6:5:3b8:cafe::a) by DS7PR03CA0006.outlook.office365.com
+ (2603:10b6:5:3b8::11) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.9 via Frontend Transport; Tue, 8
+ Dec 2026 12:46:41 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=amd.com;
@@ -80,25 +80,25 @@ Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
  165.204.84.17 as permitted sender) receiver=protection.outlook.com;
  client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
 Received: from satlexmb07.amd.com (165.204.84.17) by
- DS8PEPF000000E3.mail.protection.outlook.com (10.167.23.200) with Microsoft
+ DS8PEPF000000E0.mail.protection.outlook.com (10.167.23.203) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Tue, 8 Dec 2026 12:46:34 +0000
+ 15.21.709.6 via Frontend Transport; Tue, 8 Dec 2026 12:46:40 +0000
 Received: from satlexmb07.amd.com (10.181.42.216) by satlexmb07.amd.com
  (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 8 Dec
- 2026 06:46:33 -0600
+ 2026 06:46:39 -0600
 Received: from xhdshubhraj40.xilinx.com (10.180.168.240) by satlexmb07.amd.com
  (10.181.42.216) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Tue, 8 Dec 2026 06:46:31 -0600
+ Transport; Tue, 8 Dec 2026 06:46:36 -0600
 From: Shubhrajyoti Datta <shubhrajyoti.datta@amd.com>
 To: <linux-kernel@vger.kernel.org>, <linux-edac@vger.kernel.org>
 CC: <git@amd.com>, <shubhrajyoti.datta@gmail.com>, Radhey Shyam Pandey
 	<radhey.shyam.pandey@amd.com>, Borislav Petkov <bp@alien8.de>, Tony Luck
 	<tony.luck@intel.com>, <haydenrinn@microsoft.com>, Shubhrajyoti Datta
 	<shubhrajyoti.datta@amd.com>
-Subject: [PATCH v4 2/7] EDAC/versalnet: Fix NULL pointer dereference in mc_remove()
-Date: Tue, 8 Dec 2026 18:15:15 +0530
-Message-ID: <20261208124624.460000-3-shubhrajyoti.datta@amd.com>
+Subject: [PATCH v4 4/7] EDAC/versalnet: Add bounds validation in rpmsg_cb()
+Date: Tue, 8 Dec 2026 18:15:17 +0530
+Message-ID: <20261208124624.460000-5-shubhrajyoti.datta@amd.com>
 X-Mailer: git-send-email 2.44.4
 In-Reply-To: <20261208124624.460000-1-shubhrajyoti.datta@amd.com>
 References: <20261208124624.460000-1-shubhrajyoti.datta@amd.com>
@@ -115,247 +115,170 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS8PEPF000000E3:EE_|BL1PR12MB5707:EE_
-X-MS-Office365-Filtering-Correlation-Id: 6af43ac8-9575-4f8f-dc93-08df55294ad8
+X-MS-TrafficTypeDiagnostic: DS8PEPF000000E0:EE_|DSVPR12MB999309:EE_
+X-MS-Office365-Filtering-Correlation-Id: 940bee8a-727c-4d8c-1242-08df55294e7b
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|82310400026|23010399003|36860700016|1800799024|376014|5023799004|11063799006|6133799003|261009223027099003|18002099003|22082099003|56012099006|261102123227099003|261028144727099003|261026140227099003|261021121427099003|261022075727099003|261021123027099003|261022113327099003|261022105027099003|261026121527099003|10067099003;
+	BCL:0;ARA:13230040|36860700016|23010399003|82310400026|1800799024|376014|261028144727099003|261026140227099003|261026121527099003|261102123227099003|56012099006|261009223027099003|11063799006|10067099003|261022113327099003|261022105027099003|261022075727099003|22082099003|18002099003|261021135927099003|261021121427099003|261021123027099003;
 X-Microsoft-Antispam-Message-Info:
-	rmKUL9CIz7OwYizscwHN3vFoY241nETRNC4ZJ/TYGtgb8h8LxDbHaLaU0o3HE2pPAU7JnFPeWVZ3KiuvOYrIYVKTn5qD0R7cHxjbhLd5glxBUvbuwo5SwbekbOjClf/AZM0Dgp7MW+2/t4n/aVpyIzghK40qFkosmBgoVTbAdYLCZT0Ot+PvcfEfKEYq0ZFqHLrTPNeb4scub15z/QDVIuY6sg62l433FSvO592pG/PUDkUwo8qL1AGJuQp6x/Au1zqizGBJ1tFIY7iLPOrv88j9tHYAwgqsfzAXQ6yHgdNapz6UjohjEXSMkZ8xM0FnFSHTHGVFcJd4PSi+UznV3Rv2I68U8SbFYSedx3TgZkZq9dPHa3UYu02T2o7cuZ1TH6FOTRexR9iVvwDK7GYRHoSj494sEAoUmKiDFoORR1C/0doSYE9/s+z53z+7Gvjq3B1F3I8OVz+8htTDV+aYzYTWp5UDE9Iymg9seeNXiEawD5XI5ca4DLcWOQVZEdBEJp1+xZDdlgBKGQXkb5BAfmBW7h2xFPo3h03Wi3t/0VcwZg/1CklDXGj2a6OM4zYD9k3kjXuUOrP+JkJhLk1vdyHloVXAkpiD1BYmrTUVZlZD7HF2SWUrPzUfqbqIQcAnGtnZwyB6grr/oU+nyqAhFQ==
+	39CXR8h5PQpf7pwUTQPTvDSwsRMIjdVU1HmbVsmqOmCwGuUfM1VcBzIrhZK796LRb5QE/cq42k1BvOh3HM7AUgLojbO7cTgxG666Lcs7UqG/evPEIdVwtkjGQVJi9l93EpvBSZGmDF56lo8hOihF8jJCYwm6xkxRyn0/14hegp+FwkfSpDYhv0RevoVSVU0T/xcnqKZS8DMo+cLo36R/YCh+euFOJm/FbSvVZX93dAhH+qRJrDayLUygls/Z2VVizHk3wOcJX8tFe00LL4wOqVXmt1VX43dbR1dTAyJ17BJtenqBym692LnQWQTOHa9wdhgQiPSvRpjJMnZ3Wt1/PO83zcUjC8pXl3fYd7AAarBmUmBE2HNC34CRw0AYzwN6Hbd06TQJcmnZk4yMmK0jI57kWNsdSq+dgvJF5ktn3R8PPyi44ATyRxMQLQEjl2L/aScQ4Jo1edNJebFUhDgJ902XbuqaepdWjor4OJEaooXBg62OoNPOhtRE/3oSMt4Am0R0KKMyN2h7kxE6CLc68B58nmpI8gzuzQ6FCWlvBbiYPxRV5JNFssVrIXbDBGpO6ldjUrEVXSY2mwhwVk63W40FgLMWkDdEojVd8Xs7NTvJ/pmPoaor65IC2SpshGXiB4ly0dWJBCSk5Djrn5sdcMkXStDZn+zlHTLBg/YAT+zURrPpyB11YSKGO+A4Lur+pjXmT/R+/0tbW71YD92moQ==
 X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(23010399003)(36860700016)(1800799024)(376014)(5023799004)(11063799006)(6133799003)(261009223027099003)(18002099003)(22082099003)(56012099006)(261102123227099003)(261028144727099003)(261026140227099003)(261021121427099003)(261022075727099003)(261021123027099003)(261022113327099003)(261022105027099003)(261026121527099003)(10067099003);DIR:OUT;SFP:1101;
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(23010399003)(82310400026)(1800799024)(376014)(261028144727099003)(261026140227099003)(261026121527099003)(261102123227099003)(56012099006)(261009223027099003)(11063799006)(10067099003)(261022113327099003)(261022105027099003)(261022075727099003)(22082099003)(18002099003)(261021135927099003)(261021121427099003)(261021123027099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	rmbivrvvBvZs2oXQVp1rQ8lNsHkmmDuseyV23KDHRVWUkuLiWds4B6gdjn2V+DWXwkzir5HdWKP4Ng4dw/7/xTLJqA43GAYfbXeXlNiheWuNAYjZIDt7HIxt90acPlYPFoFBykgQv05faLcp7sPlEfCho05Tyygc/R0CjOLcpph9l/Nb3Z/xOoV7Mfn6yEY2F0AkVuCMzdVj169EYLlLFr98B6MPr7kJheP/ke77QtRpx0BL0Ml1t1VBuevzn3qAXa4DU+VdUBJoOGKfxYY8ulRZt4LEhX2Y/t/6ij2ciWkGdX5MLHxJNRYXbS1AWGiM8b/D5TuMo2KahL4Kd08eHoPTWZVx/a9U7/9VNWKljVOdksPw4mqSdpK5pPNX07LKHC9qXCPDB6riTcsvnPUdXnzEmjPcLInz12e9KC1wiHUTp8AZ6DWElJsbWFfbszbf
+	GcO9CPvEluhdU5SRDPnFYkCZpTAC7Swr8FYVarAXLNxmG0BbZyPbY2FKGb3lMJGAaATM2HQcqNrlZGu9Yd6lKUOQ1fsLYTnhxhDWMjVM9Gwhe+dpfzUQwTEKZMIsmi53Jl9oHE96W6Zxr9qZH6TbZnJ9GvewMdlI94dLhkt6vYjGQdSI6scG9CCReiwUeAwpeDKeagWZqCCkWcM7OCGgCD8TiLGjz8GGBkEsrrIBA9yozUQoKaEUd4PtMXU1Ccn4yMQyxSXLf+U/tPWYtlQPpZM8OyzElzJ7LyaX71c2qJrSLhyhA3/g8m8HrdZ+bctG7gNWlxM1nEwBAO3UMxsOd2fQYmnjP5FWqj20nTYaccm5gzGa1RjAPo4iE/dbpGmhgYl2RmjLzxRNdmVKXBVcYRlTT5m/51b2Xoltmgzk4o/GFVEp/qQGNgTxRYCxo7Q+
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 12:46:34.6843
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 12:46:40.7804
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 6af43ac8-9575-4f8f-dc93-08df55294ad8
+X-MS-Exchange-CrossTenant-Network-Message-Id: 940bee8a-727c-4d8c-1242-08df55294e7b
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
 X-MS-Exchange-CrossTenant-AuthSource:
-	DS8PEPF000000E3.namprd05.prod.outlook.com
+	DS8PEPF000000E0.namprd05.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BL1PR12MB5707
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DSVPR12MB999309
 
-The number of enabled DDR controllers varies per platform, and the driver
-registers EDAC instances only for those that are present. Teardown assumes
-all of them were registered, so unbinding the driver on a platform with
-fewer controllers dereferences a NULL pointer.
-Detect the number of enabled controllers during probe and use that count
-consistently for registration, teardown and error reporting.
-Enabled controllers are contiguous, and probe fails with -ENODEV when the
-platform reports none.
-Also remove a comment about finding and registering the first enabled
-device as it does not describe the current code.
+Add bounds checks on the firmware-supplied offset, length and
+total length before rpmsg_cb() uses them to index mc_priv->regs[]. It also
+requires the offset to match the data accumulated so far in a split
+message, and discards the whole message when validation fails.
 
-Fixes the below crash
+Reject messages shorter than the fixed-size header fields
+(ERROR_LEVEL, ERROR_ID, TOTAL_ERR_LENGTH, MSG_ERR_OFFSET,
+MSG_ERR_LENGTH) before any of them are read.
 
-Call trace:
-  mc_remove+0x34/0xa0
-  platform_remove+0x28/0x68
-  device_remove+0x48/0x7c
-  device_release_driver_internal+0x1c8/0x220
-  device_driver_detach+0x18/0x3c
-  unbind_store+0xb0/0xbc
-  drv_attr_store+0x24/0x38
-  sysfs_kf_write+0x44/0x54
-  kernfs_fop_write_iter+0x11c/0x1e4
-  vfs_write+0x188/0x2c4
-  ksys_write+0x68/0x104
-  __arm64_sys_write+0x18/0x24
-  invoke_syscall.constprop.0+0x4c/0x114
-  el0_svc_common.constprop.0+0x38/0xd8
-  do_el0_svc+0x1c/0x28
-  el0_svc+0x24/0x60
-  el0t_64_sync_handler+0x120/0x12c
-  el0t_64_sync+0x174/0x178
+Reject messages shorter than cdx_dword size and check for the
+minimum size for DDR errors.
 
-Cc: stable@vger.kernel.org
 Fixes: d5fe2fec6c40 ("EDAC: Add a driver for the AMD Versal NET DDR controller")
 Signed-off-by: Shubhrajyoti Datta <shubhrajyoti.datta@amd.com>
 ---
 
 Changes in v4:
-Remove a comment as we are not registering only one controller
-Update the commit message
-Reorder to 2/7 from 6/7 as it is a standalone fix.
-Sashiko warns about the 
-"Would CE and UE reports from an enabled controller with a higher index
-be silently dropped?"
-This is a false as Vivado ensures the contiguous enabled controllers
+Reorder to 4/7.
+Check the received length against the RPMsg buffer (header and payload).
+Check offset + length against total.
+Treat offset 0 as the start of a new message and reset part_len, so
+one lost fragment does not cause the next valid message to be dropped.
+Check total for the CE/UE error IDs and add MC5_ERR_ID_CE/UE defines.
 
 Changes in v3:
-Update the commit message
-update the numctrl check
-implement get_dtype
+If it is a split message then discard both the messages
 
 Changes in v2:
-Adding the device tree parameter was suggested in the review in v1
-https://lore.kernel.org/all/34ffba5a-8e9a-49b9-9e36-c31d0e4369f8@amd.com/
+Sashiko comment
+"This is a pre-existing issue, but are offset and length validated before
+being used as indices?"
 
- drivers/edac/versalnet_edac.c | 67 +++++++++++++++++++++++------------
- 1 file changed, 45 insertions(+), 22 deletions(-)
+ drivers/edac/versalnet_edac.c | 60 +++++++++++++++++++++++++++++++++--
+ 1 file changed, 58 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/edac/versalnet_edac.c b/drivers/edac/versalnet_edac.c
-index 6965c7bdc919..6ead249025b3 100644
+index 1b95b3448f48..a988c4294b01 100644
 --- a/drivers/edac/versalnet_edac.c
 +++ b/drivers/edac/versalnet_edac.c
-@@ -138,6 +138,7 @@ struct ecc_status {
-  * struct mc_priv - DDR memory controller private instance data.
-  * @message:		Buffer for framing the event specific info.
-  * @stat:		ECC status information.
-+ * @num_ctrl:		Number of DDR memory controllers.
-  * @error_id:		The error id.
-  * @error_level:	The error level.
-  * @dwidth:		Width of data bus excluding ECC bits.
-@@ -151,6 +152,7 @@ struct ecc_status {
- struct mc_priv {
- 	char message[256];
- 	struct ecc_status stat;
-+	u32 num_ctrl;
- 	u32 error_id;
- 	u32 error_level;
- 	u32 dwidth;
-@@ -435,7 +437,7 @@ static void handle_error(struct mc_priv  *priv, struct ecc_status *stat,
- 	phys_addr_t pfn;
- 	int err;
+@@ -64,6 +64,8 @@
+ #define NUM_CONTROLLERS			8
+ #define REGS_PER_CONTROLLER		19
+ #define ADEC_NUM			19
++#define MC5_ERR_ID_CE			18
++#define MC5_ERR_ID_UE			19
+ #define BUFFER_SZ			80
  
--	if (WARN_ON_ONCE(ctl_num >= NUM_CONTROLLERS))
-+	if (WARN_ON_ONCE(ctl_num >= priv->num_ctrl))
- 		return;
+ #define XDDR5_BUS_WIDTH_64		0
+@@ -599,6 +601,49 @@ static const guid_t amd_versalnet_guid = GUID_INIT(0x82678888, 0xa556, 0x44f2,
+ 						 0xb8, 0xb4, 0x45, 0x56, 0x2e,
+ 						 0x8c, 0x5b, 0xec);
  
- 	mci = priv->mci[ctl_num];
-@@ -652,7 +654,7 @@ static int rpmsg_cb(struct rpmsg_device *rpdev, void *data,
++static bool msg_is_valid(struct rpmsg_device *rpdev, struct mc_priv *mc_priv,
++			 const u32 *result, int len)
++{
++	u32 total, length, offset, error_id, expected;
++
++	if (len < ERROR_DATA * sizeof(u32)) {
++		dev_warn_ratelimited(&rpdev->dev,
++				     "Rejecting message shorter than header: %d bytes\n",
++				     len);
++		return false;
++	}
++
++	total    = result[TOTAL_ERR_LENGTH];
++	length   = result[MSG_ERR_LENGTH];
++	offset   = result[MSG_ERR_OFFSET];
++	error_id = result[ERROR_ID];
++
++	if (!offset)
++		mc_priv->part_len = 0;
++
++	if (length > REG_MAX || offset > REG_MAX - length ||
++	    offset + length > total || total > REG_MAX ||
++	    offset != mc_priv->part_len ||
++	    len < (ERROR_DATA + length) * sizeof(u32)) {
++		dev_warn_ratelimited(&rpdev->dev,
++				     "Rejecting message: offset %u length %u total %u len %d\n",
++				     offset, length, total, len);
++		return false;
++	}
++
++	if (error_id == MC5_ERR_ID_CE || error_id == MC5_ERR_ID_UE) {
++		expected = mc_priv->num_ctrl * REGS_PER_CONTROLLER;
++		if (total < expected) {
++			dev_warn_ratelimited(&rpdev->dev,
++					     "Rejecting short report for error ID %u: %u registers, expected %u\n",
++					     error_id, total, expected);
++			return false;
++		}
++	}
++
++	return true;
++}
++
+ static int rpmsg_cb(struct rpmsg_device *rpdev, void *data,
+ 		    int len, void *priv, u32 src)
+ {
+@@ -617,11 +662,22 @@ static int rpmsg_cb(struct rpmsg_device *rpdev, void *data,
+ 		return 0;
+ 	}
+ 
++	if (len < sizeof(struct cdx_dword)) {
++		dev_warn_ratelimited(&rpdev->dev,
++				     "Message too short (%d bytes)\n", len);
++		return -EINVAL;
++	}
++
+ 	if (*(u8 *)data == MCDI_RESPONSE) {
+ 		cdx_mcdi_process_cmd(mc_priv->mcdi, (struct cdx_dword *)data, len);
+ 		return 0;
+ 	}
+ 
++	if (!msg_is_valid(rpdev, mc_priv, result, len)) {
++		mc_priv->part_len = 0;
++		return -EINVAL;
++	}
++
+ 	sec_sev = result[ERROR_LEVEL];
+ 	error_id = result[ERROR_ID];
+ 	length = result[MSG_ERR_LENGTH];
+@@ -662,7 +718,7 @@ static int rpmsg_cb(struct rpmsg_device *rpdev, void *data,
+ 	case 16:	err_str = "HNICX Correctable error"; break;
+ 	case 17:	err_str = "HNICX Non-Correctable error"; break;
+ 
+-	case 18:
++	case MC5_ERR_ID_CE:
  		p = &mc_priv->stat;
  		memset(p, 0, sizeof(struct ecc_status));
  		p->error_type = MC5_ERR_TYPE_CE;
--		for (i = 0 ; i < NUM_CONTROLLERS; i++) {
-+		for (i = 0 ; i < mc_priv->num_ctrl; i++) {
- 			if (get_ddr_info(&mc_priv->regs[i * REGS_PER_CONTROLLER], mc_priv)) {
- 				adec_data = mc_priv->adec + ADEC_NUM * i;
- 				handle_error(mc_priv, &mc_priv->stat, i, adec_data);
-@@ -663,7 +665,7 @@ static int rpmsg_cb(struct rpmsg_device *rpdev, void *data,
+@@ -673,7 +729,7 @@ static int rpmsg_cb(struct rpmsg_device *rpdev, void *data,
+ 			}
+ 		}
+ 		return 0;
+-	case 19:
++	case MC5_ERR_ID_UE:
  		p = &mc_priv->stat;
  		memset(p, 0, sizeof(struct ecc_status));
  		p->error_type = MC5_ERR_TYPE_UE;
--		for (i = 0 ; i < NUM_CONTROLLERS; i++) {
-+		for (i = 0 ; i < mc_priv->num_ctrl; i++) {
- 			if (get_ddr_info(&mc_priv->regs[i * REGS_PER_CONTROLLER], mc_priv)) {
- 				adec_data = mc_priv->adec + ADEC_NUM * i;
- 				handle_error(mc_priv, &mc_priv->stat, i, adec_data);
-@@ -781,38 +783,46 @@ static void remove_one_mc(struct mc_priv *priv, int i)
- 	device_unregister(dev);
- }
- 
--static int init_one_mc(struct mc_priv *priv, struct platform_device *pdev, int i)
-+static enum dev_type get_dtype(struct mc_priv *priv, int i)
- {
--	u32 num_chans, rank, dwidth, config;
--	struct edac_mc_layer layers[2];
--	struct mem_ctl_info *mci;
--	struct device *dev;
--	enum dev_type dt;
--	int rc;
-+	u32 dwidth, config;
-+	enum dev_type dtype;
- 
- 	config = priv->adec[CONF + i * ADEC_NUM];
--	num_chans = FIELD_GET(MC5_NUM_CHANS_MASK, config);
--	rank = 1 << FIELD_GET(MC5_RANK_MASK, config);
- 	dwidth = FIELD_GET(MC5_BUS_WIDTH_MASK, config);
- 
- 	switch (dwidth) {
- 	case XDDR5_BUS_WIDTH_16:
--		dt = DEV_X16;
-+		dtype = DEV_X16;
- 		break;
- 	case XDDR5_BUS_WIDTH_32:
--		dt = DEV_X32;
-+		dtype = DEV_X32;
- 		break;
- 	case XDDR5_BUS_WIDTH_64:
--		dt = DEV_X64;
-+		dtype = DEV_X64;
- 		break;
- 	default:
--		dt = DEV_UNKNOWN;
-+		dtype = DEV_UNKNOWN;
- 	}
- 
--	if (dt == DEV_UNKNOWN)
--		return 0;
-+	return dtype;
-+}
-+
-+static int init_one_mc(struct mc_priv *priv, struct platform_device *pdev, int i)
-+{
-+	struct edac_mc_layer layers[2];
-+	u32 num_chans, rank, config;
-+	struct mem_ctl_info *mci;
-+	struct device *dev;
-+	enum dev_type dt;
-+	int rc;
-+
-+	config = priv->adec[CONF + i * ADEC_NUM];
-+	num_chans = FIELD_GET(MC5_NUM_CHANS_MASK, config);
-+	rank = 1 << FIELD_GET(MC5_RANK_MASK, config);
-+
-+	dt = get_dtype(priv, i);
- 
--	/* Find the first enabled device and register that one. */
- 	layers[0].type = EDAC_MC_LAYER_CHIP_SELECT;
- 	layers[0].size = rank;
- 	layers[0].is_virt_csrow = true;
-@@ -873,7 +883,7 @@ static int init_versalnet(struct mc_priv *priv, struct platform_device *pdev)
- {
- 	int rc, i;
- 
--	for (i = 0; i < NUM_CONTROLLERS; i++) {
-+	for (i = 0; i < priv->num_ctrl; i++) {
- 		rc = init_one_mc(priv, pdev, i);
- 		if (rc) {
- 			while (i--)
-@@ -887,7 +897,7 @@ static int init_versalnet(struct mc_priv *priv, struct platform_device *pdev)
- 
- static void remove_versalnet(struct mc_priv *priv)
- {
--	for (int i = 0; i < NUM_CONTROLLERS; i++)
-+	for (int i = 0; i < priv->num_ctrl; i++)
- 		remove_one_mc(priv, i);
- }
- 
-@@ -895,7 +905,8 @@ static int mc_probe(struct platform_device *pdev)
- {
- 	struct mc_priv *priv;
- 	struct rproc *rp;
--	int rc;
-+	enum dev_type dt;
-+	int rc, i;
- 
- 	struct device_node *r5_core_node __free(device_node) =
- 		of_parse_phandle(pdev->dev.of_node, "amd,rproc", 0);
-@@ -934,6 +945,18 @@ static int mc_probe(struct platform_device *pdev)
- 
- 	priv->mcdi->r5_rproc = rp;
- 
-+	for (i = 0; i < NUM_CONTROLLERS; i++) {
-+		dt = get_dtype(priv, i);
-+		if (dt != DEV_UNKNOWN)
-+			priv->num_ctrl++;
-+	}
-+
-+	if (!priv->num_ctrl) {
-+		dev_err(&pdev->dev, "No DDR controllers enabled\n");
-+		rc = -ENODEV;
-+		goto err_init;
-+	}
-+
- 	rc = init_versalnet(priv, pdev);
- 	if (rc)
- 		goto err_init;
 -- 
 2.43.0
 
