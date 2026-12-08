@@ -1,93 +1,154 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=139.219.146.99
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796718991;
-	b=gbspH9/IAz/4jzojw99HVYwg+ne9q266WvkCu9lgp+qf4DtrdF64JqYU9ZGSPtX1mSFT
-	 7qSXUKdT47rRTTOhpFLRk7fybu2zG+/exiJmEIwUr2y5iMsqs3cuLAxamt7aeb1puLWq2
-	 INMr8U2Oo6pXN/ATMQ/u5MgK+hrJx3LEnOSOjOEcoLdkLSVflxBDpDjo5YnckI0FCMzvc
-	 J1o+Lh+EQtjVqCrqc9EWfpi4IAK4GKTxl7kzZzkPpHQTm2QrG45AgUz5CvcAdG9LyUqU8
-	 e4MKBX9cr8Ez7pv/Hoh7gw9YvKmSTZUll4MzTnAG/yj7lRIHQ+X9NtoaKDaJOsIMzog==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796718991;
-	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-Id:
-	 X-Mailer:In-Reply-To:References:Content-Transfer-Encoding:
-	 Content-Type:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=2 smtp.remote-ip=52.101.84.2
+ARC-Seal: i=3; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796720643;
+	b=XRGjlOMcUnD/R8KvNugwJ1JLUrvHwQ27327DnEf9xP1XjnQw91M/aKAMmfztDt5uYstI
+	 R4oqDxJwyZqj4k17kRfG5kDplkCIYOVWtHAgA4Ha0VxWtBxYV4W+ntkAeMZTmt1P57gh3
+	 IVJZN5i6wOIzlDiOTNEDKYCNslH1Z3FSKGbw3oj9H9VqAtmsXXt+pe0YVswkT7YNGPJ/Q
+	 C+YB0kEc2GrsGf5hRtBKZgc4XO2BiJ1M33eAAxswVVhwYr9223Tvq2jxClKfoadozGlwF
+	 EDXEOEshKMP+meibaWL0OZ65rVy7jQtjUiXFYRLQh0VMyKrdKlZVfwSbWtmX0lFOXug==
+ARC-Message-Signature: i=3; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796720643;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:
+	 DKIM-Signature:Authentication-Results-Original:Received:Received:
+	 Message-ID:Date:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 client-request-id:request-id:X-MS-Office365-Filtering-Correlation-Id:
+	 X-LD-Processed:x-checkrecipientrouted:NoDisclaimer:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam-Untrusted:
+	 X-Microsoft-Antispam-Message-Info-Original:
+	 X-Forefront-Antispam-Report-Untrusted:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
+	 X-EOPAttributedMessage:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStripped:
+	 X-MS-PublicTrafficType:X-MS-Office365-Filtering-Correlation-Id-Prvs:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
 	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
 	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=LDXW+dZVvzeG/xJvdLvhQUwax6A+spT4KVG3RSACjPE=;
-	b=5g/wjneYdUkYGHsx754BbydlQVmAghJjlbri2g48lnkN+PM7oQzvc2MaUC5+HmMbTLIf
-	 Xv72+9nf2F44ZaISCQIjqav1LYWkJIu7GCoDkxFK0ISiMmtYSguaXEeZ+hGtHA7Plgv5m
-	 K8xQze1eYVlZYJHWJSci+zU/I05gpJkZc8TtG+uwbqi2QH3I2t9W3w4Q//wObyJhR4jAT
-	 kx9eZb8lbpofHhyQbMRIIRXeZfYMVwfVBnstDrUAR3LWaW9qPvalK/MWfP5Z1QamKzxSo
-	 3kMjG1Z8aKOtgW6xXZp/dDG12U0WkwU656pPzjdqFyyga/xVdHLi0qKSxPrRgE03l/g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=starfivetech.com;
-	spf=pass smtp.mailfrom=starfivetech.com;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=139.219.146.99
-Received: from CHN02-SH0-obe.outbound.protection.partner.outlook.cn (mail-sh0chn02on2099.outbound.protection.partner.outlook.cn [139.219.146.99])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	bh=FSP18sDcA4fFezZq7QkUiPd3UHaIpTpc6nmIa1sDfMQ=;
+	b=PzdRqqRSts/bsVRjw5w0WaIyeNdfxX4HhGaUS+STi6iyceBWacnAOSc2g5Rdq9e6Tdcn
+	 5vjdJ3cb2d1uh8biaXvc0mUuR9b3VkA0L0QqJ3mkvP0eUOA7Uj7vflu+AV3Nmtlvn868t
+	 Uwzk0uVDYXjGwChnUJFWO7faKFiXQQLWT0u+C1sdbk0ZGivouhlVkBg4By1oH/wEw3KCV
+	 4Hu0gEl/eDD+/x4gPEq56TbUv7cZlz3W4oP+j6f9HTBEbfG3S+5wrQFK1l03mAzzslbds
+	 JvdsqsfcF8Hvy0pbFjCiON+SXGnGPNkNcW7hy7Wtp13qDDHL8YnFP2vjHPsMVNh0Cww==
+ARC-Authentication-Results: i=3; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=niJbTi87;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=niJbTi87;
+	arc=pass header.oldest-pass=2 smtp.remote-ip=52.101.84.2
+Received: from DB3PR0202CU003.outbound.protection.outlook.com (mail-northeuropeazon11010002.outbound.protection.outlook.com [52.101.84.2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0426D606A33A;
-	Tue,  8 Dec 2026 08:36:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0426D606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=starfivetech.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=starfivetech.com
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
- b=AVGGZKn7lEtLp1Z4jXexZ0Q3QywZZHW1RxN8yT6KD6aQfqYVQBxdsg5mFp8Kdg6apPIEjTBEOQ8daDw2oAP+lnBYGApoxX+n0UMtXeuoWmz2ICKQseXpqqBHpx0VlMRMejRvun9ncU/uXF8vMUsdA26/EfBrlTUM0l5mdda2cyY8an9uvxqbb/LgFEmx2nB/RowefTziq9iDyqjT2LeVr6YFL9Uk5pC1PL2VPxTKJsD8JYSzCGA6QTzHDtGJji8mUkJxZscJjCWjLcChP54apMD0XlhZBnHMkXJSPJBcCtcgtB3xHD9xkxaUu+vAzhIor/ZD1uNLBRW538oLYW6X1g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector9901;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8035B606A32D;
+	Tue,  8 Dec 2026 09:04:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8035B606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=niJbTi87;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=niJbTi87
+ARC-Seal: i=2; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=pass;
+ b=KzNDh19cO2dXcH8fZeCwCfGG7LONHb9uhHzr2nUAgCrcW7X80BAvAHvJHTQxURQxoM874CwxiEVtxodzuQ0REMJJ1wPlBHeiYl5srpjNtTUn1V5vHx/uoNYYv0NoEanJj/nBdBsPNZyorhRMsm5VEZylF/WSB0NuYXUyMPSz7rC5UlEJQhssySluCU/otwUiy/jkdUydQqczqq7VRVKpesNT5pJKfYHuMw8oTCx9LsIEJs6nT68jPpWASicnChcPNpIwlIMWk1/dBndSllCMWvGHFeHzYU/S23Co914liPZDLViH2xfJalvioqSTbLvCCWgPn3QGkxuPMcSmhKyswg==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=LDXW+dZVvzeG/xJvdLvhQUwax6A+spT4KVG3RSACjPE=;
- b=MPbI/lZW5LBjzVvnDEcpsPbnI0vwVdDOaIKRJqWgnf0i/FdZvdLvY73x9mou6bU6YLSGbJBmsidwEYGNn2OWZ+Qs+A/a1dsfvsOj4M3pPN2QMG7fR7/Yp7phu8Bu03ja1m/j86OMQ0ImB6R3An8w5w9CQWgpksA18drpFrknDQ+ezuJmF5mqwmmlMz4SVavoLkVma1UNF+oKbBBbyqeXPMXGUjyD8U2g25ojnASQMoMIy0z1wSTv9d7GgjwFh25Cv1rFuji04sv0zxQAC5kDxifJ+vaqTCYx7UKMJgF1xwW2mOAvKz5JhOXQhIVawgbIxJQ6nKHF3MUTJJoVOvEphw==
+ bh=FSP18sDcA4fFezZq7QkUiPd3UHaIpTpc6nmIa1sDfMQ=;
+ b=xm6sjNjh7ufdl/pypA66wOm14ErpeDUaTuZ+Vjhq4oTUOPCnI/ix5rN6vBoXwg9MQLJi5//yaZCFnvd1d9W3CTIBZa+zD1QZxAJZqVQWNIUj+xTWmdseXV2ym2nmoHLFrRJHwBzA0lroFbHHszD7KwNWW6rQUgFLLWPfS7En0E6uPDpUTAGoDqdHxA9iDq+85EWlDcc3KXOmAU2edfFzsIArC+S2OZmmImhOaYDY62uz4ogbElF/9fOUSlq47EgA2iTSn8yL2qv6MH8V7PS/yB90kpSxPYpvcZekMhs0AScadK3GBXLUU/hGBwRHvZtXMvBFfuxUvQn4TSul2VZw1Q==
+ARC-Authentication-Results: i=2; mx.microsoft.com 1; spf=pass (sender ip is
+ 4.158.2.129) smtp.rcpttodomain=vger.kernel.org smtp.mailfrom=arm.com;
+ dmarc=pass (p=none sp=none pct=100) action=none header.from=arm.com;
+ dkim=pass (signature was verified) header.d=arm.com; arc=pass (0 oda=1 ltdi=1
+ spf=[1,1,smtp.mailfrom=arm.com] dkim=[1,1,header.d=arm.com]
+ dmarc=[1,1,header.from=arm.com])
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arm.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=FSP18sDcA4fFezZq7QkUiPd3UHaIpTpc6nmIa1sDfMQ=;
+ b=niJbTi87bWC9b9E2eCUm5LJZJGea3aLPtJPaKxkfNPfaZf+fLNJJgw8FKrmpVLwEyl75woz/YFKMjTxAB8vocoQKEH4gqHBbFPluLgejSWPDoWpihuEcVliSMveJmWhmOt/MlY9ONl4jDdZLwjtWrQmjGEuZ2PIM1UltfXI/6fU=
+Received: from DU2PR04CA0288.eurprd04.prod.outlook.com (2603:10a6:10:28c::23)
+ by DB3PR08MB8793.eurprd08.prod.outlook.com (2603:10a6:10:429::17) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Tue, 8 Dec
+ 2026 09:03:54 +0000
+Received: from MAD0EPF000008B1.eurprd04.prod.outlook.com
+ (2603:10a6:10:28c:cafe::67) by DU2PR04CA0288.outlook.office365.com
+ (2603:10a6:10:28c::23) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.9 via Frontend Transport; Tue, 8
+ Dec 2026 09:03:54 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 4.158.2.129) smtp.mailfrom=arm.com; dkim=pass (signature was verified)
+ header.d=arm.com;dmarc=pass action=none header.from=arm.com;
+Received-SPF: Pass (protection.outlook.com: domain of arm.com designates
+ 4.158.2.129 as permitted sender) receiver=protection.outlook.com;
+ client-ip=4.158.2.129; helo=outbound-uk1.az.dlp.m.darktrace.com; pr=C
+Received: from outbound-uk1.az.dlp.m.darktrace.com (4.158.2.129) by
+ MAD0EPF000008B1.mail.protection.outlook.com (10.167.241.133) with Microsoft
+ SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.5
+ via Frontend Transport; Tue, 8 Dec 2026 09:03:53 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=r2USlNHXupuLTHIR/NojrkTEYq75Dvhj+wbYuLyA8hwu85szHxpZRP4MHUCzpznH4YhRYbsrwCtbwi0hQp9/rVFd6PWWgB3VO+3EDssuR5xxm/r75ZL43aWw/PKZ6XSes802TnKtuIPVSp8i8qRRTnKGL27LVHmEmMTzjONEy6iCVMHxPpnHZ5EXDEZmc4I5Xh5Mk8XbroRGQifBXutUuEuWUnXVsGiMftmz93jsB+IZOQhgg1FbmbwcAAwe1EtpEWh1EausNML9is0G45eVQWaTizrFsKu2dcwLK4X2o+LIXJEuQIlTjeT45w+viSyKBuhCeHKFxKcAX0An9CmkEw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=FSP18sDcA4fFezZq7QkUiPd3UHaIpTpc6nmIa1sDfMQ=;
+ b=FPoX8tnAtkOkrzMpsPPWAzVOSOFt9HPKQ5ujxc/b/cVZ123u1ZFb6NciQMyhlc4M6xzz9lofLbQtoN4p0il14R5GxHTtrbGS/LbniImVB4l+DLvamg3Z7119I2lfTZNuRxzbyEUnzMBW92mKFueWM2ia7PVoaCAdZ3AVplzUp2npjwPMIKJ+a8Xh8VrFuKyLmaen//Sbd+zgibVL/Sv/w4fw0kxiDjvyr3kIdeW6/8+R11OAj3+Q4TRP5d9BMrU9ZQsgo2EiCyua6HEIK0OKavDlzUFF3NxXJ7To2HI0fRUS6bqi3jQxEXh2ltowTiAUB9IcTvmX0JhuRBDeyIPKPQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=starfivetech.com; dmarc=pass action=none
- header.from=starfivetech.com; dkim=pass header.d=starfivetech.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=starfivetech.com;
-Received: from BJSPR01MB0756.CHNPR01.prod.partner.outlook.cn
- (2406:e500:c211:1f::11) by BJSPR01MB0756.CHNPR01.prod.partner.outlook.cn
- (2406:e500:c211:1f::11) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 8 Dec
- 2026 08:36:07 +0000
-Received: from BJSPR01MB0756.CHNPR01.prod.partner.outlook.cn
- ([fe80::d75f:eae6:f1d7:efe9]) by
- BJSPR01MB0756.CHNPR01.prod.partner.outlook.cn ([fe80::d75f:eae6:f1d7:efe9%6])
- with mapi id 15.21.0688.013; Tue, 8 Dec 2026 08:36:07 +0000
-From: "lianfeng.ouyang" <lianfeng.ouyang@starfivetech.com>
-To: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Borislav Petkov <bp@alien8.de>,
-	Tony Luck <tony.luck@intel.com>,
-	Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>,
-	Alexandre Ghiti <alex@ghiti.fr>
-Cc: linux-edac@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-riscv@lists.infradead.org,
-	Lianfeng Ouyang <lianfeng.ouyang@starfivetech.com>
-Subject: [PATCH 2/2] EDAC/starfive-reri: Add JHB100 RERI driver
-Date: Tue,  8 Dec 2026 16:35:58 +0800
-Message-Id: <20261208083558.2658-3-lianfeng.ouyang@starfivetech.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261208083558.2658-1-lianfeng.ouyang@starfivetech.com>
-References: <20261208083558.2658-1-lianfeng.ouyang@starfivetech.com>
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: BJSPR01CA0021.CHNPR01.prod.partner.outlook.cn
- (2406:e500:c211:c::33) To BJSPR01MB0756.CHNPR01.prod.partner.outlook.cn
- (2406:e500:c211:1f::11)
+ smtp.mailfrom=arm.com; dmarc=pass action=none header.from=arm.com; dkim=pass
+ header.d=arm.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arm.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=FSP18sDcA4fFezZq7QkUiPd3UHaIpTpc6nmIa1sDfMQ=;
+ b=niJbTi87bWC9b9E2eCUm5LJZJGea3aLPtJPaKxkfNPfaZf+fLNJJgw8FKrmpVLwEyl75woz/YFKMjTxAB8vocoQKEH4gqHBbFPluLgejSWPDoWpihuEcVliSMveJmWhmOt/MlY9ONl4jDdZLwjtWrQmjGEuZ2PIM1UltfXI/6fU=
+Authentication-Results-Original: mx.microsoft.com 1; dkim=none (message not
+ signed) header.d=none;dmarc=none action=none header.from=arm.com;
+Received: from BESPR08MB999898.eurprd08.prod.outlook.com
+ (2603:10a6:b10:109::23) by AS2PR08MB8624.eurprd08.prod.outlook.com with HTTP
+ via P2P; Tue, 8 Dec 2026 09:03:09 +0000
+Received: from BESPR08MB999898.eurprd08.prod.outlook.com
+ ([fe80::d62a:5300:bc89:9f62]) by BESPR08MB999898.eurprd08.prod.outlook.com
+ ([fe80::d62a:5300:bc89:9f62%6]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
+ 09:03:05 +0000
+Message-ID: <9ba6d277-d1e4-4a59-a1cb-fd35e1235fa2@arm.com>
+Date: Tue, 8 Dec 2026 10:03:02 +0100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 00/13] CPER: Add Memory Error Section 2 support
+To: linux-kernel@vger.kernel.org, Borislav Petkov <bp@alien8.de>,
+ Yazen Ghannam <Yazen.Ghannam@amd.com>
+Cc: Ashok Raj <ashok.raj@oss.qualcomm.com>, James Morse
+ <james.morse@arm.com>, Mark Brown <broonie@kernel.org>,
+ "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>,
+ Tony Luck <tony.luck@intel.com>, Hanjun Guo <guohanjun@huawei.com>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>,
+ Shuai Xue <xueshuai@linux.alibaba.com>,
+ Maciej Wieczor-Retman <maciej.wieczor-retman@intel.com>,
+ Pawel Chmielewski <pawel.chmielewski@intel.com>,
+ Dave Jiang <dave.jiang@intel.com>,
+ Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
+ "Fabio M. De Francesco" <fabio.m.de.francesco@linux.intel.com>,
+ Terry Bowman <terry.bowman@amd.com>, Dan Williams <djbw@kernel.org>,
+ Morduan Zang <zhangdandan@uniontech.com>, Breno Leitao <leitao@debian.org>,
+ linux-acpi@vger.kernel.org, linux-edac@vger.kernel.org,
+ acpica-devel@lists.linux.dev
+References: <20261130170438.323355-1-pierre.gondois@arm.com>
+Content-Language: en-US
+From: Pierre Gondois <pierre.gondois@arm.com>
+In-Reply-To: <20261130170438.323355-1-pierre.gondois@arm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: PA7P264CA0133.FRAP264.PROD.OUTLOOK.COM
+ (2603:10a6:102:36e::15) To BESPR08MB999898.eurprd08.prod.outlook.com
+ (2603:10a6:b10:109::23)
 X-Mailing-List: linux-edac@vger.kernel.org
 List-Id: <linux-edac.vger.kernel.org>
 List-Post: <mailto:linux-edac@vger.kernel.org>
@@ -97,826 +158,166 @@ List-Unsubscribe: <mailto:linux-edac+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-edac+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BJSPR01MB0756:EE_
-X-MS-Office365-Filtering-Correlation-Id: 88f5dc73-ccec-434c-254c-08df55064dce
+X-MS-TrafficTypeDiagnostic:
+	BESPR08MB999898:EE_|AS2PR08MB8624:EE_|MAD0EPF000008B1:EE_|DB3PR08MB8793:EE_
+client-request-id: a6bcaa9b-6e2e-40b9-a0cc-fa75311513a6
+request-id: ebaa5dc0-a5be-4e36-97c1-08df550a124e
+X-MS-Office365-Filtering-Correlation-Id: 8c80c56e-1432-4e1b-9183-08df550a2f50
+X-LD-Processed: f34e5979-57d9-4aaa-ad4d-b122a662184d,ExtAddr,ExtAddr
+x-checkrecipientrouted: true
+NoDisclaimer: true
 X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam-Untrusted:
+ BCL:0;ARA:13230040|7416014|376014|1800799024|23010399003|366016|10067099003|56012099006|261021121427099003|261021123027099003|261102123227099003|261009223027099003|261028144727099003|261026140227099003|261022113327099003|261022105027099003|261022075727099003|261026121527099003|22082099003|18002099003|11063799006|6133799003;
+X-Microsoft-Antispam-Message-Info-Original:
+ tlT/Xufzh1xXDSOWXXqmj9KQyDOgEzgu5JYBCc9+M7QdntavP4mZeXcXvAbA1/P8ag45IZxLP2Qfa9ra57srZcpdU7zC0WxQIfaIt2auW1DBTAqh8n4y3FqjCrNiwTKWK84hrQqXadlVBDFpz810Mp2T1nsYy6JtOLb6s1XHcmccD1rHNJHOnDB2b0WbsVB0ZJyipx/TwFWq984/HmWzqMmKPuQs56B50qFgmcCTN1CgalkEStoVkkkdvNoRjszczvdjgyjmyFa/nBukpqq/Zr0kEFYb9LoFv6n4ymNmHxore9GQ/l6vpbPDskPV6GBjw1X/sMqv8sKQKqdNTFPe5hXYqv0yqREf6nBxjNfflwkZ7zz6h0cg0uRW0afeER/Iqoi+VqBLIFrkqGC+uk0NuYbbu4JGnPsNhjtdJsECQjuw4+kZ1bjEETb56FohswCYYlTQq84RLdTaSdyXJiizXenxX52Bi+4WoNtYtnrCEl0hUNddx15bxRDZ6Gpd8uWH9KXAJrrqPrRYr7tsMqe6sOLP7OxTOlDyKXEx0QrV/Ychschu/ShT7XgNDQFoa0rKtZRsMBlVbyjmOTf7C/oNNP0SxH+ppIRXA+4BCiHjML/3/GSiFctp7TI3GtIhvIX6
+X-Forefront-Antispam-Report-Untrusted:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(1800799024)(23010399003)(366016)(10067099003)(56012099006)(261021121427099003)(261021123027099003)(261102123227099003)(261009223027099003)(261028144727099003)(261026140227099003)(261022113327099003)(261022105027099003)(261022075727099003)(261026121527099003)(22082099003)(18002099003)(11063799006)(6133799003);DIR:OUT;SFP:1101;
+X-Exchange-RoutingPolicyChecked:
+ JFHLjNR+zMgAhG4dBl4w1Hzv/aLfjSFPTqKHXZHxkbs6Y/PGPof632uuHTtxVgezA/YAi/4IWF01bg8o87FBTHt4Jc8DRP6lplPpSXHEUyJC7tOK4wh1f7XT3YqsWRyT6zs4Jt15/QR78XrLUlOLmay1+du+M1H/qDoZN/b+pjXD6jpG1lF35dC2cXaVB21bSxQNdlk0VAxPlFUSbwOhZ1fQfBMzxeJPxsoPaOxOtudezMYuIdVvpPlVxe2Qcz5oaDdBFnrZu4ef4OJRlkgQiRRsVZonDidd6Ij0se1B/a4QeMavamcly32ZaGrh3w3PZ+gdv7j/z6PR7X+V1NMQEg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS2PR08MB8624
+X-EOPAttributedMessage: 0
+X-MS-Exchange-Transport-CrossTenantHeadersStripped:
+ MAD0EPF000008B1.eurprd04.prod.outlook.com
+X-MS-PublicTrafficType: Email
+X-MS-Office365-Filtering-Correlation-Id-Prvs:
+	ebaa5dc0-a5be-4e36-97c1-08df550a124e
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|1800799024|23010399003|7416014|376014|52116014|22082099003|18002099003|38350700014|261022075727099003|10067099003|261028144727099003|56012099006|261026140227099003|261026121527099003|261021123027099003|261022105027099003|261021121427099003|261102123227099003|261009223027099003|6133799003|3023799007;
+	BCL:0;ARA:13230040|23010399003|1800799024|36860700016|82310400026|14060799003|35042699022|376014|7416014|261026140227099003|261021121427099003|261028144727099003|10067099003|261022105027099003|261026121527099003|261102123227099003|261022113327099003|261022075727099003|261021123027099003|56012099006|22082099003|261009223027099003|18002099003|11063799006|6133799003;
 X-Microsoft-Antispam-Message-Info:
-	3589b5LmVD6DDnBvf8AHa+pXtPNxGNXDZMR9LMgh9/RAzUtC84EPXTA04xWnS7l5c3OwffnbMUkHxNoPs2Ahb2fj5Ft2cHpgik358DqvoabNd02/zIJdECcBJJ0jqX/c5W0eAMv0Q6K85IbLc4cUkGvbew8YX11yJg8ouWQq+gpk+aDqwO85Co5rkMcjWx7Z16FPaW9MSY+PyKLAwPFUXh/8wIzDmvR+vpHKxUvM5d+bJJyzb6hy/3eeKHzBSGq2qci+UVrEUTwytTtpCFbFq3TvEsyyuLUaGL7TkMaIchnqez5LKPiH62fgxTaBWM2FphYQkSxCg0Q2NNEfIMsKLenTxexsyyBZtkv7RhL5S1Y0DjBxb9L6MpGKQuq4Uhq4ovAii2PIWMN287KDEzNZSotcngqdtrYRT0T+4h6z1K2GzmRytYlW9i0mVrF/0eoGieH2vyuHIhutH8c4r+aGYtGGqpvP/dvDnD83LJO9EvHFAEKdBIjBr7b9K8InHrPpoyN5VfaYKFRfLwIncSbysnDj0jz6Z+i7qceHo8o1Lk+QrrJKUMg/QJHqa+/+0Why
+	ZROUT1N+0vcTlBHhdE8y6diWJlxfQe3W6d6b1VvXR0V40xEEHKGABtioI6FAQPH2jxe3nVyPyp1ZRj5MmpbTFcWj7Rk5Xfpso0Xl7dQu5sd2/1pbdqwKtsvTY1eNb49GbyJWi01pXNW0D/mbj+GMnmPP8mhLOeoOnqzX2RQkasSQUMzl+v6Rx+ffTK9lR2TVk4BvLVZLRcJJFbYMGst38aTiD/lMMFsnDEYKI6a7hzcat5BCWtr4QUCsLhshsZB6Nvs4f6bwFzi2J95KegPfy/IOsLE9kNuWc5Im/h4aDKwr2/ORwP89laBXoNhf9GsyLWwMsp1/KHPAWHqOhIrorFlCWEvc8qLBWyUGji7yTgNVLDJaWk8K41VrP9A9pVXoB+iYZaUskL+guKu80lGhNhdwHxaf0UNzy4FHz4HZY9woVVf8saOgOWxeE9Jhzmiu605qBG8FKDPJnE6lHaQB0cIy/bVKPZ+lxOACFS8bYCKrDtFE7Xz/nmp2DqgJwS7MfjgcZVREazBpUofkY/Ix0Pp+wDvO+SKu+xqoG8B5zJdhYc9QgBphf4hVEDZDytgxU7DOAr203UowH+BBP8b2i5j3nANM2Le+ICTMYsxQ86uKZTks8BtoPoOOiBEGRktfmyeHGZjiY41AJqud1Cgx9g==
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BJSPR01MB0756.CHNPR01.prod.partner.outlook.cn;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(23010399003)(7416014)(376014)(52116014)(22082099003)(18002099003)(38350700014)(261022075727099003)(10067099003)(261028144727099003)(56012099006)(261026140227099003)(261026121527099003)(261021123027099003)(261022105027099003)(261021121427099003)(261102123227099003)(261009223027099003)(6133799003)(3023799007);DIR:OUT;SFP:1102;
+	CIP:4.158.2.129;CTRY:GB;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:outbound-uk1.az.dlp.m.darktrace.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(36860700016)(82310400026)(14060799003)(35042699022)(376014)(7416014)(261026140227099003)(261021121427099003)(261028144727099003)(10067099003)(261022105027099003)(261026121527099003)(261102123227099003)(261022113327099003)(261022075727099003)(261021123027099003)(56012099006)(22082099003)(261009223027099003)(18002099003)(11063799006)(6133799003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?KMD9IBCSkSZ690XbnZK032wXK6mjGF6zZ6rAqf1aYfJorolSU6bXWb9iT9e7?=
- =?us-ascii?Q?2rBkETzujYaVu3ywJZYGzwJLb/qyu1QDc4UA5lAeiwPBTMavoEkXoXEdYECU?=
- =?us-ascii?Q?n+Tfew3k8KssR8WiVPJx7+Yes7tLsdQ8HRM4XBJNSfjEyKpkfJD7ncpmgMXJ?=
- =?us-ascii?Q?a/WA99XS0r9WxuEUPQCU8aa63u7xJaY77V6M0Vpen0jcOPXhghv5ee0H7Amc?=
- =?us-ascii?Q?W4CMqffZ2BdTxdjpC7FQmJsU5W/UxxQxtGvyYlY3e5quIxSGgOWfNSqoOtUU?=
- =?us-ascii?Q?emeWQce323rcOMVMk3fCk7oecnwxNSue94qKoJID9jSkPLvPcMj3vjZXlUa9?=
- =?us-ascii?Q?8kZeRv5qmjINVVUwCaYzs4hRTZqiApffwXFXR0LCCEKmcsj3HwzaO61KAh2+?=
- =?us-ascii?Q?/NWBT1p4MYMhRZRosSmpcCDjXNsiUSesY3QJFaeENuQcl6dFrTcrugTyPsBQ?=
- =?us-ascii?Q?bn22/TIlYsQu6L+41RTPhYq1PiQw1N2UXFzu5n3lNujBP/9HAunkCx0LbiPd?=
- =?us-ascii?Q?S7AE3+gmpuo5xdjrVFDqcHIFY6cWdGNe+TAOFo1CH2gj9qBEjethFw53U8RO?=
- =?us-ascii?Q?VE01J3FYDFJTNtqc1n+2hcvqFri3mZSzlrtHSczQfjqbiRUG43TN3hbWFIkj?=
- =?us-ascii?Q?+e7nh7mhZuoyzLwBinRE0DgQS19KE8uDGdPBCwyuzIKFEUdkYIRttJJmVasU?=
- =?us-ascii?Q?6W1/S30XpTdVtS+qTOn/QEkm12lx8qM6DO1aIgYSXRkD5jQE6b9Q7c9YD8Ya?=
- =?us-ascii?Q?kn8MXCEydRlg4uFAxwP1heuv27SogOrAVOl1/Q4pyfnSqtyepIjwp6o0lsHo?=
- =?us-ascii?Q?pD4vpEh03SIEcgRxupXdpJzcrs9N6grRQrNmrixGCfzlHcnsdAIM0n5ljl8T?=
- =?us-ascii?Q?gy97bs/NsaZFiRqpfzrWGZOKs/dpAOSkcBaiVsvjIDFbdPrAGhtQQcaXFJQd?=
- =?us-ascii?Q?T92oD7ZB4UyqM9AWpJ43XAYVpigsPsa/goUmo8sucVz4iykZLlSETXQx9fc6?=
- =?us-ascii?Q?uF81eG4ytu3rBH2gFySXvG0HkDWRT+Yl++kopOMae3twAZ+8UeT29xjMho3g?=
- =?us-ascii?Q?RgDHTnXXHH1KeKNusUpH6P7gVzIQ5cw7JGDN8IDq6Reas9QReVmiwXFHpBBD?=
- =?us-ascii?Q?VvKedZqG5T0ICXM8sI5OhfEUAvi6yrYyVtPYbfTMrytL0UxUrPchQsJzfkJm?=
- =?us-ascii?Q?NmiA2GY8U+CMSDqKWQujW2q3p0PPuTpkodXxjv4f9fs8IciqVBL29FQkZiJm?=
- =?us-ascii?Q?H3Q7kzEKLp5NBf88XbJK6x0yM+/zOgUZASZiIFgO/7BmlhYbcGOmCAoMp0T8?=
- =?us-ascii?Q?4dKhKnbCO72VXmZhWxnbuqbXnps0gjOPz7oKEwAGAfvxosTBqMjBkSrspr1c?=
- =?us-ascii?Q?7gBL0RXzesJklaJ1vmJGe+5C2vkYpK1RDbf9MrIOAD/zROG0xujOgCXUozfO?=
- =?us-ascii?Q?2dFQL9Mgi+5QbvHEbEYlAlWQ2FpxEhAWs8Y/gDl8RrUaCaWYIHo22psrHY7f?=
- =?us-ascii?Q?WpVJ+MebhPwqmuZRg55DIcjOA2B0g42xrfGjy8hlR4KbvGxA0svRq1Pgj3kV?=
- =?us-ascii?Q?1XJ5GG4r5znqJ5jGQC9WsxVsTlWoMiil2C2pY8x5vDMgUb4iWscjrUvaSU8i?=
- =?us-ascii?Q?RV2+nwmxVnp4cScDHXFWSefkZHQzPeNz3ATc7M3jlUKeK7UZfp3Plqm2tJD8?=
- =?us-ascii?Q?YugAgoyzcGA+yXEnw8hw7RK8a8OG7dzXlfbbqJZYSl8Dvk/UtdGo0hmDJbku?=
- =?us-ascii?Q?FkrH9vAetHsZULNJFeqBWXvze3TT8Yk4pnS+ZZ1pfp7oYXIQAfn9?=
-X-OriginatorOrg: starfivetech.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 88f5dc73-ccec-434c-254c-08df55064dce
-X-MS-Exchange-CrossTenant-AuthSource: BJSPR01MB0756.CHNPR01.prod.partner.outlook.cn
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 08:36:07.4932
+	MvCDjJnFvN0pWE9+fKJEoeFi1YaQQj3sBdntifQf0Qr/f4XgGiOwFk9qdj9HliA8UjE4SsmRscgyG67keXCPtzz3BhsxtWdRn9lUAHSoAGuceVO8ZdSbaZdePCQbZEjllQwQDK3/L74LwJ2+P/ZlPCIF37E8B0U/PWfYppVd5+475lhEY04MyNiV1t/Hjw8u1vzN1Kx5DCqjl8SB4QkbEegwndpzq1HQwU8etakFgGG+VheWUbuUi7paM5u+7BQZzPKgK4A14ZlTzflwKlRsLQ3xwswmTVLVsouqgMd3mIFyam9QTyOXXhs31LdB0I/PRkO0O+LCyYNBY13XWiAYkTYpYuFFqllqYGqvme9CRB431QXdNz59sr1AncpXyGyJ1mV/zdoweOugTWh5CV37uuXYMHbBnUssEcr2p8ogL1MlqCkRevlff61BYTvpLFpA
+X-OriginatorOrg: arm.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 09:03:53.9844
  (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 06fe3fa3-1221-43d3-861b-5a4ee687a85c
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: h14Dh0MJ+ITl4sXNwj4Rk/Flt2R3ekEQ8kzERNLnZLvgPcdEeJGtet1wwbtfFkE8k9sBJsu6A5LzYdkvPbxd7njkGENYAVDCwKtm91SkexXna/Lmd4s0WNSXrtCZJz6D
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BJSPR01MB0756
+X-MS-Exchange-CrossTenant-Network-Message-Id: 8c80c56e-1432-4e1b-9183-08df550a2f50
+X-MS-Exchange-CrossTenant-Id: f34e5979-57d9-4aaa-ad4d-b122a662184d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=f34e5979-57d9-4aaa-ad4d-b122a662184d;Ip=[4.158.2.129];Helo=[outbound-uk1.az.dlp.m.darktrace.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	MAD0EPF000008B1.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB3PR08MB8793
 
-From: Lianfeng Ouyang <lianfeng.ouyang@starfivetech.com>
+Hello Yazen and Borislav,
 
-The StarFive JHB100 SoC logs the SRAM ECC and datapath parity errors of
-its partitions in error banks that implement the RISC-V RAS Error-record
-Register Interface (RERI).
+Would it be possible to get some feedback on this newly re-ordered 
+patchset ?
 
-Add a driver that reports these errors through the EDAC device interface.
-Each error bank is an EDAC device with one block per error record, and
-the "name" attribute of a block tells which error source the record
-belongs to.
+Regards,
+Pierre
 
-Route uncorrected errors to the high-priority RAS signal. Let hardware
-count the corrected errors and only signal a counter overflow, through
-the low-priority signal, and report the count when the EDAC core polls
-the device. Deferred uncorrected errors are not signalled and are
-reported by the poll as well. A record that flags multiple occurrences
-of an uncorrected error is counted as two uncorrected errors, as the
-number of the lost ones is unknown.
-
-Read an error record as the RERI specification describes it: flag the
-read as being in progress, read the record, and invalidate it only if
-hardware did not overwrite it in the meantime.
-
-With CONFIG_EDAC_DEBUG, provide debugfs files that inject a corrected or
-an uncorrected error into an error record.
-
-Signed-off-by: Lianfeng Ouyang <lianfeng.ouyang@starfivetech.com>
----
- .../testing/sysfs-devices-edac-starfive-reri  |   8 +
- MAINTAINERS                                   |   8 +
- drivers/edac/Kconfig                          |  15 +
- drivers/edac/Makefile                         |   1 +
- drivers/edac/starfive_reri_edac.c             | 654 ++++++++++++++++++
- 5 files changed, 686 insertions(+)
- create mode 100644 Documentation/ABI/testing/sysfs-devices-edac-starfive-reri
- create mode 100644 drivers/edac/starfive_reri_edac.c
-
-diff --git a/Documentation/ABI/testing/sysfs-devices-edac-starfive-reri b/Documentation/ABI/testing/sysfs-devices-edac-starfive-reri
-new file mode 100644
-index 000000000000..5192da95f1a5
---- /dev/null
-+++ b/Documentation/ABI/testing/sysfs-devices-edac-starfive-reri
-@@ -0,0 +1,8 @@
-+What:		/sys/devices/system/edac/reri-<bank>/reri-<bank>0/<bank><N>/name
-+Date:		December 2026
-+KernelVersion:	7.5
-+Contact:	linux-edac@vger.kernel.org
-+Description:	(RO) Name of the error source that is wired to error record
-+		<N> of the StarFive JHB100 RERI error bank <bank>, as given by
-+		the "starfive,record-names" property of the device tree node
-+		of the error bank.
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 2f49dfb82fa2..34de1afc0275 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -9790,6 +9790,14 @@ L:	linux-edac@vger.kernel.org
- S:	Maintained
- F:	drivers/edac/skx_*.[ch]
- 
-+EDAC-STARFIVE-RERI
-+M:	Lianfeng Ouyang <lianfeng.ouyang@starfivetech.com>
-+L:	linux-edac@vger.kernel.org
-+S:	Supported
-+F:	Documentation/ABI/testing/sysfs-devices-edac-starfive-reri
-+F:	Documentation/devicetree/bindings/edac/starfive,jhb100-reri.yaml
-+F:	drivers/edac/starfive_reri_edac.c
-+
- EDAC-TI
- M:	Tero Kristo <kristo@kernel.org>
- L:	linux-edac@vger.kernel.org
-diff --git a/drivers/edac/Kconfig b/drivers/edac/Kconfig
-index 4c70729b0d3a..9b22e1754b0d 100644
---- a/drivers/edac/Kconfig
-+++ b/drivers/edac/Kconfig
-@@ -586,6 +586,21 @@ config EDAC_CORTEX_A72
- 	  The detected and reported errors are from reading CPU/L2 memory error
- 	  syndrome registers.
- 
-+config EDAC_STARFIVE_RERI
-+	tristate "StarFive JHB100 RERI error banks"
-+	depends on ARCH_STARFIVE || COMPILE_TEST
-+	help
-+	  Support for the error banks of the StarFive JHB100 SoC, which
-+	  report SRAM ECC and datapath parity errors through the RISC-V
-+	  RAS Error-record Register Interface (RERI).
-+
-+	  With CONFIG_EDAC_DEBUG, the "inject_ce" and "inject_ue" files in
-+	  the EDAC debugfs directory of an error bank inject an error into
-+	  one of its error records.
-+
-+	  To compile this driver as a module, choose M here: the module will
-+	  be called starfive_reri_edac.
-+
- config EDAC_VERSALNET
- 	tristate "AMD VersalNET DDR Controller"
- 	depends on CDX_CONTROLLER && ARCH_ZYNQMP
-diff --git a/drivers/edac/Makefile b/drivers/edac/Makefile
-index 4020ea60738a..477aed8bbe9c 100644
---- a/drivers/edac/Makefile
-+++ b/drivers/edac/Makefile
-@@ -93,4 +93,5 @@ obj-$(CONFIG_EDAC_VERSAL)		+= versal_edac.o
- obj-$(CONFIG_EDAC_LOONGSON)		+= loongson_edac.o
- obj-$(CONFIG_EDAC_VERSALNET)		+= versalnet_edac.o
- obj-$(CONFIG_EDAC_CORTEX_A72)		+= a72_edac.o
-+obj-$(CONFIG_EDAC_STARFIVE_RERI)	+= starfive_reri_edac.o
- obj-$(CONFIG_EDAC_DUMMY)		+= dummy_edac.o
-diff --git a/drivers/edac/starfive_reri_edac.c b/drivers/edac/starfive_reri_edac.c
-new file mode 100644
-index 000000000000..308e307e8121
---- /dev/null
-+++ b/drivers/edac/starfive_reri_edac.c
-@@ -0,0 +1,654 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * StarFive RERI (RISC-V RAS Error-record Register Interface) EDAC driver
-+ *
-+ * Copyright (C) 2024 StarFive Technology Co., Ltd.
-+ */
-+
-+#include <linux/bitfield.h>
-+#include <linux/bitops.h>
-+#include <linux/bits.h>
-+#include <linux/cleanup.h>
-+#include <linux/debugfs.h>
-+#include <linux/device.h>
-+#include <linux/edac.h>
-+#include <linux/interrupt.h>
-+#include <linux/io.h>
-+#include <linux/io-64-nonatomic-lo-hi.h>
-+#include <linux/lockdep.h>
-+#include <linux/module.h>
-+#include <linux/of.h>
-+#include <linux/platform_device.h>
-+#include <linux/spinlock.h>
-+#include <linux/sysfs.h>
-+#include <linux/types.h>
-+
-+#include "edac_module.h"
-+
-+#define RERI_VENDOR_IMPL_ID		0x0
-+#define RERI_VENDOR_ID			GENMASK_ULL(31, 0)
-+#define RERI_IMPL_ID			GENMASK_ULL(63, 32)
-+
-+#define RERI_BANK_INFO			0x8
-+#define RERI_BANK_VERSION		GENMASK_ULL(63, 56)
-+#define RERI_BANK_LAYOUT		GENMASK_ULL(23, 22)
-+#define RERI_BANK_NUMBER_RECORD		GENMASK_ULL(21, 16)
-+#define RERI_BANK_INSTANCE_ID		GENMASK_ULL(15, 0)
-+
-+#define RERI_VALID_SUMMARY		0x10
-+#define RERI_VALID_BITMAP		GENMASK_ULL(63, 1)
-+#define RERI_VALID_SV			BIT_ULL(0)
-+
-+#define RERI_RECORD_OFFSET(x)		(0x40 + ((x) << 6))
-+
-+#define RERI_RECORD_CONTROL(x)		RERI_RECORD_OFFSET(x)
-+#define RERI_CONTROL_CUSTOM		GENMASK_ULL(63, 60)
-+#define RERI_CONTROL_SRDP		BIT_ULL(49)
-+#define RERI_CONTROL_SINV		BIT_ULL(48)
-+#define RERI_CONTROL_EID		GENMASK_ULL(47, 32)
-+#define RERI_CONTROL_UECS		GENMASK_ULL(7, 6)
-+#define RERI_CONTROL_UEDS		GENMASK_ULL(5, 4)
-+#define RERI_CONTROL_CES		GENMASK_ULL(3, 2)
-+#define RERI_CONTROL_CECE		BIT_ULL(1)
-+#define RERI_CONTROL_ELSE		BIT_ULL(0)
-+
-+#define RERI_EID_MAX			0xFFFF
-+#define RERI_SIGNAL_LOW			0x1
-+#define RERI_SIGNAL_HIGH		0x2
-+
-+#define RERI_RECORD_STATUS(x)		(RERI_RECORD_OFFSET(x) + 0x08)
-+#define RERI_STATUS_CEC			GENMASK_ULL(63, 48)
-+#define RERI_STATUS_EC			GENMASK_ULL(31, 24)
-+#define RERI_STATUS_RDIP		BIT_ULL(23)
-+#define RERI_STATUS_CECO		BIT_ULL(21)
-+#define RERI_STATUS_SCRUB		BIT_ULL(20)
-+#define RERI_STATUS_TSV			BIT_ULL(17)
-+#define RERI_STATUS_SIV			BIT_ULL(16)
-+#define RERI_STATUS_AIT			GENMASK_ULL(15, 12)
-+#define RERI_STATUS_IV			BIT_ULL(11)
-+#define RERI_STATUS_TT			GENMASK_ULL(10, 8)
-+#define RERI_STATUS_C			BIT_ULL(7)
-+#define RERI_STATUS_MO			BIT_ULL(6)
-+#define RERI_STATUS_PRI			GENMASK_ULL(5, 4)
-+#define RERI_STATUS_UEC			BIT_ULL(3)
-+#define RERI_STATUS_UED			BIT_ULL(2)
-+#define RERI_STATUS_CE			BIT_ULL(1)
-+#define RERI_STATUS_V			BIT_ULL(0)
-+
-+#define RERI_CEC_OVERFLOW		0x10000
-+
-+/* Error codes 64 - 255 are designated for custom use */
-+#define RERI_EC_CUSTOM_BASE		0x40
-+#define RERI_EC_INJECT_CE		0x40
-+#define RERI_EC_INJECT_UED		0x41
-+#define RERI_EC_INJECT_UEC		0x42
-+
-+#define RERI_RECORD_ADDR_INFO(x)	(RERI_RECORD_OFFSET(x) + 0x10)
-+#define RERI_RECORD_INFO(x)		(RERI_RECORD_OFFSET(x) + 0x18)
-+#define RERI_RECORD_SUPPL_INFO(x)	(RERI_RECORD_OFFSET(x) + 0x20)
-+#define RERI_RECORD_TIMESTAMP(x)	(RERI_RECORD_OFFSET(x) + 0x28)
-+
-+/*
-+ * How many times a record is read again when hardware keeps overwriting it
-+ * while it is being read.
-+ */
-+#define RERI_MAX_READS			4
-+
-+/* Software state of an error record */
-+struct starfive_reri_record {
-+	/* Value of the hardware CE counter that is already accounted for */
-+	u16 last_cec;
-+	/* The pending CE counter overflow is already accounted for */
-+	bool ceco_counted;
-+};
-+
-+/* The registers that describe a logged error */
-+struct starfive_reri_error {
-+	u64 status;
-+	u64 addr_info;
-+	u64 info;
-+	u64 suppl_info;
-+};
-+
-+struct starfive_reri_device {
-+	void __iomem *base;
-+	const char *bank_name;
-+	const char **record_name;
-+	struct starfive_reri_record *records;
-+	unsigned int total_record;
-+	struct edac_device_ctl_info *edac_dev;
-+	/* Serializes the access to the error records and the EDAC counters */
-+	spinlock_t lock;
-+};
-+
-+static const char * const starfive_reri_ec_desc[] = {
-+	[0]  = "None",
-+	[1]  = "Other unspecified error",
-+	[2]  = "Corrupted data access error",
-+	[3]  = "Cache block data error",
-+	[4]  = "Cache scrubbing detected error",
-+	[5]  = "Cache address/control state error",
-+	[6]  = "Cache unspecified error",
-+	[7]  = "Snoop-filter/directory address/control state error",
-+	[8]  = "Snoop-filter/directory unspecified error",
-+	[9]  = "TLB/Page-walk cache data error",
-+	[10] = "TLB/Page-walk cache address/control state error",
-+	[11] = "TLB/Page-walk cache unspecified error",
-+	[12] = "Hart state error",
-+	[13] = "Interrupt controller state error",
-+	[14] = "Interconnect data error",
-+	[15] = "Interconnect other error",
-+	[16] = "Internal watchdog error",
-+	[17] = "Internal datapath, memory or execution error",
-+	[18] = "System memory command/address bus error",
-+	[19] = "System memory unspecified error",
-+	[20] = "System memory data error",
-+	[21] = "System Memory scrubbing detected error",
-+	[22] = "Protocol Error - illegal input/output error",
-+	[23] = "Protocol Error - illegal/unexpected state error",
-+	[24] = "Protocol Error - timeout error",
-+	[25] = "System internal controller error",
-+	[26] = "Deferred error pass-through not supported",
-+	[27] = "PCIe/CXL detected error",
-+	/* 28 - 63 are reserved for future standard use */
-+	[RERI_EC_INJECT_CE]  = "Manual Error Inject CE",
-+	[RERI_EC_INJECT_UED] = "Manual Error Inject UED",
-+	[RERI_EC_INJECT_UEC] = "Manual Error Inject UEC",
-+};
-+
-+static const char *starfive_reri_error_encoding(u8 ec)
-+{
-+	if (ec < ARRAY_SIZE(starfive_reri_ec_desc) && starfive_reri_ec_desc[ec])
-+		return starfive_reri_ec_desc[ec];
-+
-+	if (ec < RERI_EC_CUSTOM_BASE)
-+		return "Unspecified standard error";
-+
-+	return "Unspecified custom error";
-+}
-+
-+/* The information registers only hold defined values when flagged as valid */
-+static void starfive_reri_read_error(struct starfive_reri_device *reri,
-+				     unsigned int idx,
-+				     struct starfive_reri_error *err)
-+{
-+	err->status = readq(reri->base + RERI_RECORD_STATUS(idx));
-+
-+	if (FIELD_GET(RERI_STATUS_AIT, err->status))
-+		err->addr_info = readq(reri->base + RERI_RECORD_ADDR_INFO(idx));
-+
-+	if (err->status & RERI_STATUS_IV)
-+		err->info = readq(reri->base + RERI_RECORD_INFO(idx));
-+
-+	if (err->status & RERI_STATUS_SIV)
-+		err->suppl_info = readq(reri->base + RERI_RECORD_SUPPL_INFO(idx));
-+}
-+
-+static void starfive_reri_log_error_info(struct starfive_reri_device *reri,
-+					 unsigned int idx,
-+					 const struct starfive_reri_error *err)
-+{
-+	struct device *dev = reri->edac_dev->dev;
-+	const char *name = reri->record_name[idx];
-+
-+	if (FIELD_GET(RERI_STATUS_AIT, err->status))
-+		dev_warn(dev, "%s: address/info type %llu: %#llx\n", name,
-+			 FIELD_GET(RERI_STATUS_AIT, err->status),
-+			 err->addr_info);
-+
-+	if (err->status & RERI_STATUS_IV)
-+		dev_warn(dev, "%s: info: %#llx\n", name, err->info);
-+
-+	if (err->status & RERI_STATUS_SIV)
-+		dev_warn(dev, "%s: supplemental info: %#llx\n", name,
-+			 err->suppl_info);
-+}
-+
-+/*
-+ * Report and invalidate the error logged in a record and account for the
-+ * corrected errors counted by it.
-+ *
-+ * Returns true if there was anything to report.
-+ */
-+static bool starfive_reri_check_record(struct starfive_reri_device *reri,
-+				       unsigned int idx)
-+{
-+	void __iomem *control_reg = reri->base + RERI_RECORD_CONTROL(idx);
-+	void __iomem *status_reg = reri->base + RERI_RECORD_STATUS(idx);
-+	const char *ce_msg = "CE not logged in the error record";
-+	struct edac_device_ctl_info *edac_dev = reri->edac_dev;
-+	struct starfive_reri_record *record = &reri->records[idx];
-+	unsigned int ce_count, ue_count, i;
-+	struct starfive_reri_error err;
-+	u64 control, status;
-+	bool ce_logged = false;
-+	bool handled = false;
-+	const char *msg;
-+	u16 cec;
-+
-+	lockdep_assert_held(&reri->lock);
-+
-+	/* sinv and srdp always read as zero */
-+	control = readq(control_reg);
-+	status = readq(status_reg);
-+
-+	for (i = 0; (status & RERI_STATUS_V) && i < RERI_MAX_READS; i++) {
-+		handled = true;
-+
-+		/*
-+		 * Flag the read as being in progress. Hardware clears rdip
-+		 * again when it overwrites the record with a new error.
-+		 */
-+		writeq(control | RERI_CONTROL_SRDP, control_reg);
-+		starfive_reri_read_error(reri, idx, &err);
-+
-+		/* The record is only invalidated while rdip is still set */
-+		writeq(control | RERI_CONTROL_SINV, control_reg);
-+		status = readq(status_reg);
-+
-+		/* Overwritten while it was read, read the new error instead */
-+		if ((status & RERI_STATUS_V) && !(status & RERI_STATUS_RDIP))
-+			continue;
-+
-+		starfive_reri_log_error_info(reri, idx, &err);
-+
-+		/* ec describes the most severe error class that is logged */
-+		msg = starfive_reri_error_encoding(FIELD_GET(RERI_STATUS_EC,
-+							     err.status));
-+		if (err.status & (RERI_STATUS_UEC | RERI_STATUS_UED)) {
-+			/* mo: at least one more error of this class occurred */
-+			ue_count = err.status & RERI_STATUS_MO ? 2 : 1;
-+			edac_device_handle_ue_count(edac_dev, ue_count, 0, idx,
-+						    msg);
-+		} else if (err.status & RERI_STATUS_CE) {
-+			ce_logged = true;
-+			ce_msg = msg;
-+		}
-+	}
-+
-+	/* cec keeps counting no matter what the record holds, it wraps around */
-+	cec = FIELD_GET(RERI_STATUS_CEC, status);
-+	ce_count = (u16)(cec - record->last_cec);
-+	record->last_cec = cec;
-+
-+	if (!(status & RERI_STATUS_CECO)) {
-+		record->ceco_counted = false;
-+	} else {
-+		/* The counter went all the way around */
-+		if (!ce_count && !record->ceco_counted)
-+			ce_count = RERI_CEC_OVERFLOW;
-+
-+		/*
-+		 * ceco is cleared by writing the status register. Hardware
-+		 * only accepts the write while the record is invalid, so a
-+		 * corrected error that is logged in between makes hardware
-+		 * drop the write instead of losing the new count.
-+		 */
-+		if (!(status & RERI_STATUS_V))
-+			writeq(status & ~RERI_STATUS_CECO, status_reg);
-+
-+		record->ceco_counted = !!(readq(status_reg) & RERI_STATUS_CECO);
-+	}
-+
-+	/* A logged CE that was not counted, e.g. an injected one */
-+	if (ce_logged && !ce_count)
-+		ce_count = 1;
-+
-+	if (ce_count) {
-+		handled = true;
-+		edac_device_handle_ce_count(edac_dev, ce_count, 0, idx, ce_msg);
-+	}
-+
-+	return handled;
-+}
-+
-+static bool starfive_reri_check_records(struct starfive_reri_device *reri)
-+{
-+	bool handled = false;
-+	unsigned int i;
-+
-+	guard(spinlock_irqsave)(&reri->lock);
-+
-+	for (i = 0; i < reri->total_record; i++)
-+		handled |= starfive_reri_check_record(reri, i);
-+
-+	return handled;
-+}
-+
-+/*
-+ * Both RAS signals are handled alike: whichever handler runs first reports
-+ * every record that holds an error, regardless of its severity.
-+ */
-+static irqreturn_t starfive_reri_irq_handler(int irq, void *dev_id)
-+{
-+	return IRQ_RETVAL(starfive_reri_check_records(dev_id));
-+}
-+
-+/*
-+ * With cece set a CE is only signalled when the CE counter overflows, poll
-+ * the records to report the corrected errors in time.
-+ */
-+static void starfive_reri_check(struct edac_device_ctl_info *edac_dev)
-+{
-+	starfive_reri_check_records(edac_dev->pvt_info);
-+}
-+
-+static int starfive_reri_parse_dt(struct platform_device *pdev,
-+				  struct starfive_reri_device *reri)
-+{
-+	struct device *dev = &pdev->dev;
-+	struct device_node *np = dev->of_node;
-+	unsigned int nr_records;
-+	int count, ret;
-+
-+	reri->base = devm_platform_ioremap_resource(pdev, 0);
-+	if (IS_ERR(reri->base))
-+		return PTR_ERR(reri->base);
-+
-+	nr_records = FIELD_GET(RERI_BANK_NUMBER_RECORD,
-+			       readq(reri->base + RERI_BANK_INFO));
-+
-+	ret = of_property_read_string(np, "label", &reri->bank_name);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "failed to read label\n");
-+
-+	count = of_property_count_strings(np, "starfive,record-names");
-+	if (count < 0)
-+		return dev_err_probe(dev, count,
-+				     "failed to read starfive,record-names\n");
-+
-+	if (count != nr_records)
-+		return dev_err_probe(dev, -EINVAL,
-+				     "%d record names for %u records\n",
-+				     count, nr_records);
-+
-+	reri->record_name = devm_kcalloc(dev, count, sizeof(*reri->record_name),
-+					 GFP_KERNEL);
-+	reri->records = devm_kcalloc(dev, count, sizeof(*reri->records),
-+				     GFP_KERNEL);
-+	if (!reri->record_name || !reri->records)
-+		return -ENOMEM;
-+
-+	ret = of_property_read_string_array(np, "starfive,record-names",
-+					    reri->record_name, count);
-+	if (ret < 0)
-+		return dev_err_probe(dev, ret,
-+				     "failed to read starfive,record-names\n");
-+
-+	reri->total_record = count;
-+
-+	return 0;
-+}
-+
-+static ssize_t starfive_reri_block_name_show(struct kobject *kobj,
-+					     struct attribute *attr, char *data)
-+{
-+	struct edac_device_block *block =
-+		container_of(kobj, struct edac_device_block, kobj);
-+	struct starfive_reri_device *reri = block->instance->ctl->pvt_info;
-+
-+	return sysfs_emit(data, "%s\n",
-+			  reri->record_name[block - block->instance->blocks]);
-+}
-+
-+/* The attributes carry no per-block data, all blocks share them */
-+static struct edac_dev_sysfs_block_attribute starfive_reri_block_attrs[] = {
-+	{
-+		.attr = {
-+			.name = "name",
-+			.mode = 0444,
-+		},
-+		.show = starfive_reri_block_name_show,
-+	},
-+};
-+
-+static int starfive_reri_inject(struct starfive_reri_device *reri, u64 idx,
-+				bool ue)
-+{
-+	void __iomem *control_reg, *status_reg;
-+	u64 control, status;
-+
-+	if (idx >= reri->total_record)
-+		return -EINVAL;
-+
-+	control_reg = reri->base + RERI_RECORD_CONTROL(idx);
-+	status_reg = reri->base + RERI_RECORD_STATUS(idx);
-+
-+	guard(spinlock_irqsave)(&reri->lock);
-+
-+	/* Report what the record holds, it must be invalid to be written */
-+	starfive_reri_check_record(reri, idx);
-+
-+	/* Keep hardware from logging into the record while it is written */
-+	control = readq(control_reg);
-+	writeq(control & ~RERI_CONTROL_ELSE, control_reg);
-+
-+	status = readq(status_reg);
-+	if (status & RERI_STATUS_V) {
-+		writeq(control, control_reg);
-+		return -EBUSY;
-+	}
-+
-+	/* Keep the CE counter and describe the error to inject */
-+	status &= RERI_STATUS_CEC | RERI_STATUS_CECO;
-+	if (ue)
-+		status |= RERI_STATUS_UEC |
-+			  FIELD_PREP(RERI_STATUS_EC, RERI_EC_INJECT_UEC);
-+	else
-+		status |= RERI_STATUS_CE |
-+			  FIELD_PREP(RERI_STATUS_EC, RERI_EC_INJECT_CE);
-+	writeq(status, status_reg);
-+
-+	/*
-+	 * The record becomes valid once eid has counted down to zero. An UE
-+	 * is then signalled, a CE is picked up by the next poll.
-+	 */
-+	control &= ~RERI_CONTROL_EID;
-+	control |= FIELD_PREP(RERI_CONTROL_EID, RERI_EID_MAX);
-+	writeq(control, control_reg);
-+
-+	return 0;
-+}
-+
-+static int starfive_reri_inject_ce_set(void *data, u64 val)
-+{
-+	return starfive_reri_inject(data, val, false);
-+}
-+DEFINE_SIMPLE_ATTRIBUTE(starfive_reri_inject_ce_fops, NULL,
-+			starfive_reri_inject_ce_set, "%llu\n");
-+
-+static int starfive_reri_inject_ue_set(void *data, u64 val)
-+{
-+	return starfive_reri_inject(data, val, true);
-+}
-+DEFINE_SIMPLE_ATTRIBUTE(starfive_reri_inject_ue_fops, NULL,
-+			starfive_reri_inject_ue_set, "%llu\n");
-+
-+static void starfive_reri_debugfs_remove(void *data)
-+{
-+	edac_debugfs_remove_recursive(data);
-+}
-+
-+/* Writing a record number to the files injects an error into that record */
-+static int starfive_reri_debugfs_init(struct starfive_reri_device *reri,
-+				      const char *name)
-+{
-+	struct dentry *dir;
-+
-+	if (!IS_ENABLED(CONFIG_EDAC_DEBUG))
-+		return 0;
-+
-+	dir = edac_debugfs_create_dir(name);
-+	edac_debugfs_create_file("inject_ce", 0200, dir, reri,
-+				 &starfive_reri_inject_ce_fops);
-+	edac_debugfs_create_file("inject_ue", 0200, dir, reri,
-+				 &starfive_reri_inject_ue_fops);
-+
-+	return devm_add_action_or_reset(reri->edac_dev->dev,
-+					starfive_reri_debugfs_remove, dir);
-+}
-+
-+/* Route UEC to the high and CE counter overflows to the low priority signal */
-+static void starfive_reri_enable_signals(struct starfive_reri_device *reri)
-+{
-+	unsigned int i;
-+	u64 control;
-+
-+	guard(spinlock_irqsave)(&reri->lock);
-+
-+	for (i = 0; i < reri->total_record; i++) {
-+		control = readq(reri->base + RERI_RECORD_CONTROL(i));
-+		control &= ~(RERI_CONTROL_UECS | RERI_CONTROL_UEDS |
-+			     RERI_CONTROL_CES | RERI_CONTROL_EID);
-+		control |= FIELD_PREP(RERI_CONTROL_UECS, RERI_SIGNAL_HIGH) |
-+			   FIELD_PREP(RERI_CONTROL_CES, RERI_SIGNAL_LOW) |
-+			   RERI_CONTROL_CECE | RERI_CONTROL_ELSE;
-+		writeq(control, reri->base + RERI_RECORD_CONTROL(i));
-+	}
-+}
-+
-+/* Errors are still logged and are reported when the driver is bound again */
-+static void starfive_reri_disable_signals(void *data)
-+{
-+	struct starfive_reri_device *reri = data;
-+	unsigned int i;
-+	u64 control;
-+
-+	guard(spinlock_irqsave)(&reri->lock);
-+
-+	for (i = 0; i < reri->total_record; i++) {
-+		control = readq(reri->base + RERI_RECORD_CONTROL(i));
-+		control &= ~(RERI_CONTROL_UECS | RERI_CONTROL_UEDS |
-+			     RERI_CONTROL_CES | RERI_CONTROL_EID);
-+		writeq(control, reri->base + RERI_RECORD_CONTROL(i));
-+	}
-+}
-+
-+static void starfive_reri_free_ctl_info(void *data)
-+{
-+	edac_device_free_ctl_info(data);
-+}
-+
-+static void starfive_reri_del_device(void *data)
-+{
-+	edac_device_del_device(data);
-+}
-+
-+static int starfive_reri_probe(struct platform_device *pdev)
-+{
-+	struct device *dev = &pdev->dev;
-+	struct edac_device_ctl_info *edac_dev;
-+	char edac_name[EDAC_DEVICE_NAME_LEN];
-+	struct starfive_reri_device *reri;
-+	struct edac_device_block *block;
-+	const char *hi_name, *lo_name;
-+	int high_irq, low_irq, ret;
-+	unsigned int i;
-+
-+	reri = devm_kzalloc(dev, sizeof(*reri), GFP_KERNEL);
-+	if (!reri)
-+		return -ENOMEM;
-+
-+	spin_lock_init(&reri->lock);
-+
-+	ret = starfive_reri_parse_dt(pdev, reri);
-+	if (ret)
-+		return ret;
-+
-+	high_irq = platform_get_irq_byname(pdev, "hp");
-+	if (high_irq < 0)
-+		return high_irq;
-+
-+	low_irq = platform_get_irq_byname(pdev, "lp");
-+	if (low_irq < 0)
-+		return low_irq;
-+
-+	hi_name = devm_kasprintf(dev, GFP_KERNEL, "%s-hi", dev_name(dev));
-+	lo_name = devm_kasprintf(dev, GFP_KERNEL, "%s-lo", dev_name(dev));
-+	if (!hi_name || !lo_name)
-+		return -ENOMEM;
-+
-+	/* The EDAC core would silently truncate a longer name */
-+	if (snprintf(edac_name, sizeof(edac_name), "reri-%s",
-+		     reri->bank_name) >= sizeof(edac_name))
-+		return dev_err_probe(dev, -EINVAL, "label \"%s\" is too long\n",
-+				     reri->bank_name);
-+
-+	/* The EDAC core only copies the names, it does not modify them */
-+	edac_dev = edac_device_alloc_ctl_info(0, edac_name, 1,
-+					      (char *)reri->bank_name,
-+					      reri->total_record, 0,
-+					      edac_device_alloc_index());
-+	if (!edac_dev)
-+		return -ENOMEM;
-+
-+	/*
-+	 * Registered before the interrupts are requested, so that it is
-+	 * released after the interrupt handlers are gone.
-+	 */
-+	ret = devm_add_action_or_reset(dev, starfive_reri_free_ctl_info,
-+				       edac_dev);
-+	if (ret)
-+		return ret;
-+
-+	for (i = 0; i < reri->total_record; i++) {
-+		block = &edac_dev->blocks[i];
-+		block->block_attributes = starfive_reri_block_attrs;
-+		block->nr_attribs = ARRAY_SIZE(starfive_reri_block_attrs);
-+	}
-+
-+	/* Everything the interrupt handlers use must be set up from here on */
-+	reri->edac_dev = edac_dev;
-+	edac_dev->pvt_info = reri;
-+	edac_dev->dev = dev;
-+	edac_dev->mod_name = dev->driver->name;
-+	edac_dev->ctl_name = dev->driver->name;
-+	edac_dev->dev_name = dev_name(dev);
-+	edac_dev->edac_check = starfive_reri_check;
-+
-+	ret = devm_request_irq(dev, high_irq, starfive_reri_irq_handler, 0,
-+			       hi_name, reri);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "failed to request hp interrupt\n");
-+
-+	ret = devm_request_irq(dev, low_irq, starfive_reri_irq_handler, 0,
-+			       lo_name, reri);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "failed to request lp interrupt\n");
-+
-+	/* edac_device_add_device() does not return an errno */
-+	if (edac_device_add_device(edac_dev))
-+		return dev_err_probe(dev, -ENXIO, "failed to register EDAC device\n");
-+
-+	ret = devm_add_action_or_reset(dev, starfive_reri_del_device, dev);
-+	if (ret)
-+		return ret;
-+
-+	starfive_reri_enable_signals(reri);
-+
-+	ret = devm_add_action_or_reset(dev, starfive_reri_disable_signals,
-+				       reri);
-+	if (ret)
-+		return ret;
-+
-+	return starfive_reri_debugfs_init(reri, edac_name);
-+}
-+
-+static const struct of_device_id starfive_reri_of_match[] = {
-+	{ .compatible = "starfive,jhb100-reri" },
-+	{ /* sentinel */ }
-+};
-+MODULE_DEVICE_TABLE(of, starfive_reri_of_match);
-+
-+static struct platform_driver starfive_reri_driver = {
-+	.probe = starfive_reri_probe,
-+	.driver = {
-+		.name = "starfive-reri",
-+		.of_match_table = starfive_reri_of_match,
-+	},
-+};
-+module_platform_driver(starfive_reri_driver);
-+
-+MODULE_DESCRIPTION("StarFive RERI EDAC driver");
-+MODULE_AUTHOR("Lianfeng Ouyang <lianfeng.ouyang@starfivetech.com>");
-+MODULE_LICENSE("GPL");
--- 
-2.43.0
-
+On 11/30/26 18:03, Pierre Gondois wrote:
+> The CPER Memory Error Section allows to report memory related
+> hardware errors. To support:
+> - up to 64GiB DIMMs
+> - DDR4 (bank group and address) and stacked 3DS technology (Chip ID)
+> the record was introduced a short-term solution:
+> - Validation Bit18 "Extended Row Bit 16 and 17 Valid"
+> - an "Extend" field at offset 73.
+> and a long term solution: a new CPER Memory Error Section 2 record.
+> The new CPER record was introduced in UEFI 2.5 spec release
+> (February, 2015).
+>
+> This patchset aims to add support for this record for existing/future
+> platforms that might/will use it.
+>
+>
+> The support is mostly duplicated from Memory Error Section handling.
+> Other than differences coming from the content of  Memory Error
+> Section 1 and 2, differences in the support are:
+>
+> - v2 do not rely on a compact "struct cper_mem_err_compact" struct.
+> This structure was used to support older versions of the Memory
+> Error Section (1). This is not needed for the new structure.
+>
+> - The compact version is also used by the tracing framework.
+> To avoid relying and propagating a non-standard record format,
+> through trace event (cf. extlog_mem event) the new trace event
+> prints each field individually.
+>
+> The last patch of the serie was only build-tested due to the
+> absence of relevant hardware. apei_mce_report_mem_error() and
+> arch_apei_report_mem_error() implementations were also removed since
+> last version.
+>
+> It will also require a proper handling from the rasdaemon. Applying
+> this last patch without rasdaemon support will silent the reports of
+> Memory Error Section 2 error, cf. ras_userspace_consumers() check.
+>
+> Future:
+> - _OSC support (if agreed)
+> - Addition of arm64 tracepoints
+> https://lore.kernel.org/lkml/20261023170405.000060b8@oss.qualcomm.com/
+> - Emission of lossy CPER Mem error v1 tracepoints for legacy userspace
+>    tools
+> https://lore.kernel.org/lkml/at0rs4parlHFGI7k@hu-ashoraj-lv.qualcomm.com/
+>
+>
+> RFC: https://lore.kernel.org/all/20260929074659.2587216-1-pierre.gondois@arm.com/#t
+> V1:  https://lore.kernel.org/all/20261019145643.1877246-1-pierre.gondois@arm.com/
+> - Corrections from Jonathan's review
+> - New patch:
+>      [PATCH v2 4/6] EDAC/ghes: Extract error report initialization
+> - Last patch not in RFC as it has been reviewed by Jonathan@
+>      [PATCH v2 6/6] ACPI: extlog: add Memory Error Section 2 trace event
+> V2:
+> - Updated ghes_edac_init_error() to ghes_edac_init_error_desc(),
+>    which now only acts on the input "struct edac_raw_error_desc"
+>    + added lockdep_assert_held() to ghes_edac_init_error_desc()
+> - Accumulate failures with "queued |=" in ghes_do_proc()
+> - New PATCH:
+>    [PATCH v3 5/7] ACPI: APEI: Extract common memory failure handling
+>
+> V3:
+> - Added <linux/bits.h> include
+> - Used pr_warn_rate_limited()
+> - Removed one warn for smbios handle overflow
+> - Replaced __string() -> __string_len() in trace event
+>
+> Added patch to us scnprintf():
+> - cper: Return actual bytes written by DIMM location helpers
+> Added patches to increase buffer size and prevent overflows:
+> - EDAC/ghes: Small buffer fixes for mem other_detail helpers
+> - efi/cper: Pass buffer length to memory location helpers
+> - efi/cper: Pass buffer length to DIMM location helpers
+>
+> V4:
+> - Re-order patches + split patches following the suggestion at:
+> https://lore-kernel.gnuweeb.org/linux-edac/20261124151417.GB2156781%40yaz-khff2.amd.com/
+> - Update of the commit message following the new split.
+> - No code changes once the serie is applied.
+>
+> Pierre Gondois (13):
+>    efi/cper: Prevent buffer overflows in cper_dimm_err_location()
+>    efi/cper: Prevent buffer overflows in cper_mem_err_location()
+>    EDAC/ghes: Rationalize buffer usage in for mem other_detail helper
+>    efi/cper: Use BIT_ULL() for processor and memory validation bits
+>    EDAC/ghes: Extract error report initialization
+>    ACPI: APEI: Extract common memory failure handling
+>    efi/cper: Add Memory Error Section 2 structures
+>    efi/cper: Increase memory error record buffer size
+>    efi/cper: Add helpers to handle Memory Error Section 2
+>    ACPI: APEI: Handle Memory Error Section 2 records in GHES
+>    EDAC/ghes: Increase memory error location and detail buffers
+>    EDAC/ghes: Handle Memory Error Section 2 records
+>    ACPI: extlog: Add Memory Error Section 2 trace event
+>
+>   drivers/acpi/acpi_extlog.c  |   6 +
+>   drivers/acpi/apei/ghes.c    |  58 ++++++++--
+>   drivers/edac/ghes_edac.c    | 211 ++++++++++++++++++++++++++++--------
+>   drivers/firmware/efi/cper.c | 137 ++++++++++++++++++++---
+>   drivers/ras/ras.c           |   1 +
+>   include/acpi/ghes.h         |   2 +
+>   include/linux/cper.h        | 138 ++++++++++++++++-------
+>   include/linux/edac.h        |   2 +-
+>   include/ras/ras_event.h     | 102 +++++++++++++++++
+>   9 files changed, 548 insertions(+), 109 deletions(-)
+>
+> --
+> 2.43.0
