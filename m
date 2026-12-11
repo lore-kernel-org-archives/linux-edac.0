@@ -1,98 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.51
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796908204;
-	b=VFtE3Pnw6zeFthazJARurU8Git8tf1IQsBV8+OXvnIDfiC4NnthU43cjST6hY6Zn5zAY
-	 vYIHgtz2hXGhYdW0McMMwDkuD05v3o01Tk4X2nMn6x1Aas1tLRyGXJIauO4TV8m2U3Shm
-	 uzNI9QJJUPRbzpA9996Vc1BU6aHkDsTEeoRaT0oE4DetRgpvD1RVp2++hUSM1loguPBtL
-	 DUKwKqpL6X2kNwKZ+0Ymdo4uRFTth06QVfk8GwusIvDvhcP8Ui2WgjL7ciyq6j9toZ7EW
-	 srJ8+B18grBq6Sz8g52hLrRQCj6zyThZCCYMmBZEneg0ppHn5BSZU7UQtiQ4Hb9b4Gw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796908204;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-LD-Processed:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=C+7zF8iKjuWzHAyaUrbgjnOx+3Cg9ZyBBVgnbYhGEC4=;
-	b=qLQE5snnYfxXRcQ6k46wZq5/tKmaUrWICsv9Db3TUrt6mcGQaontiLHm2uWqGIWpk3bD
-	 AeMgISf//z1nKewxS/5/lXlQVI9k/VLPZA0v679d7A3G+SP9hnTEigfZzS0iGJlfg6JnD
-	 pzijG5EtnZFGkSTZmSB1Sqpmm3iSjgoJmEQxX2/iR3ch75vZrhEyOcapp/ZLLNNEfRMoJ
-	 SwZwcV/VG2OpHrFbe7lTFqAqH2M1ijn1lIqZyFzQVfpOEHtaOYYBaEVuageMXkqweamBg
-	 YCkZCJa2NfxbN6o8K2Ts+ZWoyr1JU2wHB9DSXmdydGRgtSFQFg8BhRdm2NEqoQr/VGA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=VeDyjMt4;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.51
-Received: from BYAPR05CU005.outbound.protection.outlook.com (mail-westusazon11010051.outbound.protection.outlook.com [52.101.85.51])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.20.114.72
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796958378;
+	b=QgYmK8WP/LVGqDaXcIyI5YCfYuYU9s2nlbv/3RZ8huO19wsra/O7W0kBuByWDpUQKCI/
+	 th6Lqub/Ef/Ta+hXFBT3b7H5zxHQ9NaOSn+u1VKzeI0xpTUvkLfgyR2BGkKbJyfWQK62j
+	 KETNSMrPxsKIYBqlpS15VT7o98yr7L4RjR/kZg2brTKjhMltpuWuJCn0dWrD0EuJVOuDs
+	 HIXNWmPbdHH7JeG/ag8aQuskoo9JLcqbUPj+h/z+HejJH4pQN7TwlkfJMifYwe7NUFzeJ
+	 Pviw2kI4IMgXiz3tDP8yq/Yjt0Wga9op6VfeoQCd2K4IVjxCnit1MOrGSdhV6e5y5pg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796958378;
+	h=DMARC-Filter:Received:Received:From:Subject:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:CC:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=SYXY9fxIiZKynCWDEjVPdnIn/IdK00orqTZBzx4xC1o=;
+	b=5ru9Jvx/V8DhORbQYTsWcYn2RAeGYgcSexGwhIIX/sDzPvgder0ApGyby2LdHuu3DryY
+	 YWU7IV84eR3i0H/MjthoEWCdTx3ae63AY9ZPdLQ1lvmneIwN8uw2tWZqS5gTW8Bnw9cNF
+	 Bq8S57XJ1Rft1XA3zROcx0ubzh3F0hH9zcNu9hQPR2ahHvfTHXBga7rsl5itxY5DvtIIY
+	 87KfO+pjIn0tmXoPvEpqKLnZw1HhCrRcKJQZn4p5N2vyzvIJhSbhRdL0P44z5nc4Rg5ve
+	 oomUObFq279aRMjrs3qOjvKLm0WS0Sp/KzxAnYKSZzfRkYFwhN+wBSis/1yfHCi7EKA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=aspeedtech.com;
+	spf=pass smtp.mailfrom=aspeedtech.com;
+	arc=none smtp.remote-ip=211.20.114.72
+Received: from twmbx01.aspeedtech.com (mail.aspeedtech.com [211.20.114.72])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F3F2606A33F;
-	Thu, 10 Dec 2026 13:10:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F3F2606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=VeDyjMt4
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Qv/m58zJDYqZbQPMFaVlSCjUEY4bKe9or5gi43auYegWduuYiCtj3loYi7tK3iXL4+NazX0dq/xKp6vEAnylK9dZlYu+wEp1nlPJMIZDgGxir0jhAt3key21ZS4Qsp12po1hkiFPkQx7G9DfPgytaAXQBnPDpplGH634fk8nuHtRkOd94pQz10aSijiFO1nvC9T3ZpiDkEEiPKqc6iYPsHh+fdXcKGQw4sxnLcbc6QU3zBagXOeWIV3YAqaF5gKh7DUp4IdEt9BtH9wtqLweWr35PUceR4MiBSNqXyqj3Df/zcle0NmSCh/JMHW0a0+USIs/n9dpYU7JdItbNUyQlQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=C+7zF8iKjuWzHAyaUrbgjnOx+3Cg9ZyBBVgnbYhGEC4=;
- b=UOynjz001nbt11YdHIkgvgD3HLzUFpRCn/pHFfYBhexIKA96AclcXrhb6to7tpqDFaeRREIOLGmYJcTqJSWsk5hNikiDHLtMIMOQDtwN71OkLvVjJ498S2fr9hkkHbxMeqvkYdlb/9WuNizKeuj3z76nyI5xSRXRR5V38ZZP7lGZow0MS+9/9D37440DJrepRCyOtShTP0F7ujdsPafFnS1vgUgcUMp86VDtg29z2aLZN2iHJ33025NggIA+8H9jC3pP2qikYFL+ez/3t+xLyqzAMNlTEatzCUmj+THBe7oMIxUgMymCcwgJCW0WrCM1x6/m0BNQVyzER8kcBaCFLQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=C+7zF8iKjuWzHAyaUrbgjnOx+3Cg9ZyBBVgnbYhGEC4=;
- b=VeDyjMt4BSU3KgGtDU9jw4QXthXykcpCzfs1bU2C/vwHXHeVSMoZ/icwZ0BE3t2lsOAZsq4HNSeQew9Xu9/MubIzHmT8ssIVn5VCINZivQK2oTgAPdcBG60pdU569HSLXqpZNRLrjutLRd6rSOjLDoCNfXPqWKnMN/ido9dRRe0=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from CY1PR12MB9697.namprd12.prod.outlook.com (2603:10b6:930:107::6)
- by MW3PR12MB4426.namprd12.prod.outlook.com (2603:10b6:303:58::12) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Thu, 10 Dec
- 2026 13:10:00 +0000
-Received: from CY1PR12MB9697.namprd12.prod.outlook.com
- ([fe80::3a41:55a0:8203:596d]) by CY1PR12MB9697.namprd12.prod.outlook.com
- ([fe80::3a41:55a0:8203:596d%4]) with mapi id 15.21.0688.013; Thu, 10 Dec 2026
- 13:09:59 +0000
-Message-ID: <ddabc134-9a73-4ccd-ae38-1850f4678078@amd.com>
-Date: Thu, 10 Dec 2026 18:39:53 +0530
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 6/7] EDAC/versalnet: Wait for RPMsg endpoint
- initialization
-To: Shubhrajyoti Datta <shubhrajyoti.datta@amd.com>,
- linux-kernel@vger.kernel.org, linux-edac@vger.kernel.org
-Cc: git@amd.com, shubhrajyoti.datta@gmail.com,
- Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>,
- Borislav Petkov <bp@alien8.de>, Tony Luck <tony.luck@intel.com>,
- haydenrinn@microsoft.com
-References: <20261208124624.460000-1-shubhrajyoti.datta@amd.com>
- <20261208124624.460000-7-shubhrajyoti.datta@amd.com>
-Content-Language: en-US
-From: "Pandey, Radhey Shyam" <radheys@amd.com>
-In-Reply-To: <20261208124624.460000-7-shubhrajyoti.datta@amd.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: MA5PR01CA0033.INDPRD01.PROD.OUTLOOK.COM
- (2603:1096:a01:178::10) To CY1PR12MB9697.namprd12.prod.outlook.com
- (2603:10b6:930:107::6)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30EDF606A31A;
+	Fri, 11 Dec 2026 03:06:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30EDF606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=aspeedtech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=aspeedtech.com
+Received: from TWMBX01.aspeed.com (192.168.0.62) by TWMBX01.aspeed.com
+ (192.168.0.62) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.1748.39; Fri, 11 Dec
+ 2026 11:06:14 +0800
+Received: from [127.0.1.1] (192.168.10.13) by TWMBX01.aspeed.com
+ (192.168.0.62) with Microsoft SMTP Server id 15.2.1748.39 via Frontend
+ Transport; Fri, 11 Dec 2026 11:06:14 +0800
+From: Ryan Chen <ryan_chen@aspeedtech.com>
+Subject: [PATCH v9 00/10] Add Aspeed AST2700 SDRAM EDAC support
+Date: Fri, 11 Dec 2026 11:06:12 +0800
+Message-ID: <20261211-edac-v9-0-c8fa9101bb42@aspeedtech.com>
 X-Mailing-List: linux-edac@vger.kernel.org
 List-Id: <linux-edac.vger.kernel.org>
 List-Post: <mailto:linux-edac@vger.kernel.org>
@@ -102,388 +49,186 @@ List-Unsubscribe: <mailto:linux-edac+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-edac+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CY1PR12MB9697:EE_|MW3PR12MB4426:EE_
-X-MS-Office365-Filtering-Correlation-Id: 0303e5b2-a3d7-435f-4eba-08df56bee4c0
-X-LD-Processed: 3dd8961f-e488-4e60-8e11-a82d994e183d,ExtAddr
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|376014|23010399003|366016|18002099003|22082099003|261022113327099003|261028144727099003|56012099006|261022075727099003|10067099003|261102123227099003|261026121527099003|261021121427099003|261021123027099003|261026140227099003|261022105027099003|261009223027099003|11063799006|4143699003|6133799003;
-X-Microsoft-Antispam-Message-Info:
-	OyuVD3N2L9hTZdnfvrF1PVbQN5IzXbr8hBkWaoOQJUVW98XBFM34dmRfHU8EuwvFebJInGZCRa7FGeJ7nfnRwPWFrDcSWGC08q4ilNIFYllyqwma/H/RQ4C6lpCUMyXLthjkB7ZHT6qO3UDEQuiABn22tIX14urszZcFCe1qXAQHPRUXZBbUjEGd8ZbxTxgdpQB83hqECuAHoYHq6RMcQFWWDt5O2vxzyu2e4HV7x3rJt5qCSk/AJueASuFPam2JL2EfWLpimUK5dIgMhEyMn/1bLiXQ/DtQXFVhvJ9xwPxXxo+5Vx/1NB1ctVRa26IBIsncpDDKIU60PzlquJaIJUwSOp1ZVX1NTLZ2yiqZBqDTtD1W6XtvP0syEkYPQC4/JVOToMPczt2zVb9AGNzkAi/2ScEmL46uAr9ABpqY410CayRTajjUBgPGH4Et2w5guHIWcTWd/anCCaAdQMBF4FjZwBc7yeYDBbtCNkPWdSXF2ja+DVisB4PcajdsCvdEDBg0HEp12sA93h+u9PxhkZQeFEyzZMOQ7m0+h2Byy3kfLLJsQf7V2GuTbIPW5N+5LWCI0EzHlKZcNc9XSug6ZE1JrOA0i4PgCPMWhafaxu7+53zRqnXGk5V4z0TzI21a4uZPBv/x3FPvOBt4P32PqbXepx5ktplx6862wQpdiDs=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CY1PR12MB9697.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(376014)(23010399003)(366016)(18002099003)(22082099003)(261022113327099003)(261028144727099003)(56012099006)(261022075727099003)(10067099003)(261102123227099003)(261026121527099003)(261021121427099003)(261021123027099003)(261026140227099003)(261022105027099003)(261009223027099003)(11063799006)(4143699003)(6133799003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?U1RyVXNqbE55SU5xVXYxbkpEendUOVdZNGs2VzlNTEJlWStmNTk1eE1FTzVO?=
- =?utf-8?B?aEYxa1F0UGY1eXFLVk5abjNMVEREQ2Z2L3ZlNk9XZ3BCNEEvYlRpcHIrOUhX?=
- =?utf-8?B?ZnRDUG5WSTVSWTQ4L1p5Q0pnT3pkV01PRld2MjFZVGJIQ0E5Z1puT1lpMGNr?=
- =?utf-8?B?TUo5bDAzTEs0RFJ4bVl1azRFalg5UzMrSWg1R1FxVU55RTJITXpOa0IyclI3?=
- =?utf-8?B?dlI5YTFBYktzZE5kYmE1RVh6SVdKZTBrWmhHTE1NTktqVjQrZDkzcmd3RzRZ?=
- =?utf-8?B?bnlMc1hqZlJBOGVYYW8xaEZvTklzcGt2dndxWUdnWDRadXN2bkNvcVY1cjlF?=
- =?utf-8?B?VGNid0RPNkRJNHJybXlHb3R2Vzd0NDc2bitKaEl0V2E3ZFl0ME9FbnRUb043?=
- =?utf-8?B?SlU3Q1g5ejFWQnl4YUlvRlRnK2RiKzViNTllR2o0US8vTzZ3NmpkcEtZTUt1?=
- =?utf-8?B?cXE0MEJpMWRaMFdud3JTUC9uOEt1ajZRNWZmNjFZRFNrTlZwSHBVTHRMeTFZ?=
- =?utf-8?B?MTVTSCtBdkVtblJINXZPYWRDU0k4RmNlQ0pNMkswaWtQNjRsZTZQZDNaUE9M?=
- =?utf-8?B?bzU3cCtMaXU2WEg2RnFJb3pSK0RoSnpJclJNWWszczRKUEMrd0cvY1VRaGlC?=
- =?utf-8?B?NHQxSFRzZGpjaWlLV3Y1bGdrTVRucHl5WHdJa1ZPdUdqdDFLNWFtUUM4RnVx?=
- =?utf-8?B?cFdhS0pTZ24vSXVhaXFxcXdBVnFPc0U2V0VkVGdyOFl1SjhFcDJTMXBMd2FQ?=
- =?utf-8?B?Z3dkNktuc1dteUJkUmRiV0dLdFN1Q1VST1R0cDNHWlVEYkdZbFJxdkxzWGR5?=
- =?utf-8?B?QzVhck1BZGgrcjFIWEtKM0xWNkxtMnY3QndrM2MrQmMydDFUcWR5UGRYMXZ2?=
- =?utf-8?B?eTk1VkxkZWgrQUgvUkc0NTRoVFMvVFFCWmF5YS80NkNQemxyZTRLdnRoaG4z?=
- =?utf-8?B?QVFRNEVIYU5wL0RHaFowM2RUYkFBS2JTQkZFQWU2dGxCUGdpbkJJb3lISWhL?=
- =?utf-8?B?M0ljcUk0VDI0L0ZkSW9nWEZUMmVNOXhIOFlydDZmNlBqRnR5ckppZkNvM0VY?=
- =?utf-8?B?bDZDazFTUVpxbVhPTWdiVUdHV2hMTHdoMkhCSlN0WTZuZWVuWDE3Mll0cDhr?=
- =?utf-8?B?UmtRaCsrMUJscjJ5Q1hvTmU1cGdCQU5uY3VQcU8yc28rVUwwZ1dJT0xPWnR3?=
- =?utf-8?B?OGl6NGM5cXNUa05QV2hHTHZZR0lqbnF3UmFNTGxrMGFLNlBrVXhCWXVSc2JB?=
- =?utf-8?B?eXV0MnEydGY2a2tuMUdSalA2U1pQeGNmc1RUbTYrU3krdWd4dWFmdWpZdDVo?=
- =?utf-8?B?VmVJS0psMjV5Z2hNeUdaSjA3OE9xZ3ljZWFzd1g3UnA4Q3VvK3hUQ1pMUlgw?=
- =?utf-8?B?VzlldDRWbGF0Y0hLelhyLzlRTHRoQ3NYcmV6SUt1cytYYzFLZGFQZE5GOGMz?=
- =?utf-8?B?bE1JNmF6MnorVmxZQi9zSzhuRFhIeGNsaG1Sc2FRcExuanFPVlRsL0FpTTVs?=
- =?utf-8?B?UkVXYm5aeVlYa0NpUTk1TXJkMy9yVlRxY0xUK00rWExDWmpqVGZJK1A2MFl0?=
- =?utf-8?B?VVdPN3lpbDdCS05pNVBIblpYSVhpY040UkFPbmRyeUZFemJtQS9CTVdtT3hj?=
- =?utf-8?B?SVJUNUV3Wk9lMlRyaVFrRXVEU3krYlBtM3dJaTd1b0R5UVh2aVUxMzdhclVO?=
- =?utf-8?B?elZHakhnT24vQ0xQT05kQkRHY1R0VkYwZFRUQXUweG9yTFNIZmJpYS9EemxW?=
- =?utf-8?B?akpvT2NLRkVlVmVCY1lqN01TMFhTenlRcndXSUxoYmZ6UVVJd29HVGdKWTJ0?=
- =?utf-8?B?Q2t2MHM3S3YvRnQ2emJPSW9EMHdxbmJqOUNYSFB5UlFiTHVjRUpGQ1NveTVa?=
- =?utf-8?B?WGF6RXdHczZaN3JzcjdJc29ZTzQrc2RjTFFGaUZ5UVhzam9VblhpdnRQbksr?=
- =?utf-8?B?OGVnN2RCL2pwaEZGNkZMVDkzMGVVNGMzSWExNEJPeGlJK0daMW41N1FldHlG?=
- =?utf-8?B?cGFuTU9Qd1dlL2Y2aU9RcVhQNnpTem03b1QzM3B4OWtOMHFOLzAwcGtOSnNO?=
- =?utf-8?B?ZmM3VGlmbzU5Q01TcmZhd3MrOHlYSHlSekJrdUo5MGFWKzVXVGh3ZVFQZURT?=
- =?utf-8?B?STNtVHJIVFhsT2g3c3d6bUNUL3FxN1k1WGVnR2d6Q01uZlFDeTYzVWdURVAr?=
- =?utf-8?B?dkhQZXlOSXFjMlFTbGRhTkFFZ1JReGVCazJhNzIya2VVZk5mM1B2eHNjaG9P?=
- =?utf-8?B?SFJtallVMGhrT0JBWmhVbkNJRkJCZWw4Y0Rjd3REMzgwRlVwSXhiR2lrTWtM?=
- =?utf-8?B?K3dtMno2YU12VkdDai8wajdVWXpQemdvdDRPRVhmcjZYS0ltZXMrUT09?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 0303e5b2-a3d7-435f-4eba-08df56bee4c0
-X-MS-Exchange-CrossTenant-AuthSource: CY1PR12MB9697.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 13:09:59.3348
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 67JNoOHEgaHigmPdX+dmdI8BIoGKZp7PITkYWJqvTTxk2XjxxvNFrfgPMZ1NWfnK
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW3PR12MB4426
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAKRoG2sC/23RS27DIBCA4atErOtqGN5Z9R5RFxiGmkXjyI6sR
+ pHvXpy4saWyHMT3g+DORhoyjex4uLOBpjzm/lwG93ZgofPnL2pyLDNDQA0aVUPRh8aS00CAZJJ
+ hZetloJR/HpnTZ5m7PF774faoTnxZfQYsx2dg4g00IJxDiuTRmQ8/XojilUL3HvpvtlQm3EmUq
+ 8Qig422bbUTyuqqFJt0XK9SFImCHEVMbUyuKuVOClilXM5EUqiToGjqUr0kBzCrVEWqIHgKKiY
+ ZUlXqTXL+J3WRHr2RpnWlUJdmJ1+3NUUK75OOKEWC+tvaTSKs3zrZIq1H4yz3GpT4J+d5/gU/Q
+ mPEMwIAAA==
+X-Change-ID: 20260625-edac-8e960e02e7f7
+To: Stefan Schaeckeler <sschaeck@cisco.com>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+	Joel Stanley <joel@jms.id.au>, Andrew Jeffery <andrew@codeconstruct.com.au>,
+	Borislav Petkov <bp@alien8.de>, Tony Luck <tony.luck@intel.com>, Billy Tsai
+	<billy_tsai@aspeedtech.com>
+CC: <devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
+	<linux-aspeed@lists.ozlabs.org>, <linux-kernel@vger.kernel.org>,
+	<linux-edac@vger.kernel.org>, Ryan Chen <ryan_chen@aspeedtech.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796958374; l=7892;
+ i=ryan_chen@aspeedtech.com; s=20251126; h=from:subject:message-id;
+ bh=RSftzTiqstno3+pSJZ6Ge0urlwbgVy2u/3vjzKihbaA=;
+ b=gih6GuyY7m9FkgqwQJYwNuhUKFLKCJY5a1ETg5ZMKGv6Mkfat0AGr+jRRv436lN/b+/ptnmGK
+ 1gPY7NaSqE7DchWjuSVTI+rgUdC4/7/rxkrNPs9wTPOGRzGg1I51nIZ
+X-Developer-Key: i=ryan_chen@aspeedtech.com; a=ed25519;
+ pk=Xe73xY6tcnkuRjjbVAB/oU30KdB3FvG4nuJuILj7ZVc=
 
-On 12/8/2026 6:15 PM, Shubhrajyoti Datta wrote:
-> From: Hayden Rinn <haydenrinn@microsoft.com>
-> 
-> The rpmsg endpoint can be used before rpmsg_probe() completes, and
-> can race with asynchronous rpmsg_remove() teardown (e.g. R5 crash
-> or shutdown), both leading to use of an uninitialized or freed
-> endpoint.
-> 
-> Add a completion so mc_probe() waits for the endpoint, and a
-> "ready" flag so rpmsg_cb() drops events until mci/adec are
-> set up. Add ept_lock to serialize priv->ept and priv->mcdi->ept
-> across mcdi_request(), rpmsg_probe(), and rpmsg_remove(), clearing
-> them on removal if the channel is down.
-> 
-> Split setup_mcdi() so that only MCDI allocation and initialization are
-> performed before RPMsg registration. Update the error paths to match
+Add ECC error reporting for the Aspeed AST2700 to the aspeed_edac
+driver.
 
-Better to add:
-and wait for the endpoint before issuing any MCDI request. This fixes a 
-kernel crash where mc_probe() would send on an endpoint that 
-rpmsg_probe() had not yet created.
+The AST2700 memory controller reports ECC errors much like the older
+Aspeed chips, but its registers are laid out differently, it has
+separate registers to read, clear and mask its interrupts, and it uses
+DDR4 or DDR5 memory.
 
+This series is based on the edac-drivers-aspeed branch of
+git://git.kernel.org/pub/scm/linux/kernel/git/bp/bp.git, which already
+has v5 patches 1-5.
 
-> the new initialization order, ensuring resources are released in
-> reverse order of acquisition.
-> 
-> Fixes: d5fe2fec6c40 ("EDAC: Add a driver for the AMD Versal NET DDR controller")
-> Signed-off-by: Hayden Rinn <haydenrinn@microsoft.com>
-> Co-developed-by: Shubhrajyoti Datta <shubhrajyoti.datta@amd.com>
-> Signed-off-by: Shubhrajyoti Datta <shubhrajyoti.datta@amd.com>
+Patches 1-3 prepare the driver: they drop the global variables and the
+regmap, and put the differences between chips in a table. Patch 4 stops
+unlocking the interrupt control register on the AST2600, which doesn't
+need it. Patches 5-8 prepare for the way the AST2700 handles interrupts
+and reports error addresses. Patch 9 adds the AST2700. Patch 10 is
+Stefan's step-down patch, changed to keep the entry with me as its
+reviewer.
 
-Reviewed-by: Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>
-Thanks!
-> ---
-> 
-> Changes in v4:
-> Move the "ready" check from rpmsg_cb() to msg_is_valid(), limited to  CE/UE
-> Shorten kernel-doc for @ept_lock and @rpmsg_ready
-> 
-> Changes in v3:
-> Update the kfree sequence
-> Squash the "EDAC/versalnet: Wait for RPMsg endpoint initialization"
-> 
-> Changes in v2:
-> Patch addition for the rpmsg endpoint race
-> 
->   drivers/edac/versalnet_edac.c | 136 ++++++++++++++++++++++++++--------
->   1 file changed, 106 insertions(+), 30 deletions(-)
-> 
-> diff --git a/drivers/edac/versalnet_edac.c b/drivers/edac/versalnet_edac.c
-> index d11bb91e9b87..c61cdaa612c0 100644
-> --- a/drivers/edac/versalnet_edac.c
-> +++ b/drivers/edac/versalnet_edac.c
-> @@ -5,8 +5,10 @@
->    */
->   
->   #include <linux/cdx/edac_cdx_pcol.h>
-> +#include <linux/completion.h>
->   #include <linux/edac.h>
->   #include <linux/module.h>
-> +#include <linux/mutex.h>
->   #include <linux/of_device.h>
->   #include <linux/ras.h>
->   #include <linux/remoteproc.h>
-> @@ -149,7 +151,11 @@ struct ecc_status {
->    * @adec:		Address decode registers.
->    * @mci:		Memory controller interface.
->    * @ept:		rpmsg endpoint.
-> + * @ept_lock:		Protects concurrent endpoint access.
-> + * @rpmsg_ready:	Completion signaled once rpmsg_probe() has completed successfully.
->    * @mcdi:		The mcdi handle.
-> + * @dev:		Platform device backing this driver instance.
-> + * @ready:		Flag set once VersalNet edac is initialised.
->    */
->   struct mc_priv {
->   	char message[256];
-> @@ -163,7 +169,11 @@ struct mc_priv {
->   	u32 adec[ADEC_MAX];
->   	struct mem_ctl_info *mci[NUM_CONTROLLERS];
->   	struct rpmsg_endpoint *ept;
-> +	struct mutex ept_lock; /* Protects endpoint */
-> +	struct completion rpmsg_ready;
->   	struct cdx_mcdi *mcdi;
-> +	struct device *dev;
-> +	bool ready;
->   };
->   
->   /*
-> @@ -512,6 +522,12 @@ static void mc_init(struct mem_ctl_info *mci, struct device *dev,
->   
->   #define to_mci(k) container_of(k, struct mem_ctl_info, dev)
->   
-> +static struct rpmsg_device_id amd_rpmsg_id_table[] = {
-> +	{ .name = RPMSG_CHAN_NAME },
-> +	{ },
-> +};
-> +MODULE_DEVICE_TABLE(rpmsg, amd_rpmsg_id_table);
-> +
->   static unsigned int mcdi_rpc_timeout(struct cdx_mcdi *cdx, unsigned int cmd)
->   {
->   	return MCDI_RPC_TIMEOUT;
-> @@ -521,9 +537,27 @@ static void mcdi_request(struct cdx_mcdi *cdx,
->   			 const struct cdx_dword *hdr, size_t hdr_len,
->   			 const struct cdx_dword *sdu, size_t sdu_len)
->   {
-> +	struct mc_priv *mc_priv = (struct mc_priv *)amd_rpmsg_id_table[0].driver_data;
->   	void *send_buf;
->   	int ret;
->   
-> +	guard(mutex)(&mc_priv->ept_lock);
-> +
-> +	/*
-> +	 * The rpmsg channel can be torn down asynchronously (e.g. the R5
-> +	 * remote processor crashing or being shut down) by rpmsg_remove(),
-> +	 * which clears both @cdx->ept and @mc_priv->ept under this same
-> +	 * lock. Bail out instead of sending on a destroyed endpoint.
-> +	 *
-> +	 * @cdx->rpdev is cleared by rpmsg_remove() together with @cdx->ept,
-> +	 * so it cannot be used for logging here; use the stable platform
-> +	 * device instead.
-> +	 */
-> +	if (!cdx->ept) {
-> +		dev_err(mc_priv->dev, "Dropping rpmsg send, channel is down\n");
-> +		return;
-> +	}
-> +
->   	send_buf = kzalloc(hdr_len + sdu_len, GFP_KERNEL);
->   	if (!send_buf)
->   		return;
-> @@ -569,7 +603,7 @@ static int get_ddr_config(u32 index, u32 *buffer, struct cdx_mcdi *amd_mcdi)
->   static int setup_mcdi(struct mc_priv *mc_priv)
->   {
->   	struct cdx_mcdi *amd_mcdi;
-> -	int ret, i;
-> +	int ret;
->   
->   	amd_mcdi = kzalloc_obj(*amd_mcdi);
->   	if (!amd_mcdi)
-> @@ -582,18 +616,8 @@ static int setup_mcdi(struct mc_priv *mc_priv)
->   		return ret;
->   	}
->   
-> -	amd_mcdi->ept = mc_priv->ept;
->   	mc_priv->mcdi = amd_mcdi;
->   
-> -	for (i = 0; i < NUM_CONTROLLERS; i++) {
-> -		ret = get_ddr_config(i, &mc_priv->adec[ADEC_NUM * i], mc_priv->mcdi);
-> -		if (ret) {
-> -			kfree(amd_mcdi);
-> -			mc_priv->mcdi = NULL;
-> -			return ret;
-> -		}
-> -	}
-> -
->   	return 0;
->   }
->   
-> @@ -605,6 +629,7 @@ static bool msg_is_valid(struct rpmsg_device *rpdev, struct mc_priv *mc_priv,
->   			 const u32 *result, int len)
->   {
->   	u32 total, length, offset, error_id, expected;
-> +	bool ready;
->   
->   	if (len < ERROR_DATA * sizeof(u32)) {
->   		dev_warn_ratelimited(&rpdev->dev,
-> @@ -632,6 +657,15 @@ static bool msg_is_valid(struct rpmsg_device *rpdev, struct mc_priv *mc_priv,
->   	}
->   
->   	if (error_id == MC5_ERR_ID_CE || error_id == MC5_ERR_ID_UE) {
-> +		/* Wait for memory controller initialization before handling CE/UE errors. */
-> +		ready = smp_load_acquire(&mc_priv->ready);
-> +		if (!ready) {
-> +			dev_warn_ratelimited(&rpdev->dev,
-> +					     "Rejecting error ID %u: memory controllers not initialized yet\n",
-> +					     error_id);
-> +			return false;
-> +		}
-> +
->   		expected = mc_priv->num_ctrl * REGS_PER_CONTROLLER;
->   		if (total < expected) {
->   			dev_warn_ratelimited(&rpdev->dev,
-> @@ -790,12 +824,6 @@ static int rpmsg_cb(struct rpmsg_device *rpdev, void *data,
->   	return 0;
->   }
->   
-> -static struct rpmsg_device_id amd_rpmsg_id_table[] = {
-> -	{ .name = RPMSG_CHAN_NAME },
-> -	{ },
-> -};
-> -MODULE_DEVICE_TABLE(rpmsg, amd_rpmsg_id_table);
-> -
->   static int rpmsg_probe(struct rpmsg_device *rpdev)
->   {
->   	struct rpmsg_channel_info chinfo = {
-> @@ -803,25 +831,56 @@ static int rpmsg_probe(struct rpmsg_device *rpdev)
->   		.dst	= rpdev->dst,
->   		.name	= RPMSG_CHAN_NAME,
->   	};
-> +	struct rpmsg_endpoint *ept;
->   	struct mc_priv *pg;
->   
->   	pg = (struct mc_priv *)amd_rpmsg_id_table[0].driver_data;
->   
-> -	pg->ept = rpmsg_create_ept(rpdev, rpmsg_cb, NULL, chinfo);
-> -	if (!pg->ept)
-> -		return dev_err_probe(&rpdev->dev, -ENXIO, "Failed to create ept for channel %s\n",
-> -				     chinfo.name);
-> -
->   	dev_set_drvdata(&rpdev->dev, pg);
->   
-> +	ept = rpmsg_create_ept(rpdev, rpmsg_cb, NULL, chinfo);
-> +	if (!ept) {
-> +		return dev_err_probe(&rpdev->dev, -ENXIO,
-> +				      "Failed to create ept for channel %s\n",
-> +				      chinfo.name);
-> +	}
-> +
-> +	/*
-> +	 * Link the new endpoint in under the lock. This also re-syncs
-> +	 * mcdi->ept on reconnection after the remote processor recovers
-> +	 * from a crash/shutdown, which previously only happened once,
-> +	 * during the initial mc_probe().
-> +	 */
-> +	scoped_guard(mutex, &pg->ept_lock) {
-> +		pg->ept = ept;
-> +		pg->mcdi->ept = ept;
-> +		pg->mcdi->rpdev = rpdev;
-> +	}
-> +
-> +	complete_all(&pg->rpmsg_ready);
-> +
->   	return 0;
->   }
->   
->   static void rpmsg_remove(struct rpmsg_device *rpdev)
->   {
->   	struct mc_priv *mc_priv = dev_get_drvdata(&rpdev->dev);
-> +	struct rpmsg_endpoint *ept;
->   
-> -	rpmsg_destroy_ept(mc_priv->ept);
-> +	/*
-> +	 * Clear the shared endpoint pointers before destroying the
-> +	 * endpoint, so that mcdi_request() (serialised on the same lock)
-> +	 * cannot observe or send on a stale/freed endpoint if the remote
-> +	 * processor goes down concurrently.
-> +	 */
-> +	scoped_guard(mutex, &mc_priv->ept_lock) {
-> +		ept = mc_priv->ept;
-> +		mc_priv->ept = NULL;
-> +		mc_priv->mcdi->ept = NULL;
-> +		mc_priv->mcdi->rpdev = NULL;
-> +	}
-> +
-> +	rpmsg_destroy_ept(ept);
->   	dev_set_drvdata(&rpdev->dev, NULL);
->   }
->   
-> @@ -999,21 +1058,35 @@ static int mc_probe(struct platform_device *pdev)
->   		goto err_alloc;
->   	}
->   
-> +	priv->dev = &pdev->dev;
-> +	mutex_init(&priv->ept_lock);
-> +	init_completion(&priv->rpmsg_ready);
->   	amd_rpmsg_id_table[0].driver_data = (kernel_ulong_t)priv;
->   
-> +	rc = setup_mcdi(priv);
-> +	if (rc)
-> +		goto err_alloc;
-> +
->   	rc = register_rpmsg_driver(&amd_rpmsg_driver);
->   	if (rc) {
->   		edac_printk(KERN_ERR, EDAC_MC, "Failed to register RPMsg driver: %d\n", rc);
-> -		goto err_alloc;
-> +		goto err_reg;
->   	}
->   
-> -	rc = setup_mcdi(priv);
-> -	if (rc)
-> -		goto err_unreg;
-> +	if (!wait_for_completion_timeout(&priv->rpmsg_ready, MCDI_RPC_TIMEOUT)) {
-> +		dev_err(&pdev->dev, "Timed out waiting for RPMsg endpoint\n");
-> +		rc = -ENODEV;
-> +		goto err_init;
-> +	}
->   
->   	priv->mcdi->r5_rproc = rp;
->   
->   	for (i = 0; i < NUM_CONTROLLERS; i++) {
-> +		rc = get_ddr_config(i, &priv->adec[ADEC_NUM * i], priv->mcdi);
-> +		if (rc) {
-> +			dev_err(&pdev->dev, "Failed to get DDR configuration\n");
-> +			goto err_init;
-> +		}
->   		dt = get_dtype(priv, i);
->   		if (dt != DEV_UNKNOWN)
->   			priv->num_ctrl++;
-> @@ -1029,15 +1102,18 @@ static int mc_probe(struct platform_device *pdev)
->   	if (rc)
->   		goto err_init;
->   
-> +	/* Flag the driver is initialised and ready to process DDR events */
-> +	smp_store_release(&priv->ready, true);
-> +
->   	return 0;
->   
->   err_init:
-> +	unregister_rpmsg_driver(&amd_rpmsg_driver);
-> +
-> +err_reg:
->   	cdx_mcdi_finish(priv->mcdi);
->   	kfree(priv->mcdi);
->   
-> -err_unreg:
-> -	unregister_rpmsg_driver(&amd_rpmsg_driver);
-> -
->   err_alloc:
->   	rproc_shutdown(rp);
->   
+Claude, an AI coding assistant, was used in developing patches 1-9. It
+drafted parts of the code and of the commit messages. I reviewed every
+change and tested the series on AST2600 and AST2700 hardware; the
+results are below the --- line in patches 4 and 9.
+
+Signed-off-by: Ryan Chen <ryan_chen@aspeedtech.com>
+---
+Changes in v9:
+- Patch 6: replace the per-call address flag with a per-chip one. On a
+  chip with a single address register, report all errors without an
+  address when more than one is pending, as suggested by the reviewer.
+- Patch 9: report errors through the new helper, and also clear the
+  interrupt of every error whose counter is non-zero, so that an error
+  counted after the status was read isn't reported twice, as reported
+  by Sashiko.
+- Patches 4 and 9: retest on hardware with this version and update the
+  test logs.
+- Link to v8: https://lore.kernel.org/r/20261205-edac-v8-0-8a27981a6053@aspeedtech.com
+
+Changes in v8:
+- Patch 1: refine the commit message as suggested by the reviewer.
+- Rename struct aspeed_edac to struct driver_priv and struct
+  aspeed_edac_chip to struct aspeed_mc, together with the variables
+  and tables that go with them.
+- Name the interrupt handlers and the enable functions after the SoC
+  (ast2400_irq_handler, ast2400_set_irq, ast2700_irq_handler) and
+  rename the unlock flag to unlock_needed.
+- Link to v7: https://lore.kernel.org/r/20261130-edac-v7-0-3aaf6d243f07@aspeedtech.com
+
+Changes in v7:
+- Split the three driver patches of v6 into nine, one change each.
+- Patch 4 is new: v6 changed the AST2600 unlock as part of the chip
+  table patch.
+- Patch 8 is new: v6 disabled the interrupts before requesting the
+  line as part of the chip table and AST2700 patches.
+- Rewrite the commit messages in plain English and give only the
+  reason for each change.
+- Move test results out of the commit messages to below the --- line.
+- Drop the aspeed_ prefix from the static functions. aspeed_probe() and
+  aspeed_remove() keep theirs, like the probe and remove functions of
+  the other EDAC drivers.
+- Link to v6: https://lore.kernel.org/r/20261117-edac-v6-0-a2a747b95c3f@aspeedtech.com
+
+Changes in v6:
+- Rebase onto the edac-drivers-aspeed branch of bp.git and drop the five
+  v5 patches applied there (v5 patches 1-5). v5 patches 6-9 are now
+  patches 1-4.
+- Patch 1: use a spinlock_t rather than a raw_spinlock_t for the
+  register lock, as regmap did; the interrupt handler is not
+  IRQF_NO_THREAD. Patches 2 and 3 follow.
+- Patch 1: drop the __guarded_by() annotations and the context analysis
+  opt-in, and assign the register base in probe without taking the
+  lock, so aspeed_probe() no longer mixes scoped_guard() with goto
+  unwinding.
+- Link to v5: https://lore.kernel.org/r/20261007-edac-v5-0-5c31fc5df4cf@aspeedtech.com
+
+Changes in v5:
+- v5 patch 2: register the ECC interrupt with request_irq() instead of
+  devm_request_irq() followed by an explicit free, and keep the
+  interrupt number alongside the driver's other state so
+  aspeed_remove() does not have to call platform_get_irq() again.
+- Link to v4: https://lore.kernel.org/r/20260930-edac-v4-0-c2e526f3ed79@aspeedtech.com
+
+Changes in v4:
+- Put the bug fixes first: the two fixes became v4 patches 1 and 2, the
+  cleanups v4 patches 3 and 4, and the bindings patch moved to v4
+  patch 5 ahead of the AST2700 work.
+- Explain in v4 patch 1 where the grain value comes from, rather than
+  the warning it silences.
+- Drop the Cc: stable tags from the two fixes. Neither meets the bar in
+  Documentation/process/stable-kernel-rules.rst; the Fixes: tags stay.
+- Merge Stefan's step-down patch into v4 patch 9 (now patch 4),
+  keeping the MAINTAINERS entry alive with a reviewer instead of
+  removing it.
+- Link to v3: https://lore.kernel.org/r/20260916-edac-v3-0-23e9ed2fbdf9@aspeedtech.com
+
+Changes in v3:
+- Establish the AST2700 interrupt mask in the driver rather than
+  deriving it from the register's contents: ast2700_set_irq() now
+  writes the mask outright, masking every source and unmasking only
+  the ECC ones, and the mask is established before the interrupt is
+  requested.
+- New patch: add myself as a reviewer for the driver in MAINTAINERS.
+- Tested on an AST2600 with CONFIG_PROVE_LOCKING=y; injected correctable
+  errors are reported from the interrupt handler with no lockdep reports.
+- Link to v2: https://lore.kernel.org/r/20260824-edac-v2-0-c8d8bb693586@aspeedtech.com
+
+Changes in v2:
+- New patch (v5 patch 2, now applied): free the ECC interrupt before
+  the mem_ctl_info in aspeed_remove(). The interrupt is requested with
+  devm_request_irq() and is only released after .remove() has returned,
+  so edac_mc_free() could free the handler's context while the handler
+  was still running on another CPU.
+- Acquire the register lock with the irqsave variant in init_csrows() and
+  in aspeed_probe(). The interrupt handler takes the same lock in hardirq
+  context.
+- Move the dev_dbg() of the interrupt status register out of the
+  raw_spinlock critical section in the interrupt handler.
+- Opt aspeed_edac.o into context analysis in drivers/edac/Makefile. The
+  check is opt-in per object, so without it the __guarded_by() annotation
+  added by the same patch was never actually verified.
+- Return IRQ_NONE from ast2700_dramc_isr() when no ECC interrupt status
+  bit is set; the handler clears only the ECC bits, so unconditionally
+  claiming the interrupt could livelock the level-triggered line.
+- Tested v2 on both AST2600 and AST2700 by injecting a correctable
+  error with the memory controller's ECC error injection; each is
+  reported as a CE with the expected failure address.
+- Link to v1: https://lore.kernel.org/r/20260812-edac-v1-0-03992edea297@aspeedtech.com
+
+---
+Ryan Chen (9):
+      EDAC/aspeed: Add a driver private struct
+      EDAC/aspeed: Replace regmap with direct register access
+      EDAC/aspeed: Put the differences between chips in a table
+      EDAC/aspeed: Don't unlock the interrupt control register on AST2600
+      EDAC/aspeed: Let each chip provide its own interrupt handling
+      EDAC/aspeed: Support chips with a single error address register
+      EDAC/aspeed: Allow error addresses above 4 GiB
+      EDAC/aspeed: Disable interrupts before requesting the interrupt line
+      EDAC/aspeed: Add AST2700 support
+
+Stefan M Schaeckeler (1):
+      MAINTAINERS: Step down as Aspeed AST2500 EDAC driver maintainer
+
+ CREDITS                                            |   8 +
+ .../bindings/edac/aspeed,ast2400-sdram-edac.yaml   |   2 +-
+ MAINTAINERS                                        |   2 +-
+ drivers/edac/aspeed_edac.c                         | 300 +++++++++++++++------
+ 4 files changed, 226 insertions(+), 86 deletions(-)
+---
+base-commit: 65d0a904696bae7e99a2c6eef61d4df03bac025f
+change-id: 20260625-edac-8e960e02e7f7
+
+Best regards,
+-- 
+Ryan Chen <ryan_chen@aspeedtech.com>
 
