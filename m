@@ -1,22 +1,22 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.20.114.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796958383;
-	b=kR6b1P4VZAzqAsZdZaJswBZVAMtf4bhOMj24MlByfhUdCv5ET6DRNwmzI1F626vDW5h1
-	 +S/vlxMNDTO9R96VJzV0qrFouF7RUEZm5sZoho2QejQFQjuHHtYcMvBDtiNhVLhTpirCe
-	 lHlqw4ds0Z1YjbrgrbaGxjhdlKwdcRJ/qXmeJA5qbSoj2Qzi5l1ssYxjIjdMtM/fAJ8tz
-	 3RyIVkcA34WrQMhoIOzj3hki1rVEAlJ4uhXsqeJ1p8sYxvMwVkQZ7lilOAQz/TsYwGJky
-	 4narG07UmXRuv6cVs3ZS1tILHEPB1Ko0se8diknu+LVsUT83y7CpZjWUXruiK6aMsPQ==
+	b=Tpc+4ZCwAgyIKe9zXFSgo4Mc2igdeBjTsGAwfz2my8dyKYlbYfb5qkGaTWxVdrM5gt2Q
+	 M/z5IdKEyPJY9Weru9l5yol8pbeQxZ7AmOQCBgBmCw1bVb4DsfeGQTXL/l8s5wiyKs8Jh
+	 rPIESwmNG8dUvgu3MO1lVyFu1FwRuMbAHLVZ23RZzdUIXyVpBrKcsjxEkg/P1/fXHtW+B
+	 fxjF1o5Xk8kNutxay8x16BgiRrhB7RvB6bd1Nul2DN7X3Sih5ktBXkt3nNAu0P4Xt2b6a
+	 KUAn+lGx5MyvikQVaWO6+3cmzWmJg8BdO84qzD2J0i9nn8xYkSQvM0qaPI8Qf/e0vqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796958383;
 	h=DMARC-Filter:Received:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-ID:References:
 	 In-Reply-To:To:CC:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=VRcTECC8ogBgfK8E6jBrw+7uYmy5HIi5OUyWihI/dq8=;
-	b=bdJEianXVUBKQt9gWeyXV3MYmnf74aFDbd7mpYyAmMfkTCBW4qU4JUbK1nBgKezBQ7x7
-	 DRZaQ0NyPDfkc743KUt4Y/s7E1p4PtCOd+hrXYcakdsjrMd2I1iuU3zAGdtWG5VfG9Lk5
-	 sqlBUny0gLREDu8+fL+mBXqWmPntyNB5I1vzJW898/eKFU0Vwrvw3y0/uNZ0C7hXrYIFZ
-	 RtT2TbYBn51RfEWg+iAbYzffwwcieV20AQVU32z9D90mPG3FNxgJD5K/FtBMMSaOA9xg7
-	 K4Rbm9l0AWTERc4eWmTM4qTrDJImlw8Wwcye6WH/2jXFWU7Rcoj2hw0SShZxn1FmW5A==
+	bh=XrtX+LHuUQr/3hThUHcAgdimpWTDPOKt43PMR3xZYx4=;
+	b=K9FiTnMjXaF8DW0v9ctYJYCYb6PAVijEkVA1HeO19cGyu8Aq4m8bMi1pLChUzBloSI84
+	 qtKY3+zCacZl80ZlO2UPvgj9pmqmqnDvZDn7LRmdSg9ngTfokivF3ethK9hH0Btg4So3r
+	 77tIO84m2aYJr3ChWghnQz8HPVLbHJY0M4qPKTGNd+U2F5LuNxQsU6GA3Q0EtOShY3v+i
+	 bzxqFPUiFKmweGi8BWkOjKG5piCHULPJXD/EPhV15EYR1q10dOvsjQXTli5r4gaeuwt0+
+	 o/o8Qg8u33B2z1Hum/e68rg7i+gQr8RVD9FnfYzgqTRDz7VWAjwl2WdVtplKvSOKAIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=aspeedtech.com;
 	spf=pass smtp.mailfrom=aspeedtech.com;
@@ -24,9 +24,9 @@ ARC-Authentication-Results: i=1; smtp.subspace.kernel.org;
 Received: from twmbx01.aspeedtech.com (mail.aspeedtech.com [211.20.114.72])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B07CA606A6BF;
-	Fri, 11 Dec 2026 03:06:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B07CA606A6BF
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6894E60A2613;
+	Fri, 11 Dec 2026 03:06:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6894E60A2613
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=aspeedtech.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=aspeedtech.com
 Received: from TWMBX01.aspeed.com (192.168.0.62) by TWMBX01.aspeed.com
@@ -37,8 +37,9 @@ Received: from [127.0.1.1] (192.168.10.13) by TWMBX01.aspeed.com
  (192.168.0.62) with Microsoft SMTP Server id 15.2.1748.39 via Frontend
  Transport; Fri, 11 Dec 2026 11:06:15 +0800
 From: Ryan Chen <ryan_chen@aspeedtech.com>
-Date: Fri, 11 Dec 2026 11:06:19 +0800
-Subject: [PATCH v9 07/10] EDAC/aspeed: Allow error addresses above 4 GiB
+Date: Fri, 11 Dec 2026 11:06:20 +0800
+Subject: [PATCH v9 08/10] EDAC/aspeed: Disable interrupts before requesting
+ the interrupt line
 X-Mailing-List: linux-edac@vger.kernel.org
 List-Id: <linux-edac.vger.kernel.org>
 List-Post: <mailto:linux-edac@vger.kernel.org>
@@ -50,7 +51,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-ID: <20261211-edac-v9-7-c8fa9101bb42@aspeedtech.com>
+Message-ID: <20261211-edac-v9-8-c8fa9101bb42@aspeedtech.com>
 References: <20261211-edac-v9-0-c8fa9101bb42@aspeedtech.com>
 In-Reply-To: <20261211-edac-v9-0-c8fa9101bb42@aspeedtech.com>
 To: Stefan Schaeckeler <sschaeck@cisco.com>, Rob Herring <robh@kernel.org>,
@@ -62,65 +63,38 @@ CC: <devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
 	<linux-aspeed@lists.ozlabs.org>, <linux-kernel@vger.kernel.org>,
 	<linux-edac@vger.kernel.org>, Ryan Chen <ryan_chen@aspeedtech.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796958374; l=1719;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796958374; l=859;
  i=ryan_chen@aspeedtech.com; s=20251126; h=from:subject:message-id;
- bh=6PoXsT57QRkPWiJIQyBuORWzG6kmVzLIhfHP78YudBM=;
- b=G6fv1NBW7QELPZNigOjIO1CRTdYZy+Ie2oT4AoNI4rBPqxSzX3PrPFiy3yhoepjSS/6fI2Q+r
- BnZdU9f6ZkKDtqodkuPnnFtAkHx/9cLyRZW2mq5rBaqTnBhRq2E2nvX
+ bh=sU4foj7pzQHAR/2F+KfWFnpzQfKmq5x1NhrHB9sgSug=;
+ b=FsxHuZXNWApL3LEXEbmDT0i1MLn0bb3o0bqnDxgNFkI6f4SsbEye3w/Lygzpm/weQfYN3HOAx
+ oM79ZceXLdXCwOyJY15yIF3yQ46NC0vxIfh21EIKfxXc+HHxF1kw8JC
 X-Developer-Key: i=ryan_chen@aspeedtech.com; a=ed25519;
  pk=Xe73xY6tcnkuRjjbVAB/oU30KdB3FvG4nuJuILj7ZVc=
 
-Prepare for the AST2700, which can report failure addresses above
-4 GiB. They don't fit in 32 bits.
+Prepare for the AST2700, whose interrupt line also carries memory
+controller events the driver doesn't handle. They may already be
+enabled when the driver loads, so turn them off before the handler is
+installed.
 
 Signed-off-by: Ryan Chen <ryan_chen@aspeedtech.com>
 ---
- drivers/edac/aspeed_edac.c | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+ drivers/edac/aspeed_edac.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/drivers/edac/aspeed_edac.c b/drivers/edac/aspeed_edac.c
-index e3cfafd7f078..84e7f9851b9f 100644
+index 84e7f9851b9f..94aa0f9ffff9 100644
 --- a/drivers/edac/aspeed_edac.c
 +++ b/drivers/edac/aspeed_edac.c
-@@ -77,10 +77,11 @@ static void mcr_update_bits(struct driver_priv *priv, u32 reg, u32 mask,
- 	spin_unlock_irqrestore(&priv->lock, flags);
- }
+@@ -227,6 +227,9 @@ static int config_irq(void *ctx, struct platform_device *pdev)
+ 	if (irq < 0)
+ 		return irq;
  
--static void count_rec(struct mem_ctl_info *mci, u8 rec_cnt, u32 rec_addr)
-+static void count_rec(struct mem_ctl_info *mci, u8 rec_cnt,
-+		      phys_addr_t rec_addr)
- {
- 	struct csrow_info *csrow = mci->csrows[0];
--	u32 page, offset, syndrome;
-+	unsigned long page, offset, syndrome;
- 
- 	if (!rec_cnt)
- 		return;
-@@ -109,10 +110,10 @@ static void count_rec(struct mem_ctl_info *mci, u8 rec_cnt, u32 rec_addr)
- }
- 
- static void count_un_rec(struct mem_ctl_info *mci, u8 un_rec_cnt,
--			 u32 un_rec_addr)
-+			 phys_addr_t un_rec_addr)
- {
- 	struct csrow_info *csrow = mci->csrows[0];
--	u32 page, offset, syndrome;
-+	unsigned long page, offset, syndrome;
- 
- 	if (!un_rec_cnt)
- 		return;
-@@ -140,8 +141,9 @@ static void count_un_rec(struct mem_ctl_info *mci, u8 un_rec_cnt,
- 	}
- }
- 
--static void count_errors(struct mem_ctl_info *mci, u8 rec_cnt, u32 rec_addr,
--			 u8 un_rec_cnt, u32 un_rec_addr)
-+static void count_errors(struct mem_ctl_info *mci,
-+			 u8 rec_cnt, phys_addr_t rec_addr,
-+			 u8 un_rec_cnt, phys_addr_t un_rec_addr)
- {
- 	struct driver_priv *priv = mci->pvt_info;
- 
++	/* keep interrupts off until the handler is in place */
++	priv->mc->set_irq(priv, false);
++
+ 	rc = request_irq(irq, priv->mc->irq_handler, IRQF_TRIGGER_HIGH,
+ 			 DRV_NAME, ctx);
+ 	if (rc)
 
 -- 
 2.34.1
