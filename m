@@ -1,59 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796981944;
-	b=dSBGqmIbWGfu+ArzS7A/WYVlJHtACcExrEN+BqfVkY7+nwCaOZfZuIEhQIE1F9dEBJmH
-	 dckuwtzZM4BU5MMSEHQ8Tvmn4o8iXOiUgKutv5oYTPefDl1Zfo3VHmXRfarOkm0Ij++St
-	 6ec+7F6n5N6KDnRvlaVo4XahI221jkcKYJL5d+we8wZoUj1ZLtlMKnyXjD6R02EAg+fHQ
-	 pQclj83XIiZC75UCOw6o6kOa268DJoczKJo7h+h92MGq2H6dX/PeplUT8xw3zOVR7DPxK
-	 VRE8eYno0Hl4xESx3jpTE1CPBmQ6gwH+Lha74oXSWu1dgSiHi0xLeTJxwOwv9Zzq3Tw==
+	t=1796987990;
+	b=AZ4uYhZZe6KvdGwyqQ7Vg30RJR6dLxAi5+XP/cz4uEbvM5l3M3hpcUGX+5taIcQTdYsu
+	 GJTSzvyeTl+AI0uLmlt6xCHHnidw4FWbJ+BiTebp6lCv1Jq0qMPRJt2MeiT9V3c1b5kOW
+	 ii8vmTHpjCjYDeAwSbDtPgmgRVmc9y/dmF7l3srFJLVhAU0QrZ1kRal7K5O9NlpTyDrUT
+	 TYoXOMz3X8AjPf8zlb/XhV1tsu+KC2oVRWnHKNJjwXfhQqXvD56ri5qvH9IyslITH7Uxw
+	 NWlRbwS7SL3Xvydc1MuAIhIGxQDo/I/LYoB6UXrij3gRmKbb7YWRflPTOsnm5hMCDFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796981944;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Last-TLS-Session-Version;
-	bh=BgBJ6CUVuDyOS0dzt4aPssnaMG79dBUTTr29b/K++3g=;
-	b=YjEZAqcwnekEtmSZkrOMtF2Q9P0QA9MmDkuSPOD/utay/VvI1pEzfk3rT8Y0S8tkdQE6
-	 zGyAPNfWhN9tHzb0+SJqTDHQr91kyOzE20efD+o4NWO/gLtQoHXd/INmaQEsbSwarPJw4
-	 A/6bwKBxwaiLUUSH5D1PLNat/Xdvc1kpfWGAK+YvynPu37Kz+HKO1eoeRtwWn2/B+uOll
-	 L6dGK7JjBQwMnMK7oYjwPDA3BiffDaVQrS78yQOjTYjliyT2g6dtFQS0f9Mg4i6bDkQf2
-	 lutj3XrSnHYQtnFfod47XttzSHGjfY4egspa8RPMDmDWpMugIC1cXlPvY0qeZAs1Opw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796987990;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=N8uPD/YKYCEIqF6u1eDFV7nAtc9X17VsxmZgGpuWKmM=;
+	b=v+ujwDkbmStbu9HUQX4JfVzee6JCRSasFjJg4zzrnyxIK+Wv8aGThFzydqSBoQklAp1b
+	 YPwD+MA1nvvZwCBxcspOLnhTHF2u8f0GzJvD8lVKOjIcXgvGNzOwN3J7JMYUjCzAWpxek
+	 FffsQleZdqJDjo+nMzSRabbOv0fDIGMkjRZVOgSab6A4eNv3XrnpGaNMJipBZqhphB4SL
+	 K64CQY6dh0Eh9SUoyEELFlDb1nMpEmAXvGkPCGkL0LrjlN3YJ0DWexOEag0EwE8TP111B
+	 vGq/pmgTehavTmnKziK8tzs+2OMxgEH6nDlbyQEFt1+iy5vFny8KbBwiD/Owcz/VO6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=iYAfqc2M;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dmarc=pass header.from=glider.be;
+	spf=pass smtp.mailfrom=glider.be;
+	dkim=pass header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=KRmrc2DP;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=YtioaEK6;
+	arc=none smtp.remote-ip=103.168.172.137
+Received: from flow-a2-smtp.messagingengine.com (flow-a2-smtp.messagingengine.com [103.168.172.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9A6C606A6A0;
-	Fri, 11 Dec 2026 09:39:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9A6C606A6A0
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6617E606A327
+	for <linux-edac@vger.kernel.org>; Fri, 11 Dec 2026 11:19:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6617E606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=glider.be
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=glider.be
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=iYAfqc2M
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 75915C0A242;
-	Fri, 11 Dec 2026 09:39:17 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 8EDDA60223;
-	Fri, 11 Dec 2026 09:39:02 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 76FC511ED0761;
-	Fri, 11 Dec 2026 10:38:59 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796981941; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=BgBJ6CUVuDyOS0dzt4aPssnaMG79dBUTTr29b/K++3g=;
-	b=iYAfqc2MJ1uYUBVMmh1ZyFuX825sSL35FcEi81ZdhkbhToeFQGKx3y5siJ4A01MzpHDP3k
-	e0QYG5bKDwx8d2GB1TunFTraKu/vx1x0MnPzp86iqjkIZQLrMO+2qqq+Bxreynev6X8wR8
-	q1lgww/5KpuKfWH71cJbAKpjjeMDIuw9aUeq+sua0a+V2tXbGtzS+4BFrTQr6H3qKSCW9V
-	P1QEw2RskHtTWSwOeZEoGSbvTNPGtuthWyniv0ZNL7kkYylnEohv4yjVLSDFqJVybCWZLY
-	rNwVi2t9gVirzGHA3hl9X2ua/a3TCdvohmGyboLfuUFog1ewtEwIY8t+4hWf0Q==
-From: Paul Louvel <paul.louvel@bootlin.com>
-Date: Fri, 11 Dec 2026 10:38:40 +0100
-Subject: [PATCH v10 3/3] ARM: dts: renesas: r9a06g032: add EDAC node
+	dkim=pass (2048-bit key, unprotected) header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=KRmrc2DP;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=YtioaEK6
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailflow.phl.internal (Postfix) with ESMTP id 91CF3138057A
+	for <linux-edac@vger.kernel.org>; Fri, 11 Dec 2026 06:19:49 -0500 (EST)
+Received: from ams-imap-13 ([10.64.2.33])
+  by ams-compute-02.internal (MEProxy); Fri, 11 Dec 2026 06:19:49 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=glider.be; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1796987983;
+	 x=1796991583; bh=N8uPD/YKYCEIqF6u1eDFV7nAtc9X17VsxmZgGpuWKmM=; b=
+	KRmrc2DPfRyEDTjI73EylHCxyzBGlsCx1FRBMFAKdbygn3Dh08cRYRx4aPKisiRr
+	D/iwHZGLao+1OECqDmYtT/vRzrtb+7pGGxr1oxHIjcmbXFO/I11v1/ckAOUB9yDH
+	TgahC6gLdlHH7QLw/B7jKcOMQmaPSMCb4WElNQEIS1tmk62SYdc3VQ47iGX+UK1r
+	ig/LuJakFDt/L7tN2kCqDkcEr/uSVFhn4oRp7GZoUUwTvzUhIq7jd4d5tG8YasbC
+	LEheCTz//lG5Srby6AP0hPi8xzJc9BNYyMlMtdJ9EWgoDyDXrOUFasBAFmIjXAtv
+	30hVmPvFp02DgkvcXOBLBQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796987983; x=
+	1796991583; bh=N8uPD/YKYCEIqF6u1eDFV7nAtc9X17VsxmZgGpuWKmM=; b=Y
+	tioaEK6TW7/eSb80y+CPc0VCTKFXb/1SuDo/kFHLwYM8uzm102e34iOUYPGOGT6K
+	USpRzuYfZ0V9V1AxsuJWiW3JAakQjD8s2OMkPZ9ECYgZOd0ia4p2+Ul38eZrCREH
+	M/iAXWhgTFrjXFXm2zIvD24dKSNAQI+uHZRDTbxn+Hw7SDgk0b3inVI0DgaOJRGz
+	6nXWV89rhDQhfeazMTvYOItdz2SMnIWXWRHK3gvExb/RaXlJd2SmQCnkvBHLIOX2
+	OnTTM8GzObEpvxRrYK69n3z+EKN6u+xO3gPUrTCuCEY/iUEKVQQbKdVFaMnmQMY6
+	TpDdAPFjV7sUBIGO2nuyA==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=glider.be a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796987983; d=glider.be;
+	mf=PGdlZXJ0K3JlbmVzYXNAZ2xpZGVyLmJlPg==;
+	rt=PGxpbnV4LWVkYWNAdmdlci5rZXJuZWwub3JnPg==;
+	s=fm1:rsa-sha256:eyO0Ad8t2C0qZj2S5FTI4kxd6s+tzSxiYOIAvFnlXW1ZVDz
+	5sxeVH1p1PzMFLH93ht79TWEZztg+ls+4EBPPviWO6FSZpFZyEikoYkFQoJtkW/X
+	WmxIlbNuIeJbTq2t+zIjbS9IrczCPwGWylXSzYaohPRyLSa2ZepnjtDNnXf9Kw64
+	somgLKqETKrlGvvVs9Ze0AV0vmFr2dqb2jE2ABaZyDkig9KqEH1s6YU6za13+6RV
+	JWeX9ECee/JQqZrdpouQ0emr5bDjAr2hIreP5lFQMZrCWTz7LBLRgQJb3OYcGwXU
+	1DebL0LSwtaDmgSUKLJlafah6LbIQSiBy4dgBNg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:3URyx/Fm+xBQA9urto07ItINHWjHobzVBIOQZk+ydwM=:GOrKdIYZd3wOfSWBSohPthQpHm9giLw2EcatKzKLMwA=;
+X-ME-Sender: <xms:Sdwba7267PRSXtMXQCt0MTvyWeaJC4EcmBn0ZO_IJ96ZdDHcTxcAjw>
+    <xme:Sdwba04kXOAWe-8rjcKyWviiccUxabkMrrdUlHbBBjnwE-_GtBXqj8ck-Z5wcENvk
+    6PDvsCO9Y4VILkzrK595Ss6lo5_OE5X-_1j78krzP0nypt-4TypoiM>
+X-ME-Proxy-Cause: dmFkZTEJ6yC24f/8MxAyYmebrdb9v1Lb2fMvn9z87Y7ZUJUcmeUmXa34n8LGy2F82HiI72
+    muUmD2kcIiMlviShilv1buWv7B5fHdVA0TDte/B/Kds4cDF8o6jMs9gvaMJcX0M18agqRR
+    2Uhp3j9OsbHgbphAmu9rjmRuUnXjNoe0gky1SZswnV0gVG4DagBZ2a2UyvavGIfTuwivdW
+    nj4KiLnoRAeGjRXkSPunbaYXBxkSYZgXVTgr1ZrAfF2G/GDzp6uc6pxsrOPi4YdoHC/OYZ
+    ARo/hcjVLQyPjBMj54gdC/kkXFPzdiPJqDNHJLOUazB5no10e4B8PxgPpl/G2DU3+hldHK
+    xCFNOQTRpKzgFIMl2GeCQyyWgoMv8u+cHuGGD/pCK8qDpHnJK5avBTPz02Bm5ZOvvrgxQr
+    mJbS3ID1EGZJBr4goaZBTa0eo/Lvqn+2I72oHMvxJtN9f8Zr/azFBSWMc6fWEhXCUv8+Yn
+    C3UNz/lK0OUIiYEypaGpNX/wF6vUDGZQPE+P2kHAJMojJ/nwmbUbsnJeueu7WO3CQbPUx2
+    O/hM8rzPcOjbxnXwTDlnQDmR3mTjnNmzGmjH/E5kS0gJZamX5AnOQwjYA3yKeABaLBO/fz
+    kRg4tfX2C9P+nPpHBuwe6zkCkQbeiEXI8NDwXLU7prziADQuspGjpJeTNJtg
+X-ME-Proxy: <xmx:TNwba0vI5309vuZvdNHYPJPipb0q9PWvd9nOThW4l1hOfVoNBCzPsg>
+    <xmx:TNwba5B5Wd9lYNOvui6VGKoexqp_jj5dcDdKdnjs4n7d-H47MkK89A>
+    <xmx:TNwba_Ysu4cKUFDGNbCpWlzq7r6nmwu9KlW__bViNySdYMEKYEnHkA>
+    <xmx:TNwbaz-Ikm9B8jQ8m3xSYAoINTx9apSC722iFvDJbkls8YFLBt0-pA>
+    <xmx:Ttwba3nuNaJ7RW_Wgpv35IxEwu0VAAVBBgVEqSrasD8wMaE8h8qtybVC>
+Feedback-ID: ia0f84a9e:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id C14FDF8009C; Fri, 11 Dec 2026 06:19:37 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-edac@vger.kernel.org
 List-Id: <linux-edac.vger.kernel.org>
 List-Post: <mailto:linux-edac@vger.kernel.org>
@@ -63,61 +115,43 @@ List-Unsubscribe: <mailto:linux-edac+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-edac+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-paul-v7-3-rc1-edac-v10-3-675d2252772a@bootlin.com>
+X-ThreadId: AndEOdM4mT_B
+Date: Fri, 11 Dec 2026 12:19:17 +0100
+From: "Geert Uytterhoeven" <geert+renesas@glider.be>
+To: "Paul Louvel" <paul.louvel@bootlin.com>
+Cc: linux-kernel@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
+ linux-edac@vger.kernel.org, devicetree@vger.kernel.org,
+ "Thomas Petazzoni" <thomas.petazzoni@bootlin.com>,
+ "Miquel Raynal" <miquel.raynal@bootlin.com>,
+ "Herve Codina" <herve.codina@bootlin.com>,
+ "Wolfram Sang" <wsa+renesas@sang-engineering.com>,
+ "Borislav Petkov" <bp@alien8.de>, "Tony Luck" <tony.luck@intel.com>,
+ "Rob Herring" <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
+ "Conor Dooley" <conor+dt@kernel.org>, "Magnus Damm" <magnus.damm@gmail.com>
+Message-Id: <a0f80496-1d07-4e4a-b3a5-d850335fdb08@app.fastmail.com>
+In-Reply-To: <20261211-paul-v7-3-rc1-edac-v10-3-675d2252772a@bootlin.com>
 References: <20261211-paul-v7-3-rc1-edac-v10-0-675d2252772a@bootlin.com>
-In-Reply-To: <20261211-paul-v7-3-rc1-edac-v10-0-675d2252772a@bootlin.com>
-To: Borislav Petkov <bp@alien8.de>, Tony Luck <tony.luck@intel.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Geert Uytterhoeven <geert+renesas@glider.be>, 
- Magnus Damm <magnus.damm@gmail.com>
-Cc: linux-kernel@vger.kernel.org, linux-renesas-soc@vger.kernel.org, 
- linux-edac@vger.kernel.org, devicetree@vger.kernel.org, 
- Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
- Miquel Raynal <miquel.raynal@bootlin.com>, 
- Herve Codina <herve.codina@bootlin.com>, 
- "Paul Louvel (Schneider Electric)" <paul.louvel@bootlin.com>, 
- Wolfram Sang <wsa+renesas@sang-engineering.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796981931; l=1024;
- i=paul.louvel@bootlin.com; s=20260313; h=from:subject:message-id;
- bh=9SVHV+o8ynYqyNOtWMCOYJym55VEgN4GsfowviWy0uU=;
- b=kiDy+aaBcm+otFieI8dAaLdB5KzBwuKzhnlYI7/EjAY+KoxtNqsYqWtgqDznwzpNsLvJSQCk1
- 9uuZ+8NR/NpBa0TmXYFCpxKz3KsTkNPXu5HkSWbIHOmU5rPi7SZIo3f
-X-Developer-Key: i=paul.louvel@bootlin.com; a=ed25519;
- pk=eLW50NT18UAvUT5cAcYf88zNbBCZDLFXuptpyLVhVIU=
-X-Last-TLS-Session-Version: TLSv1.3
+ <20261211-paul-v7-3-rc1-edac-v10-3-675d2252772a@bootlin.com>
+Subject: Re: [PATCH v10 3/3] ARM: dts: renesas: r9a06g032: add EDAC node
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-Add EDAC node to the SoC base device tree file.
+On Fri, Dec 11, 2026, at 10:38, Paul Louvel wrote:
+> Add EDAC node to the SoC base device tree file.
+>
+> Reviewed-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
+> Signed-off-by: Paul Louvel (Schneider Electric) <paul.louvel@bootlin.com>
 
-Reviewed-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
-Signed-off-by: Paul Louvel (Schneider Electric) <paul.louvel@bootlin.com>
----
- arch/arm/boot/dts/renesas/r9a06g032.dtsi | 8 ++++++++
- 1 file changed, 8 insertions(+)
+Reviewed-by: Geert Uytterhoeven <geert+renesas@glider.be>
+i.e. will queue in renesas-devel pending acceptance of the bindings.
 
-diff --git a/arch/arm/boot/dts/renesas/r9a06g032.dtsi b/arch/arm/boot/dts/renesas/r9a06g032.dtsi
-index 5455dccfbdd0..225549f068dd 100644
---- a/arch/arm/boot/dts/renesas/r9a06g032.dtsi
-+++ b/arch/arm/boot/dts/renesas/r9a06g032.dtsi
-@@ -163,6 +163,14 @@ dmamux: dma-router@a0 {
- 			};
- 		};
- 
-+		memory-controller@4000d000 {
-+			compatible = "renesas,r9a06g032-ddr-edac", "cdns,ddr-edac";
-+			reg = <0x4000d000 0x1000>;
-+			interrupts = <GIC_SPI 76 IRQ_TYPE_LEVEL_HIGH>;
-+			clocks = <&sysctrl R9A06G032_CLK_DDRC>, <&sysctrl R9A06G032_HCLK_DDRC>;
-+			clock-names = "ddrc", "pclk";
-+		};
-+
- 		udc: usb@4001e000 {
- 			compatible = "renesas,r9a06g032-usbf", "renesas,rzn1-usbf";
- 			reg = <0x4001e000 0x2000>;
+Gr{oetje,eeting}s,
 
--- 
-2.56.1
+                                                Geert
 
+--
+Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
+
+In personal conversations with technical people, I call myself a hacker. But
+when I'm talking to journalists I just say "programmer" or something like that.
+                                                            -- Linus Torvalds
