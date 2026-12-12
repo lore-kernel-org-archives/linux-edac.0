@@ -1,83 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.15.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797049458;
-	b=XRboxR7X46eJ/3iFIz1+bZs+yIAizRYtJ/v773m2DxErE4NG4QhjX/NIf9/iU3zUM54R
-	 JEyEKvxDv4mHSImObSyLlDz7RvEXV5ApaS1QLuQV/U2vjAJM/ga8Itu13wF7ST7nOa1q4
-	 wH8l43mJdofDhTqhBg1amx92Tmz7o4WRd7v09yQag3TT6XxhZ/u4L7KPMjF/DghYjOPv8
-	 RtmBjbiYWIUpde/U35Ou3oXmSJOffPBWFNQhH+Obv3134GwM5u0T6mzSqh1iExshrGGG9
-	 ZFAB68PCTiUuFHJmwSscLyIRK5NNCmv334Z4lTFk0J5Y8MI8dldb9B3cpB7UkbZC7wA==
+	t=1797078758;
+	b=sz4diQufjM7qmDg8A/FaxEqGo0y9Wp4FoDa+uaGu+JrGTIVhtIMg4G+36ZOR9qz/CQ7G
+	 6xUVQWZ3sozTm/siP8tm0SXnJ3hxIsigXsnuNglM0NBB7at9hgUI6B21c/uydzXDXJj2h
+	 EN1ePTV/g8G3UsWsiOFN0AXxJKPZL0/8aFVh4ppl/zanO/MCO4CMA/yvdHgp93qkK8G+o
+	 wddKpmQlCyKm98/ugWDHqSUq/CNVBalUUkUk2mAKbBh4vUKK+Od+bmF+KLIHyW7xxQRtk
+	 Ub/JIkVPQKgaL38bT7nsqdFqofYWQVVTS5lyd9rGHXJeZU+fvY7wHIAS2PYb0MVoGWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797049458;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=so5L26jaUUtljAK6uFP/DF1DEa5mFJkMMs6gfjJw2ng=;
-	b=Y0yWBqjj2QtJL6CZl+56f8MsdwHh16b8wfYzCXKjxL2gDZdOW3Zp8fTuN2VQMmt+RmLd
-	 A/ubt0FySjMgIOByU7le0yEQM0DsS2X9kdd7Ppyev2F94XOlgxF3JHjRn4gSfxAbHrHGp
-	 jwKMqneQdxCW3Dkf9lCDk2nx0F8EzY0OoJVOPzzwrLBx4tv4iUQy4PWxXDlpMymJ521L3
-	 45CWinrE8bZyPL3xxNutgkujvfF8ItlhLBZlK1zux797ClqRl2OWYvHQhIgGfDpDMo+9P
-	 MWcvN99PSYGjia3rASTwC9PBKlLcYkoYXYKqE2d06Mh3MWTSt0jUSxz/hKjufSilDsQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797078758;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:To:
+	 Cc:References:Subject:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
+	bh=ppBLlQbVV5+TsNh8r8+7Pzjz3gE3bLltfs9ydBiN1fE=;
+	b=J+ogFFfQ1D4igK3SVN2sKcFhlDWHYi9DBtqvY05in9kbAPDPtn6QfenweN8sp6ahitPW
+	 POGNwjWy2f5Q9NRTYjLd9PMV0X4EjRqdr9ISZLZvkodTlKPKH0+bfbVh1IQ68IoeuK4DI
+	 KAKSz91YME1KvOFwqeWeXVp1teGIioeYEGDY+Gmkx7Xmz27bIOy6AEspV5PWrRkMJoh/t
+	 zG2BVfQpYT3ChGxAS4BYpfXkQXbHKisH6PTbbfzNx1orbA6fk5asc067N3ftjrdgMs72H
+	 uu9Qd8a+wpx0vKe2i+hM7/hsmotBDNkwW+PSYcid/g7McqFr7ybeia3ORCl+HV7AB+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=alien8.de;
-	spf=pass smtp.mailfrom=alien8.de;
-	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=KbHA6wrf;
-	arc=none smtp.remote-ip=65.109.113.108
-Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
+	dmarc=pass header.from=web.de;
+	spf=pass smtp.mailfrom=web.de;
+	dkim=pass header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=WEf2VdMw;
+	arc=none smtp.remote-ip=212.227.15.4
+Received: from mout.web.de (mout.web.de [212.227.15.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A6AB606A31A;
-	Sat, 12 Dec 2026 04:24:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A6AB606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F17F606A327
+	for <linux-edac@vger.kernel.org>; Sat, 12 Dec 2026 12:32:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F17F606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=web.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=web.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=KbHA6wrf
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 6194440E0225;
-	Sat, 12 Dec 2026 04:24:16 +0000 (UTC)
-X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
-Authentication-Results: mail.alien8.de (amavisd-new); dkim=pass (4096-bit key)
-	header.d=alien8.de
-Received: from mail.alien8.de ([127.0.0.1])
-	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
-	with ESMTP id I_CKRSeyeSzX; Sat, 12 Dec 2026 04:24:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
-	t=1797049452; bh=so5L26jaUUtljAK6uFP/DF1DEa5mFJkMMs6gfjJw2ng=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=KbHA6wrfZfi0mSaDEuo/PpjWwMveiEln3x+AXblqL7RCIvepoYNQsF73m9I+nqGF8
-	 yfCLAhtIDF/qOgyHatdxQh/rG0xEpDj4W6Rx60vdIey5CiiLoVRRC4Oq2EUhkUgi3O
-	 1V/xHE+nHdtEjW59K0Q1BgJn3kcoONeYkf8vmUKGktp3VPSeAQzFAfEjyPSi4FH9OT
-	 qpDxTDMezLl2M06qaU/cHOf5eFNk/XdXF30ojVKLz/elCXE0JPJpi3yDLNXMphaRU2
-	 TdGOABFeWiIjRoZhw7C0wTvfsri2uWJAn2RVdD6ZmsOwjhaAWL8iWk9gmCtcwZILYL
-	 owd+tIbA2P6JwKFMIPImqDFgIDb5CzgDlDFTCYVGTqoDS/3qjWF4pRiZG9kUlcH46t
-	 7Rj1Xp/n7AOyEiR8XlZNC21S4+nKWPoqUqcBBxPCPny50/pATo6XL32DfQ+Ch33ny6
-	 mdICNi3fHLhRlMILGnY56W3WXwSWffLYG2zF2H8WXp3TUsES1kNQbDwd6sJSDd9YmK
-	 dKxzaUDMJ1O3hVPwpVbXHHP0f3GdZpGq72+yk8NAt34I9YBr5Bj1F2cY5Vkiy1VyGC
-	 T07L7eUhGrzdnmhb89FXwdBVg+Wvc+yUKMJopTdhERAtK8UDi+5GT/MHedh0KvzBX6
-	 sZ8x+Hqvu+VUfXqlGb67Ilpg=
-Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::1b])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
-	(No client certificate requested)
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id DF88D40E00DC;
-	Sat, 12 Dec 2026 04:23:57 +0000 (UTC)
-Date: Fri, 11 Dec 2026 20:23:54 -0800
-From: Borislav Petkov <bp@alien8.de>
-To: Ryan Chen <ryan_chen@aspeedtech.com>
-Cc: Stefan Schaeckeler <sschaeck@cisco.com>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Joel Stanley <joel@jms.id.au>,
-	Andrew Jeffery <andrew@codeconstruct.com.au>,
-	Tony Luck <tony.luck@intel.com>,
-	Billy Tsai <billy_tsai@aspeedtech.com>, devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, linux-aspeed@lists.ozlabs.org,
-	linux-kernel@vger.kernel.org, linux-edac@vger.kernel.org
-Subject: Re: [PATCH v9 09/10] EDAC/aspeed: Add AST2700 support
-Message-ID: <20261212042354.GFaxzMWjErptOmzAZx@fat_crate.local>
-References: <20261211-edac-v9-0-c8fa9101bb42@aspeedtech.com>
- <20261211-edac-v9-9-c8fa9101bb42@aspeedtech.com>
- <20261211065151.GGaxudh9xevJw45GNX@fat_crate.local>
+	dkim=pass (2048-bit key) header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=WEf2VdMw
+DKIM2-Signature:  i=1; m=1; t=1797078755;
+ mf=PE1hcmt1cy5FbGZyaW5nQHdlYi5kZT4=;
+ rt=PGxpbnV4LWVkYWNAdmdlci5rZXJuZWwub3JnPg==;
+ d=web.de;
+ s=s29768273:rsa-sha256:Bz9237D9cmmki0Cb79VpGv7W57r5
+   TjZHkip02WMxSEwTUgdxW+n8htTq1LbvpC9Eqble1IFregWe8U2wQ7avwdn8IyveztdI0NpNxin
+   bVp/V9CylkIeIvn5ZufMtrlYYNXl068I9ns2HUPSUXbebFvDphignxcwMVbnsRfJlpR8GI6s0hK
+   MaGnfBhy2IfWGAzI3BDlq0uP89Q/dR3IXgOxdTpyERLIK3nwTDOidZ2VQ0s0bK+vLXqIxFabhRP
+   2iVDmoLZPHxmRoKOKSQVxy+EM5HT87qV8ojxNF4FWUzafdHlc5lXpvNJ12Na14X9Wwz6K+gKgSY
+   nr3y3eOi82xl1g==;
+Message-Instance:  m=1;
+ h=sha256:
+   l6noatm+WuqZwL9eC5y/vVAoh3gfywKxeD98wZmRc20=:
+   ppBLlQbVV5+TsNh8r8+7Pzjz3gE3bLltfs9ydBiN1fE=,
+  sha512:
+   JcSGadMdF5MflyPBHgTgwp4K4hL5ZNbTfSk1/qjv1/mG4IFfpNicTh2P6pdnmSrmo20VP5VdNzd1NzlL9KLjjw==:
+   zzThFQJ4ayIzwL5x2ji4PMoBW3gBtd4ZvbV/NrJb2JmMFK+HitH1EwBp+TFCX5P00haHL8JG3UoB7yO5RonHrA==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=web.de;
+	s=s29768273; t=1797078742; x=1797683542; i=markus.elfring@web.de;
+	bh=ppBLlQbVV5+TsNh8r8+7Pzjz3gE3bLltfs9ydBiN1fE=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:To:Cc:References:
+	 Subject:From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 cc:content-transfer-encoding:content-type:date:from:message-id:
+	 mime-version:reply-to:subject:to;
+	b=WEf2VdMwMwyh2M8SR8LCvvvpm9nNd1/7An9WLyBkernkNLs8p/IQWuLyq2yQN9M8
+	 SzrKwDuAARqxXo1KZ7mZTit0FxgEx900thc2fGT+6CNQydoKTz/3qtE6xcC69iQtO
+	 DKQJDtvsUyA5e121Q/t8OJik7tFtmHgKHsOcvA8BuR4whA3WhHKg/xE01QIT4gFMU
+	 VxLzpjOnTrFNetjxLpp7+BenPE3PVoIO0ErIsHGdyDdfH9KtaM+d2SSmAqRS3T0IB
+	 ULqqsQoI2OFIeESnPfyGxYGrmk9SNR8mNfFyFv2CZfe/qSC9y2jIa6M1blL8mcjCy
+	 L8RnXs4lrcvDNB0N1A==
+X-UI-Sender-Class: 814a7b36-bfc1-4dae-8640-3722d8ec6cd6
+Received: from client.hidden.invalid by smtp.web.de (mrweb005
+ [213.165.67.108]) with ESMTPSA (Nemesis) id 1MBjIG-1xhoKY2F8G-00C8JG; Sat, 12
+ Dec 2026 13:32:22 +0100
+Message-ID: <7daa3797-de7e-4d81-994c-bfff51881c64@web.de>
+Date: Sat, 12 Dec 2026 13:32:20 +0100
 X-Mailing-List: linux-edac@vger.kernel.org
 List-Id: <linux-edac.vger.kernel.org>
 List-Post: <mailto:linux-edac@vger.kernel.org>
@@ -87,50 +79,150 @@ List-Unsubscribe: <mailto:linux-edac+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-edac+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261211065151.GGaxudh9xevJw45GNX@fat_crate.local>
+User-Agent: Mozilla Thunderbird
+To: Paul Louvel <paul.louvel@bootlin.com>, linux-edac@vger.kernel.org,
+ linux-renesas-soc@vger.kernel.org, devicetree@vger.kernel.org,
+ Borislav Petkov <bp@alien8.de>, Conor Dooley <conor+dt@kernel.org>,
+ Geert Uytterhoeven <geert+renesas@glider.be>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Magnus Damm
+ <magnus.damm@gmail.com>, Rob Herring <robh@kernel.org>,
+ Tony Luck <tony.luck@intel.com>
+Cc: LKML <linux-kernel@vger.kernel.org>,
+ Herve Codina <herve.codina@bootlin.com>,
+ Miquel Raynal <miquel.raynal@bootlin.com>,
+ Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+ Wolfram Sang <wsa+renesas@sang-engineering.com>
+References: <20261211-paul-v7-3-rc1-edac-v10-2-675d2252772a@bootlin.com>
+Subject: Re: [PATCH v10 2/3] EDAC/cadence: Add Cadence DDR EDAC driver
+Content-Language: en-GB, de-DE
+From: Markus Elfring <Markus.Elfring@web.de>
+In-Reply-To: <20261211-paul-v7-3-rc1-edac-v10-2-675d2252772a@bootlin.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:uu6N3804a5A4OMyPFvUEiEYm0w2nQFLp3M2eLC0z6ZILp2SJRml
+ HqQr85O4Z7gwa5kz5pqaCnMk6PnY1BMvUs0sSySo+pddJ4iYbMrifZ6e15CESdK09HwhY0s
+ ekJFnWneeoitWYQfLoLrMwdybO/EpQ/F+GBW4/8w5RclpxYtsEQ47+kpVKFjp1bM85t7cL5
+ 3humkKjYxFofXqH0Nnf0g==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:JoXjt5lwO10=;eYPvCMkmpHSG1BKZnG/FpZZDmqp
+ y/+2K3RVBJnqVMCWcegUJm0+mzQHOx5fPdF970yBPgm5CIwNWqpnib5Y4bRu3jhSmV9BuMca2
+ 2oj1XWq8OFM8F5AmSUb+ofX/BN1ksenNpSEGLsofnyWAZM+QcrsSe5Vz72m4yvzbrF8Okh/q0
+ 0eG8/9wNwBZBAjk3XGVPNHWDrGq+uyL8bXxc54yvhiTxPrfiAwcRcodobB8HMZkqMvtddEnZ/
+ x9iU4v1VyCHoTG9K9Wk7I50FEvAhW6hxiATyAx8R/aREThazYNTcUV6C37QP0xiQnYEdh+UZA
+ tS3h7lPNl/rPrsSqEcfLzKeEx4FKwEY5gBDkJXxYOF0DZRq/TF0/92zX8qsyiLwJs4xRKAl9W
+ CtfZn6umst3FWF26mJqnE79c1e2Xo6Jv4bdoRtrkp430ppe9+qFOmxtxQNSFEI3gdB2uu7LSl
+ UiOsCoQEFu+yx8IZoQkEUHcGQ413Uco3HIj4nRLjzh9DcY/erZxWXBsEQ6wJ8EJs2csVlC9yd
+ 6yw20Y2ku0k17ZbiYv4ZlibV3DQihy2ewf296YYD062oY00PjioPQYHj4nwTWTQJ9087e+u/v
+ H2kDitTFl1rxLxAfZFhGRuMfGYLrFwuUH4jPD10YPvmEJ0t9JuDkqYvUus7iqFq/jPjTSGwfp
+ fujwxLdLCpeyOkQF7DYyZf50+gsgtyaoqlQ9CdvkfgsFfKwBDowpO8QwzI5wOc0al7KdBHpkP
+ D2vPbw7BkjAcHT4gi+TQZOY3njbvogIut4mddS78XQ8VvMHPyaobJLfE4sgG7FK0bwV3YBjGo
+ b5H0HOFnGfqD5oraIE+8sE8kv72cFVhhyfVEFeVQU6p83CrzQrjsuU4P1Ut5gvEu7ng1BCqNu
+ Cdgg/EQX8lqV4WOaRmq7pudk4oy83cXgijq07GPnpJQhaHNojHep9A884P2vsyYaB6BYK4o/n
+ 4jEHhLRUy6uLkKDfxq/xRWbSjDExC+NGe0Kff69bGIa3WXTfda3+NOeFbcbY1EmIKjDgYl7oe
+ i0aoxKYofvsAq+yL/Rb7hdQDefoLUu1a5c2d9lzsxZZKl0kSkZE4sONAPq9FiolcS5RRccLw+
+ ta247OLcvKArYiflxLNerA8+cnvPbeyq7hkpXB7LHGLWBRM4DRELv7Kj62QUeQitmQ4zBkyyN
+ Ap/IQTnYnE1NATS0PnZcKQbCZd34ZHMT4cTO1D5TamM01bGlaq/siVlWSExmffWNI5Pm08Cug
+ 4mMV+ta3FBgDwvuLHgL1K0mocpZYMB4OkFLJGvJW/G8UcL8SFOBxSQzAjkmwp/qzsboMiH//j
+ DHUunTRg4E58eJLrvHI0GYFWrfBYkDE8mXsWGZMm69Z8bPTmbGcS04t3Y84kv8bneZwnaRuDr
+ eTPkVcZWUD8++Se45a03gYmZDGlXOSfGQJDgKvWebRP+Wm5ZzPsxE4JKNyV0/tJS6pisNaerY
+ QNDe9dllHOLEaEVB99xTE4fmcrp+zp+x1tqTUJK7FfBEtTU2rZwbLnrmBLiP4Ahk1BI2SKwPR
+ nZDXmINHtjiu8Nydk35gfipblp45loesi7aHBWW3NGwaKE6mvToPf5jl/8OlHbM8qATbCsYvR
+ InuXTXX38x0VuXVbNyEwArXoR3wFUPUxsPX67fFrR8X8sbKmQw5l5t6Azl0i4iBaVs8WbW6wT
+ wsJIJ7R4ur1HXwmcAh0A6tykOKRsML686jQ6kvzSg9M4CIs5tZkOC8cQ6cNeozpAMhrVMvk20
+ MP8ejYE1EfKSw/5SdMpIVJ9xxzXGb0hmXx3GLiY5Tmg95GtKl5vEtonf1ifp/YHbZxbm0npwt
+ q95wFLkOlfvISuZHzkHqDVOGB7RxxqJlIl84CBZx9zPhlNJsPTwRbDbSWyoPhAOdBd387uDTJ
+ eGYu75sz+kkC8BM0syNGZnWXyvAuwzYl5dHeBBhgzVs1DiUVh8Pzwq2sS6bq2b0WhRmTa5rp6
+ EmLdRHiobc/sXD9FAZolSn8Xj/U4ePoihFryx4LROLVQhJpvCfrd37/7tErd2TzMs0jgY7dON
+ oWqSWAeLTTHadpQi/iHl7Bymz3B2UtT15Okt4Kz4d3z3qj3iljT8k/n1hzOEairmemo5l42+f
+ 9lo3HQBGuy9WhLiNKj9WS0qQzDGsAs0jhqgORubf3tP26qZACF7qxGvVyFZChoLfZPBWF7mBv
+ QjvHbsCToVISAPFfNnWTjqVT8U/QYMVcRrUEmBYIONI6R11ipiZ+ncD0DoWAHGfdd1I1NIekv
+ oesyGwByjfv9fZXxIgHb32MhTDK4wFWQaJvd4bVXOBBiC7QafAnt3MuAYoy2/noT/jiS9ry2a
+ Eld8CUSlkprYKmd0qKH/UANChLwyYRL0ojYohRIsREydZaUePna7MX1XEEYjor2wL3evzQto6
+ foTOgNAHJgzn94XJNQtPHObWL9SiJjKfQ8X68hTEVU6C7BBj5q6xzfG+0yarBr0b+v0f14cMn
+ lSOq6vYT5ozQXHp0+8V6XEi/ElA4h5aMSwsF1a6yOLmMICsls675y3Iu7DUCA4ZqHAeXOW3n8
+ H5iZgTYqQp39rIbZcDP06YYOlotRpOiKPAjoX2kSyiKUQwlRenqHW+hs4cVN0ZKix2M2bEJBg
+ 6l8Y6icYzj+b3QKO4YJCQa/5AhZLgEg2hRvX8mMWFHruUhABL0lmuLKi7RcaRBM2eu00LoxmK
+ LxAXxM2fQhNRYXcY2GXxsD5vTgn6veAHyKhIgY/F+lqeKN04H7g/+SjR8vhzL7Fz87Lutcgo9
+ kZbg7yssOGuCOqWXkAV4Q4FLS87+LiADLP5wUoNgMXmce/XGlVYu8fol+oH4erBtfwL7eujI3
+ b6H1QK0wSfrhfgN0yW0w9qc6xQOXX6XzUPRLSVWGVPN7IUnHWW7XdjlXVL6wrJRB7UfMd0r0n
+ ITOWF2aTLth+w3pQO19u3mLBkDJ0kOFLIYP5qeINkvdq7aITAly79mgDsb4pCXIyLo1ne63am
+ Q2H2IhH1gDR0BPDSi1Bqw6/LV7EUbUfwKmNQLs0jpJ3RmUeKvSAyUN5MCT+Ic1QvENaBBvTFv
+ SefOjr87FOWgnshaWm88SmCtJsyOabDB2FgF4Axuv1QXp8DWpczxyYr0kqcG/GeTWBIpcP5P6
+ 24qHOPm6hfK3yy57wArmYfldG8jDKt83PSK8iSnamb+9rdOY86moi61OrAcJYOXtDpv5VQJGh
+ KgWCtc3H2dgs4dEkN85emlK7D8yaJ9/D5tZl+PHEYL1G3oNQ6TWIgUA8jVzCOwghyGGChXqdk
+ pl34nnqzX83H8d0woe5MzBrWmBFcnMUVHdIWnSv+3ku/e4h5ryXI66dU5ZxHG97wvHmFwy4uf
+ Nm/NbIZw2xSAhSULKcXwwn8G+WE7+n59v8ANC7u/zqH+dlaOA4ejhiZieSzP6YXzTo8z7nVXz
+ uGiGu0JSMezme1aNVsUrYZybVPWYjzNVxf2TtOZ1bHObB+aKeW/s0bIz4VJYWv2tngSNP3i1w
+ eDoX0IDuQulcE6/rDdwOfgkPfTvP3QVpexNmpAAYbUeEtrfOXojXbVOr6cwFe2Iab3F3XNI6c
+ EonNe5qOqgcQ/t7F84WRO/hxt6uhtfkif8lR87nA86pYfy6aTVAz2RGBvAtc+neCqer+umHaZ
+ yra3s4cO5+WpjDJ/blyEhFiMS9zt7EdN56WweQyYBrIJynM8DnJDvW32fBxVAE5C3ceYUe6ck
+ +U3Xthon96a2qIE3vFpa5dR4IBbRdMowklMjQXIjhKumT/433k0FAHlNN4BPm31J4IPk+AKO9
+ vie5TjntYlD/8TCqz0LdAwPI6uRF6wnJB1j5mbs00Be7GTW/LNP10cYG729HvncDIfb3O0Fed
+ KEFG+PZnehcugX86Pv9t+AVse4Ck6jk5LO526g/zhbGZxgH/aO8JNayJwBFIoNVkXKpTc1MML
+ huBVOBgjqOVmTtwCq/XNBZACy4lnREyYF7siURsTOHRzEEMzU3Jc0yM7DIfLiYAKknHqloAuj
+ whVGQ72dsipSua9/Q/nHWt7LkVHCYCQh/5p/5x9FvGAOShdRAPMbQLlNMxBUGLP9wWI0DHKIH
+ KM9KQwS8S5MP+8m/RXaYFsqVr06Wan0+JFD5FgA5XyKIg4mheFKzdu1WbcBJ8h0r7DKLbflR9
+ WpWfNbngJZqukkmm8jh0mzIMAp1mXmikvamt3Gzie5RpiB/18Q4TIYdYm7qdwv7dRz6UqVLoR
+ 0c8ti2zPI5SyHof/CA1ZxUBvSh6wKG3ksdP4P5nu2D0CegdSkZ5WBaWpVMECyeAWCfbyg9jPo
+ +b5pHwCC1zfPw1Z5vqZP7cyPkL+AzETXyBRqX+78gOmrUqR+k1mHCVeX/RB4J5t7/ueDsyNmf
+ fMZhTiE02CMSB6PSWxmVx+xryg6yRbFOPOUGt9VgqCwCBhXh+jxANBzNpG6s0gnauseK0MX/L
+ ywVgoiLB7jednU/ML/pdnf8tA9Zymj9Fq3wWjG5BaeU2UCZzTg26ZBf5z0XRfwvA3VWQDh3Qy
+ GA3WmKn/JN918/IfYoTKrXsBi9TiIKcZM95+Sns8JLe1+CJr0lfk7BxpAfR++47+e98wBWXFj
+ XwrN4l3jCNoVb7pFC+NibNcbJnjhhGRyR9UUWGOPP2wHz0CKQOKvMAKVDKYdW6yYf/Or0GOtZ
+ mQXsnbQS63ITXiDRbTt5F3F7tvhsKkIv6YoMjwVdmt/IGXv5BPsZtXXu7zC9SnxOJWyqX1eVj
+ doX+6MBZjt/gxEitutIX/FbKKVmv7gylO7tunDLWxrKJ0vLw+qBHHoCh8WLGTd9xKBok7DrV+
+ +MhI8i9dNqohb8fMTQGjwR3mnA+5nF/nbNUYVMTP+na8ZT/d1khi7Zc4/50mNwSxn7U+eue/Z
+ IuQJ1Yjpuc/fzgShB9oNi0uBqXOYImJ0J5NRq41yMKaawCI8VsEim45Pnz1rmTywbPq8z50uS
+ y4u45ViObhpPRHGE7rn8v1bB54bhM6W3R93IBWRRLpobWAj/lsAmvMbHuDcIXT4iPhtuLAdKw
+ fojpRWIQc3Vq6vMKQtkIdM6OxMaiCEKE2qyczYPTuASdCoBPD9RHEr86dcl+tYx6Sm+1IUH+M
+ yNYlZRILMPney5FKN5iayD/HKl65NtongPhO8dq1jGeDuUSHi826b6aWpZVVFzHnIys2U7BQm
+ vNx2BwIz6g//Tc6CyqpB61G2kJOe8kRh3CNc1kgWRxVCyzikHuxNPzfJqNRjK6cETWxIDqRsO
+ v29borMTICvYWNHqzQfAO6A1JxvfP7cSxZrEfIrK+fjkItb9StSZjVu0bbM4XlFLsfE+2YGcT
+ CJdUkzvtNlFqIJuo8mRevGJVopUdetLFjOGHYpLdc0NIKD+jFrfpm4KI5xufyMvYKSC0fN6VG
+ jiFljbOZPA7y/FPUK7zFlU39uL2sTXB2AIi/+8bCSU6fB/q/UXS2bFA1KpxNXUok2cwvUk0cb
+ ReV3xkLwYrRm/jFrVkCRbMFdIqxyN0iDHXCg8c1MPg5XJU3O/uHoryROhnbvEKBMejWf8YDhY
+ 1FW+OkgtZHGxZvh3VCH1AmROZYLu/dqcoQvr2D/ACeDxzYfa2CO8cBhBXywrrbpIfksm5zKey
+ BdrMobgmxTEKRlK8ddvx6xnh5JbUu2cw6QHV44DCjxcYAS++5uaBYeZK+L7Hn2p1pjjEkrXKr
+ ZPhXwWUS/M1ysn51wDMQUOv0lDRXZd0FCJzKlvGF/FInNgZOg+oQPWONAQ/+H2KT5QC8lXItR
+ AgX4AgbfE+wNZwsnHIZCUDRrZcYqJQw+G0A0c/Faa5kmZi77laFKpdl/j8FgZ2FOoiWTShk6C
+ TxweOJgLBDFy+PCI+jHqHn6S1U8egAfKZSqWLhO/Gy0AOwqqXJ6EgRVO7urYGimoNbk7fgXBI
+ um0vD6Xqbi8BtDH13ypyFEIvhLWF2nVN2wax3MnumaeCXV57zg9nqkqjNhLncfLcFz3EnsU8b
+ bgf7tZ24DKFgKyf5brhr0uCIrMIawF0lI0fbpugxnKg3U46L2nsgtwaONvfMRjW/tkULpdFeP
+ XGqP7QcBI1A4PKqgzEu3CLjVWciohofl0dJqK2tEQU0rTl/ATU0gD6rRKURax6xbA3J5JNExE
+ rdO+hx2sP0uTteQzgf1gumPRJMmWYcg5SuGLQuFV68qA27xuBgCyIGbgsPs0drezOSxZQvyts
+ ImNqUJJ9CDKLWC7c/q28H17kqwUAEYOl28f5Tohkq6l7yCvWR7rlFUlAYj76PdxMuRLE1aGE9
+ lH4A764z6stm3rejn6meJa4mO3mU1ql6Kc0rH0jPSTKhK9NVeufveI7ETvPDtGTrbNbMAPbtG
+ kFL7BNGdZAVtFo9BfLOBcqmXbGPCkWwAW44vM+5w7Vk01QCEK8KYPNUX4tpQrKl+lgQcAtNg1
+ 2hY3wvzKcvBP5qh02QuWJfszSZD3uOEIFV3SRdb17MzI/omqnlEkz/5tlsE77E844/RogX1G8
+ z/sHjPBgMZINSKjPPT1LaEZ0i3dWUQwNlQKuoKjxrGi8H4Le1teftbJqWHVf9/PJv9PzFMzRQ
+ 6oE4uAsZoyNW5fh0GrqW6Ov4z6qXnT+mEF0moOzTEEsKGbrGXyXQjmDnyEKlWG2wiUw51CLbe
+ O555aZ0d/W3YCGUsWI1EnjMPSZO4TWx3H+X3hhtC2ICQWTj/OFedSScPNdkATsprkRihMUX7b
+ McfajESJ7yJJkR5AKrN3QnI1M9XhcSbdwxQqPKGYCq3KQS9DZHH51W/LzStmvW2dyRbSivL5g
+ 08zit0WDEKJjJRl7ZshH8o69+nlnevJzsU8vEjbeUzdMn9LKqm02oBOsb/Nhqb9DmCTgrDQb0
+ z9FmCwReTy1VlCqMa/jGsIxk31IQk3FDdVjcjlvJg0OVik7xM5zMaNFdarVlPT3oji5wG+3NR
+ fTjtkyhEjDJAjSsJSqGOOj27Q3Cm4gxK0E93uIam7rSKkyGB4r5TprBjxJ/PAOvz4KzBMV4A3
+ nBXH9x8t6B2BS3ryXYbNXebcxtAqAHbPqg3uM0XXqT+/K40ryVnrnjdmB8kg9DVN5U3O8DMrX
+ SF17FyTief912yukiUJmR+BEBCDYmfRaBYgw7eW8NykVIUVIrpkb7GfHxtDgfhDGSeA46RkUz
+ tKmLBw8ph0MInmjhTEMacSJ5+DZIzhHXIIpI+BpOBUBsmbYmClZZ6HtNyTZE98cCVYLp6XI86
+ RvqK0jS2muXgpnobrp7qSQJz6KQosjRYLJmKnoLAwtDmvB5pTYmHFOjJsi7SMmi+F+GYZXRhs
+ kUTqwQTh36/phEKCRJnAFOEbg6Bg4AVPf
 
-On Thu, Dec 10, 2026 at 10:51:51PM -0800, Borislav Petkov wrote:
-> On Fri, Dec 11, 2026 at 11:06:21AM +0800, Ryan Chen wrote:
-> > Add support for the memory controller in the Aspeed AST2700.
-> > 
-> > Unmask only the ECC interrupts and mask everything else, rather than
-> > trust whatever mask was left set, since the driver doesn't handle the
-> > other events on that line.
-> > 
-> > Signed-off-by: Ryan Chen <ryan_chen@aspeedtech.com>
-> > ---
-> > Changes in v9:
-> > - Report errors through count_errors() and mark the AST2700 as having a
-> >   single address register.
-> > - Also clear the interrupt of every error whose counter is non-zero, so
-> >   that an error counted after the status was read isn't reported twice,
-> >   as reported by Sashiko.
-> > - Retest and update the log below.
-> > 
-> > Tested on an AST2700 by injecting a correctable error with the memory
-> > controller's error injection; the failure address is above 4 GiB:
-> > 
-> >   # mw 12c00000 1688a8a8; mw 12c00080 31
-> >   EDAC MC0: 1 CE on mc#0csrow#0channel#0 (csrow:0 channel:0 page:0x406043 offset:0x510 grain:16 syndrome:0x0)
-> > 
-> > Each injected error raised one interrupt and was reported once, and
-> > the interrupt status and error counters read back as zero afterwards.
-> > ---
-> >  drivers/edac/aspeed_edac.c | 76 ++++++++++++++++++++++++++++++++++++++++++++++
-> >  1 file changed, 76 insertions(+)
-> 
-> Sashiko has a question here:
-> 
-> https://sashiko.dev/#/message/sashiko-outbox-262515%40kernel.org
+=E2=80=A6
+> +++ b/drivers/edac/cadence_edac.c
+> @@ -0,0 +1,380 @@
+=E2=80=A6
+> +module_platform_driver(mc_edac_driver);
+> +
+> +MODULE_LICENSE("GPL");
+> +MODULE_AUTHOR("Renesas Electronics Europe Ltd.");
 
-In any case, all but this one enabling AST2700, queued.
+Would any other categorisation be more appropriate for such information?
+Will any refinements become more helpful accordingly?
 
-Thx.
 
--- 
-Regards/Gruss,
-    Boris.
+> +MODULE_AUTHOR("Paul Louvel <paul.louvel@bootlin.com>");
+> +MODULE_DESCRIPTION("EDAC driver for Cadence DDR controller");
 
-https://people.kernel.org/tglx/notes-about-netiquette
+
+Regards,
+Markus
