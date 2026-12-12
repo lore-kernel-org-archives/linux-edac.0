@@ -1,75 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.15.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797078758;
-	b=sz4diQufjM7qmDg8A/FaxEqGo0y9Wp4FoDa+uaGu+JrGTIVhtIMg4G+36ZOR9qz/CQ7G
-	 6xUVQWZ3sozTm/siP8tm0SXnJ3hxIsigXsnuNglM0NBB7at9hgUI6B21c/uydzXDXJj2h
-	 EN1ePTV/g8G3UsWsiOFN0AXxJKPZL0/8aFVh4ppl/zanO/MCO4CMA/yvdHgp93qkK8G+o
-	 wddKpmQlCyKm98/ugWDHqSUq/CNVBalUUkUk2mAKbBh4vUKK+Od+bmF+KLIHyW7xxQRtk
-	 Ub/JIkVPQKgaL38bT7nsqdFqofYWQVVTS5lyd9rGHXJeZU+fvY7wHIAS2PYb0MVoGWQ==
+	t=1797079588;
+	b=lGoSQAy6ONRqH5IjLxBwLe5lbgvkTbvGVfzCqA4jsgSvaRl/6ytqx53ydIYVpJ92ipdf
+	 mYNwBGb8x3xlX8Kb2X33W7GXFiKyxgtDvn06mBwpZ/yZ50JJQwMqL+11sQLh1bGiu5uG1
+	 QyC7pAyJFIATgvjmCZIi8HBmeXx+wQUHLWILOqmip16HVjzFsBVkaRvYe4cJf532eIFvL
+	 +8DfkeQH+85Taqj9zKmybViZUUBnbe86SJ5IXfBODAUHUeveWc1R8b5Z9tCvJUHyiZigO
+	 StNMeW8p4XhL0Pb9FnyHE5PrnRbeRqlZ4iaefHYk+1kiO3L96ATJWRRUcJwD4ZYF6NQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797078758;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:To:
-	 Cc:References:Subject:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
-	bh=ppBLlQbVV5+TsNh8r8+7Pzjz3gE3bLltfs9ydBiN1fE=;
-	b=J+ogFFfQ1D4igK3SVN2sKcFhlDWHYi9DBtqvY05in9kbAPDPtn6QfenweN8sp6ahitPW
-	 POGNwjWy2f5Q9NRTYjLd9PMV0X4EjRqdr9ISZLZvkodTlKPKH0+bfbVh1IQ68IoeuK4DI
-	 KAKSz91YME1KvOFwqeWeXVp1teGIioeYEGDY+Gmkx7Xmz27bIOy6AEspV5PWrRkMJoh/t
-	 zG2BVfQpYT3ChGxAS4BYpfXkQXbHKisH6PTbbfzNx1orbA6fk5asc067N3ftjrdgMs72H
-	 uu9Qd8a+wpx0vKe2i+hM7/hsmotBDNkwW+PSYcid/g7McqFr7ybeia3ORCl+HV7AB+g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797079588;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:X-Developer-Signature:
+	 X-Developer-Key:Content-Transfer-Encoding;
+	bh=bYvROxE/a6XqO+pCE7zBRjgAdzRPCIMudT1bsLurEUA=;
+	b=JveNXiaf0S241KtWdeSHbUYyczJ5RYIUKvkozjuT5V2YACHNSTBcrhAyqp5DDjI10i/I
+	 VL4yLb1dHdWKTsxd/TJSBJ9aKGafn0D+oXJy2r4kLhJwkaGIMJiGswavpiSTlJjG1EQF6
+	 J5GFHbpnYQpmV8as0YdTZ13Q21+v8RL1UMFGn9EQdJW+ms+j9ymps6XSeD+OaruMinPL7
+	 6lzvu5HXnArV0ENcNewFWuurXgS62J3QXkFQV3zyB0vgM6SeDPCpyIUz2lJIzwQqKEg5E
+	 l61bHMkzMd+TThfujMrhcOkYKqt8MJekUdUEsQRfowJpo891homQG+/wYUpgl34qaMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=web.de;
-	spf=pass smtp.mailfrom=web.de;
-	dkim=pass header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=WEf2VdMw;
-	arc=none smtp.remote-ip=212.227.15.4
-Received: from mout.web.de (mout.web.de [212.227.15.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F17F606A327
-	for <linux-edac@vger.kernel.org>; Sat, 12 Dec 2026 12:32:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F17F606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=web.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=web.de
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=o0ob0Ex6;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 98B16606A325;
+	Sat, 12 Dec 2026 12:46:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98B16606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=WEf2VdMw
-DKIM2-Signature:  i=1; m=1; t=1797078755;
- mf=PE1hcmt1cy5FbGZyaW5nQHdlYi5kZT4=;
- rt=PGxpbnV4LWVkYWNAdmdlci5rZXJuZWwub3JnPg==;
- d=web.de;
- s=s29768273:rsa-sha256:Bz9237D9cmmki0Cb79VpGv7W57r5
-   TjZHkip02WMxSEwTUgdxW+n8htTq1LbvpC9Eqble1IFregWe8U2wQ7avwdn8IyveztdI0NpNxin
-   bVp/V9CylkIeIvn5ZufMtrlYYNXl068I9ns2HUPSUXbebFvDphignxcwMVbnsRfJlpR8GI6s0hK
-   MaGnfBhy2IfWGAzI3BDlq0uP89Q/dR3IXgOxdTpyERLIK3nwTDOidZ2VQ0s0bK+vLXqIxFabhRP
-   2iVDmoLZPHxmRoKOKSQVxy+EM5HT87qV8ojxNF4FWUzafdHlc5lXpvNJ12Na14X9Wwz6K+gKgSY
-   nr3y3eOi82xl1g==;
-Message-Instance:  m=1;
- h=sha256:
-   l6noatm+WuqZwL9eC5y/vVAoh3gfywKxeD98wZmRc20=:
-   ppBLlQbVV5+TsNh8r8+7Pzjz3gE3bLltfs9ydBiN1fE=,
-  sha512:
-   JcSGadMdF5MflyPBHgTgwp4K4hL5ZNbTfSk1/qjv1/mG4IFfpNicTh2P6pdnmSrmo20VP5VdNzd1NzlL9KLjjw==:
-   zzThFQJ4ayIzwL5x2ji4PMoBW3gBtd4ZvbV/NrJb2JmMFK+HitH1EwBp+TFCX5P00haHL8JG3UoB7yO5RonHrA==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=web.de;
-	s=s29768273; t=1797078742; x=1797683542; i=markus.elfring@web.de;
-	bh=ppBLlQbVV5+TsNh8r8+7Pzjz3gE3bLltfs9ydBiN1fE=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:To:Cc:References:
-	 Subject:From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 cc:content-transfer-encoding:content-type:date:from:message-id:
-	 mime-version:reply-to:subject:to;
-	b=WEf2VdMwMwyh2M8SR8LCvvvpm9nNd1/7An9WLyBkernkNLs8p/IQWuLyq2yQN9M8
-	 SzrKwDuAARqxXo1KZ7mZTit0FxgEx900thc2fGT+6CNQydoKTz/3qtE6xcC69iQtO
-	 DKQJDtvsUyA5e121Q/t8OJik7tFtmHgKHsOcvA8BuR4whA3WhHKg/xE01QIT4gFMU
-	 VxLzpjOnTrFNetjxLpp7+BenPE3PVoIO0ErIsHGdyDdfH9KtaM+d2SSmAqRS3T0IB
-	 ULqqsQoI2OFIeESnPfyGxYGrmk9SNR8mNfFyFv2CZfe/qSC9y2jIa6M1blL8mcjCy
-	 L8RnXs4lrcvDNB0N1A==
-X-UI-Sender-Class: 814a7b36-bfc1-4dae-8640-3722d8ec6cd6
-Received: from client.hidden.invalid by smtp.web.de (mrweb005
- [213.165.67.108]) with ESMTPSA (Nemesis) id 1MBjIG-1xhoKY2F8G-00C8JG; Sat, 12
- Dec 2026 13:32:22 +0100
-Message-ID: <7daa3797-de7e-4d81-994c-bfff51881c64@web.de>
-Date: Sat, 12 Dec 2026 13:32:20 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=o0ob0Ex6
+Received: by linux.microsoft.com (Postfix, from userid 1127)
+	id 780CE20B7167; Sat, 12 Dec 2026 04:46:22 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 780CE20B7167
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1797079582;
+	bh=bYvROxE/a6XqO+pCE7zBRjgAdzRPCIMudT1bsLurEUA=;
+	h=From:To:Cc:Subject:Date:From;
+	b=o0ob0Ex6VxFvIiLsDtOtfxpR35gowpH5U8QBknL7pUanKCz2RdCra1v3dWMFlzwh0
+	 nvW+vT24KQzs6MI6FosFQpxjKoIRTYqeRdw1X0Q945EnNovQAupAVg+mdkPgOOi0MJ
+	 6YKnii6mCv5rImdwzf5mNBzud4IVz9waMAD/+5EM=
+From: Saurabh Sengar <ssengar@linux.microsoft.com>
+To: Thomas Gleixner <tglx@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>
+Cc: Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	x86@kernel.org,
+	"H . Peter Anvin" <hpa@zytor.com>,
+	Tony Luck <tony.luck@intel.com>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J . Wysocki" <rafael@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Johan Hovold <johan@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>,
+	Dexuan Cui <decui@microsoft.com>,
+	linux-kernel@vger.kernel.org,
+	linux-pci@vger.kernel.org,
+	linux-edac@vger.kernel.org,
+	driver-core@lists.linux.dev,
+	linux-doc@vger.kernel.org,
+	linux-hyperv@vger.kernel.org,
+	ssengar@microsoft.com,
+	srivatsa@csail.mit.edu,
+	jloeser@linux.microsoft.com,
+	dwmw2@infradead.org,
+	epetron@amazon.de,
+	will@kernel.org,
+	tatashin@kernel.org,
+	Saurabh Sengar <ssengar@linux.microsoft.com>
+Subject: [RFC PATCH 0/7] cpu/hotplug: Run ONLINE startup callbacks in parallel
+Date: Sat, 12 Dec 2026 04:46:08 -0800
+Message-ID: <20261212124607.1623011-9-ssengar@linux.microsoft.com>
+X-Mailer: git-send-email 2.43.7
 X-Mailing-List: linux-edac@vger.kernel.org
 List-Id: <linux-edac.vger.kernel.org>
 List-Post: <mailto:linux-edac@vger.kernel.org>
@@ -79,150 +87,148 @@ List-Unsubscribe: <mailto:linux-edac+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-edac+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-To: Paul Louvel <paul.louvel@bootlin.com>, linux-edac@vger.kernel.org,
- linux-renesas-soc@vger.kernel.org, devicetree@vger.kernel.org,
- Borislav Petkov <bp@alien8.de>, Conor Dooley <conor+dt@kernel.org>,
- Geert Uytterhoeven <geert+renesas@glider.be>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Magnus Damm
- <magnus.damm@gmail.com>, Rob Herring <robh@kernel.org>,
- Tony Luck <tony.luck@intel.com>
-Cc: LKML <linux-kernel@vger.kernel.org>,
- Herve Codina <herve.codina@bootlin.com>,
- Miquel Raynal <miquel.raynal@bootlin.com>,
- Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
- Wolfram Sang <wsa+renesas@sang-engineering.com>
-References: <20261211-paul-v7-3-rc1-edac-v10-2-675d2252772a@bootlin.com>
-Subject: Re: [PATCH v10 2/3] EDAC/cadence: Add Cadence DDR EDAC driver
-Content-Language: en-GB, de-DE
-From: Markus Elfring <Markus.Elfring@web.de>
-In-Reply-To: <20261211-paul-v7-3-rc1-edac-v10-2-675d2252772a@bootlin.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:uu6N3804a5A4OMyPFvUEiEYm0w2nQFLp3M2eLC0z6ZILp2SJRml
- HqQr85O4Z7gwa5kz5pqaCnMk6PnY1BMvUs0sSySo+pddJ4iYbMrifZ6e15CESdK09HwhY0s
- ekJFnWneeoitWYQfLoLrMwdybO/EpQ/F+GBW4/8w5RclpxYtsEQ47+kpVKFjp1bM85t7cL5
- 3humkKjYxFofXqH0Nnf0g==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:JoXjt5lwO10=;eYPvCMkmpHSG1BKZnG/FpZZDmqp
- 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
- kUTqwQTh36/phEKCRJnAFOEbg6Bg4AVPf
+X-Developer-Signature: v=1; a=openpgp-sha256; l=7234; h=from:subject; bh=3K28tS1M85MedYMp80xeLumYASqhY1Nn3vr/c3C24zw=; b=owGbwMvMwCEWLbPt5a+0zmWMp9WSGLJlnQRMPCeFMRf9Smk04frWNOsiryCr988LHW/fbzVOvKPb 6eDfUcrCIMbBICumyNK3MutMR+3/4qBTszxh5rAygQxh4OIUgIlMPMDwv+jef94El1ibHzm/Jk4pDv bc8SdC75iTcvrFo2wHixlj9Rj+2VVdcbmpmJ3ENW/6/sOyMyZHqqmzcMh/m/GL/dqnEzIbmQA=
+X-Developer-Key: i=ssengar@linux.microsoft.com; a=openpgp; fpr=3F2932AC0DF7420672238910E09B0C5566708427
+Content-Transfer-Encoding: 8bit
 
-=E2=80=A6
-> +++ b/drivers/edac/cadence_edac.c
-> @@ -0,0 +1,380 @@
-=E2=80=A6
-> +module_platform_driver(mc_edac_driver);
-> +
-> +MODULE_LICENSE("GPL");
-> +MODULE_AUTHOR("Renesas Electronics Europe Ltd.");
+When a state in the ONLINE section is set up with cpuhp_setup_state()
+after SMP bringup, e.g. from an initcall, the startup callback is
+invoked for one online CPU after the other, each time in the target
+CPU's hotplug thread. On systems with hundreds of CPUs this can add up
+to hundreds of milliseconds at boot, even though the invocations for
+different CPUs are often independent of each other.
 
-Would any other categorisation be more appropriate for such information?
-Will any refinements become more helpful accordingly?
+Drivers can avoid this on their own, and the Hyper-V VMBus driver does
+so today: it runs hv_synic_init() on all online CPUs at once with its
+own per-CPU work items, and then registers the hotplug state with
+cpuhp_setup_state_nocalls_cpuslocked(). Doing this in the CPU hotplug
+core instead has a few advantages. The callback runs in the hotplug
+thread of the target CPU, the same as when a CPU comes online later,
+rather than in a kworker. The number of CPUs running it at the same
+time can be limited where that helps. And the error handling is done
+in one place rather than in each driver.
 
+Patch 1 adds cpuhp_setup_state_parallel(). While setting up the state,
+it starts the startup callback in the hotplug threads of all online
+CPUs that have reached the state, which are the CPUs cpuhp_setup_state()
+would invoke it on, without waiting for each CPU in turn. A max_active
+argument limits how many CPUs run the callback at the same time. If
+the callback fails on a CPU, no more CPUs are started once the failure
+is seen, the callbacks that are still running are waited for, the
+teardown callback is invoked on the CPUs where the startup callback
+succeeded, and the error from the lowest numbered CPU that failed is
+returned. CPU hotplug operations and state removal are not changed.
 
-> +MODULE_AUTHOR("Paul Louvel <paul.louvel@bootlin.com>");
-> +MODULE_DESCRIPTION("EDAC driver for Cadence DDR controller");
+Patches 3 and 6 limit the concurrency to four CPUs. In a test module
+that created a similar sysfs layout for 640 CPUs, four threads were
+about 1.7 to 1.9 times faster than one, eight were no faster than four,
+and 32 were about as slow as one. Most of the extra time was spent
+waiting for kernfs_rwsem. Four is meant as a conservative limit rather
+than a tuned one, and I'm happy to change it if there is a better way
+to choose it. Patches 2, 4 and 7 don't set a limit, as their callbacks
+create at most one sysfs file per CPU.
+
+Patch 5 makes sure that the AMD L3 attribute group of the cache devices
+no longer changes once it is handed out, which patch 6 relies on.
+
+Patch 7 converts the VMBus driver to the new function. This replaces
+the open-coded version and avoids leaving the SynIC enabled when
+registering the hotplug state fails, but doesn't change the boot time.
+
+Results on a 640 vCPU Hyper-V guest (AMD EPYC 9965, SMT2, 10 NUMA
+nodes) with a v7.3 based kernel, mean of 3 boots each. The
+instrumentation used only reports initcalls that take 10 ms or
+more:
+
+                                    before     after
+  amd_postcore_init()               ~38 ms    <10 ms
+  register_cpu_capacity_sysctl()    ~56 ms    <10 ms
+  mcheck_init_device()              ~91 ms    ~40 ms
+  cacheinfo_sysfs_init()           ~303 ms   ~228 ms
+  do_initcalls()                  ~1689 ms  ~1494 ms
+
+Overall, the series reduces the time spent in do_initcalls() by
+~195 ms, or about 11.5%.
+
+An earlier version of patch 6 deferred updating the per-CPU data slice
+size and the scheduler's LLC size until all the CPUs were set up, which
+made cacheinfo_sysfs_init() about additional 54 ms faster than this
+version in my tests, but I went with the simpler locking for now.
+
+On the same guest, the series was boot tested on top of tip/master
+with CONFIG_PROVE_LOCKING=y, CONFIG_PROVE_RAW_LOCK_NESTING=y,
+CONFIG_PROVE_RCU=y and CONFIG_DEBUG_ATOMIC_SLEEP=y, and with the VMBus
+driver built in for patch 7. The cacheinfo in sysfs was the same as
+with the v7.3 based kernel without the patches, also after taking a
+few CPUs offline and back online. Nothing was reported, and lockdep
+was still active at the end.
+
+With the same debug options, a test module, not part of this series,
+was run on a v7.3 based kernel with an earlier version of the series
+that has the same patch 1. The module sets up a dynamic ONLINE state
+with cpuhp_setup_state_parallel() on all 640 CPUs, with startup
+callbacks that sleep for up to 300 ms and fail on selected CPUs:
+
+  - Each startup callback ran once, in the hotplug thread of its CPU,
+    and no more than max_active of them ran at the same time. Taking a
+    CPU offline and back online afterwards invoked the teardown and
+    startup callbacks once each.
+  - The startup callback on CPU 320 failed while those on 319 other
+    CPUs were still running. The error was returned, all the other
+    startup callbacks returned before the first teardown callback was
+    invoked, and the teardown callback was invoked exactly on the 639
+    CPUs where the startup callback had succeeded.
+  - With max_active set to 4, no more CPUs were started once the
+    failure was seen, also when it was the first CPU that failed. The
+    teardown callback was again invoked only where the startup
+    callback had succeeded.
+  - With the startup callback failing on two CPUs, the error from the
+    lower numbered CPU was returned, even though the other one failed
+    first.
+  - After a failed setup, taking a CPU offline and back online didn't
+    invoke the callbacks.
+  - With a startup callback that only sleeps for 1 ms, setting up the
+    state took 895 ms with cpuhp_setup_state(), 230 ms with
+    cpuhp_setup_state_parallel() and max_active set to 4, and 5 ms
+    without a limit.
+
+Nothing was reported there either, and lockdep was still active at
+the end.
+
+The guest has no MCA threshold banks and no AMD northbridges, so the
+threshold bank setup in patch 3 and the AMD L3 attribute group
+handling in patches 5 and 6 have not been tested.
+
+The series is based on tip/master and also applies to v7.4-rc6.
+
+I'm sending this as an RFC to get feedback on the approach, mainly on
+whether a parallel variant of cpuhp_setup_state() is acceptable, and
+whether max_active is the right way to limit the concurrency.
+
+Saurabh Sengar (7):
+  cpu/hotplug: Add cpuhp_setup_state_parallel()
+  x86/PCI: Enable IO ECS on all CPUs in parallel
+  x86/mce: Set up the online hotplug state on several CPUs at once
+  topology: Add the cpu_capacity attribute on all CPUs at once
+  x86/cacheinfo: Don't return the AMD L3 attribute group before it is
+    set up
+  cacheinfo: Set up the online hotplug state on several CPUs at once
+  Drivers: hv: vmbus: Use cpuhp_setup_state_parallel()
+
+ Documentation/core-api/cpu_hotplug.rst  |  15 ++
+ arch/x86/kernel/cpu/amd_cache_disable.c |   3 +
+ arch/x86/kernel/cpu/mce/amd.c           |  12 +
+ arch/x86/kernel/cpu/mce/core.c          |   8 +-
+ arch/x86/pci/amd_bus.c                  |   5 +-
+ drivers/base/cacheinfo.c                |  45 +++-
+ drivers/base/topology.c                 |   6 +-
+ drivers/hv/vmbus_drv.c                  |  39 +---
+ include/linux/cpuhotplug.h              |   4 +
+ kernel/cpu.c                            | 282 +++++++++++++++++++++---
+ 10 files changed, 331 insertions(+), 88 deletions(-)
 
 
-Regards,
-Markus
+base-commit: 0a6b0352b5e3c35c4267b7956f044decbb47647a
+-- 
+2.43.0
+
