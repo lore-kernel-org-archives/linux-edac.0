@@ -1,19 +1,19 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=139.219.17.120
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=139.219.17.138
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797233816;
-	b=5SmiIP0PMdBflWFqrOmK7wjgeYt2pQGN7SC7ytIRTU9W94JeUPPWBtIUKDm+rvWjm0Ew
-	 hmM+CzPRkIpqmz/D7hkaSxlPtDA/6+m/B4jU2l6VNCCjM7Gkm5Mvph3Q1gt9YyKN1r93z
-	 fBC/j3IHlAY77Q1UboNF0uRkmSDONwZ2hkUmna6ZDZJ6+2YLALtxt5eiacroL0KBXAF0R
-	 UxKbB9LhK9ecbt8cxe06H4Ax9po9aw6Z6Uy5P+wVHukoIQUFmaqVpFa2sJulLWsbjl/yH
-	 bhFIDDebPmQHKrWDZWZJAYoSsXX6QE0eE708hk9lg8rgwpDk/IX9EXyrwgn6l50caIg==
+	b=N6+wa7k5lqOT+B3v+u+Q7Dn/bWMF3aeQhYWD+Y7YyacDlWDa2YZyigt69VLX17YFFY/r
+	 JffM3ZGfIroegO91dw4d4eq3+NMAQfSXFaHJKgG1I/dZmxkEoPZqGfetdDPTUibFLf8/2
+	 zTPp0I4LoDtZlpyXqteJsVL5wn8Q6qEn20gE6YLF7y//H8XXfQBZaKwSOkjbhzPg9sk31
+	 dvu/LYZ+ilzSwcPXkotndA88Cldf2K7i6jFw7GPIeGU8ZPtW8lZHJn4ApRZLEnUO3jmCW
+	 NCcrBnNsVd3ZrWziF+SgrnaPXJueAYvMnwWNTtDuYQZJOTu0vwyxjZQr2SKRqVNHnGA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797233816;
 	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-Id:
-	 X-Mailer:In-Reply-To:References:Content-Transfer-Encoding:
-	 Content-Type:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-Mailer:Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:
+	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
 	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
 	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
 	 X-MS-Exchange-CrossTenant-Network-Message-Id:
@@ -23,45 +23,45 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=omQO9gNxlw2m9+ZXCaX+TDunoxQl6zSicQ8VDEqVOYY=;
-	b=UOPpXd5WnBsRjP7cHwYA2XF7yKbvCK5jtjVHGGNeHY6Q/avpZvVW8pF8vo4PbnAnBT4/
-	 BBrEbXlyqVrtuMx+06MlXozKE6HsNruh7yx5iTWEuMAnSS0P90MYh1l/REuVHfZ0f6SfA
-	 x1rY87rR1a373YH2bGPiTXcgxmPKUgQY8G/20xWHLnQUrVAFk5Y1RYtM1fCNG054WfIM2
-	 cr2RUwE6RkIgz7MUeMy243rjh3ehp4dHmSZA5g6wbjWtrpOeFbsPPV106qW1PsdAZm9jl
-	 D3Ozy7NcmsnKGUmwdQecREt8ACY151dcGDOynU3wG9CZC06Ww7osHuiVJj/3C/wp9/w==
+	bh=abeu1Dcc5ssk10p7rs6DEwmcgfpOrsZXZiHxLOeKqn0=;
+	b=WFjRfaGeA7OuVMFJnWMZjHwXkBed3DC7MZW63WIT2eVlV2MY8QYl0qxopJ4cIQBB3KHQ
+	 UjJlMWYmBKLUmnjAu23YiLU9ALfPtl9Uc5oniJ6diFm8WPuCdjRrzBixXRkNHZkLU+sL0
+	 yfw+ZWNgBFe2lLFBDZGJ5i6xED23ldrncaqKlTQX1V6Vvh9Dtgxqt3klml9tQV2hSbhSt
+	 6hH8T4G51KeLQcI6KxGK7hbpIu54rqNLfIQQZBvO0wGxQgd19R+UVw5R7OLIGhK4pU7cU
+	 xAy3698FFwqMIU8Lv/baCp0jBCEHxYKTJOXmzdlTaU+1gOMvYQ0g9kRERjKxaG+Uiqw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=starfivetech.com;
 	spf=pass smtp.mailfrom=starfivetech.com;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=139.219.17.120
-Received: from CHN02-BJS-obe.outbound.protection.partner.outlook.cn (mail-bjschn02on2120.outbound.protection.partner.outlook.cn [139.219.17.120])
+	arc=pass header.oldest-pass=0 smtp.remote-ip=139.219.17.138
+Received: from CHN02-BJS-obe.outbound.protection.partner.outlook.cn (mail-bjschn02on2138.outbound.protection.partner.outlook.cn [139.219.17.138])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E264E606A31D;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F31ED606A327;
 	Mon, 14 Dec 2026 07:36:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E264E606A31D
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F31ED606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=starfivetech.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=starfivetech.com
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
- b=C1DyC9nkf+bv7Eed11G+KLL38d0Fr03mP2MVKxDrdxe/9nk0fCyDOJg4DbuC27whaZyiY7YNjd69VoS6n1rJcvAbxkO+HlSvJsy1Dh2gwJTgiFNRrLOEFCSnljLEoWiGs+0YPzZs276F+B8NvDtCzkkNcrSPCX25Xsm06oZ0phAMUcKrpsNxomvi4YlxzbOo/IWlnTFWdh6dGoxg6n0FmrlJMjI5YrUoem5uWhfdOuRIFRLazm98gpIZi4QruTICtqKCgdCcqDwi/Rf5PNbIaW9M/K2HQr8KdzGkg9YF+nY3LS5jjb5E4oJuPyJdJ6t/3O4Ue4mecd8g1BcNmw+Ojg==
+ b=YOfRRDxeA5SFCnwXWnDBskASnliWGXZPRlGUSrVvX+FN0Wn1pYQikupvyJs+v8b/Ohet511/t9vkkyq/YstRPVmW4yY4FCbHLYoUNkBUVGpsNCwDQxlMY1JQEoIGPeV8yXbPDIghwofufv5mRkKjkMKogjgp8sJKQ/TEshRKTaLG7ld/sg+XRUBGwEG+HFkJLfZoaMpxgw9f7CRszqpm3wLAsLqwOiH7Eo2IuPh/FoRpf7QBY3jJpgJw5Uh4hV7MJPD+pudxLaTUOsNxsiv/5aJPXPP9+Sty2QiyMzovjjoWzWf6aqXQa7ufqQ0R3Ey+9PHVJ+KuqapmSgdvy3RnmA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector9901;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=omQO9gNxlw2m9+ZXCaX+TDunoxQl6zSicQ8VDEqVOYY=;
- b=LM2T77BJdUvacvM6opVM9ptXbzj/dd6WtzV0O0OTugnMALztzNKXObm0LWBodAM8yJWlvwkFUUlHdTYi3xQNrlh8yZB55wXqE/BFAhEDSkcwn+uzqNIPMGXT7Jjltl5X1DWEaE/Nguq5v0pJYeU2H6Um6dkd5unhCER7OCMm0VlApObc4oMVS+WubyL1jnemkZFx0WslpvEAhCqdj4fR/LVIKwGm0DSYLJvHT8pI1FGsIVFGyeZ2tBmR2q9zfcfMDOnT7UBTttSsAUP24b1Ct1KmZ31bvsWuoIoLUnS66cBOa16s9fW4B9TmhXFN8N6Q+N5+iw8JhvXVaeHmLvYlSQ==
+ bh=abeu1Dcc5ssk10p7rs6DEwmcgfpOrsZXZiHxLOeKqn0=;
+ b=DBNaWZJ7dvjoxjc6DorTpcYUyH2Ys/7CgdOHrp2PdJzNOAM8tr+ugP76m503A+u4Clocd3HUdvrreD723LJ0EXOaOgVRlillZSAtyD+Ni1S5j7l81Oqjb+BTpmmswRNejdNBjiuIU54QePI0YmAm6BBDPpnaAcIXxB5lhEwg02EDvOi1svtdGMjk9IEAXspEPTgj1gx1qYFFkJYSJlYxYaWVkH89NvIzy3/y0USx/13v5rfGcGz0k2VK0D3QRJs3QmZrxEDAX2mV195DvuN9ucA0dA6TgkJ2sn3IEwuW4uU6TINLnV7Dl+dFqlqefW0dOqutlVm50xPOGyNBFYamog==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=starfivetech.com; dmarc=pass action=none
  header.from=starfivetech.com; dkim=pass header.d=starfivetech.com; arc=none
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=starfivetech.com;
 Received: from BJSPR01MB0756.CHNPR01.prod.partner.outlook.cn
- (2406:e500:c211:1f::11) by BJSPR01MB0484.CHNPR01.prod.partner.outlook.cn
- (2406:e500:c211:10::21) with Microsoft SMTP Server (version=TLS1_2,
+ (2406:e500:c211:1f::11) by BJSPR01MB0561.CHNPR01.prod.partner.outlook.cn
+ (2406:e500:c211:f::16) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.18; Mon, 14 Dec
- 2026 07:36:37 +0000
+ 2026 07:36:36 +0000
 Received: from BJSPR01MB0756.CHNPR01.prod.partner.outlook.cn
  ([fe80::d75f:eae6:f1d7:efe9]) by
  BJSPR01MB0756.CHNPR01.prod.partner.outlook.cn ([fe80::d75f:eae6:f1d7:efe9%6])
- with mapi id 15.21.0688.013; Mon, 14 Dec 2026 07:36:37 +0000
+ with mapi id 15.21.0688.013; Mon, 14 Dec 2026 07:36:36 +0000
 From: "lianfeng.ouyang" <lianfeng.ouyang@starfivetech.com>
 To: Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
@@ -77,12 +77,10 @@ Cc: linux-edac@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	linux-riscv@lists.infradead.org,
 	Lianfeng Ouyang <lianfeng.ouyang@starfivetech.com>
-Subject: [PATCH v2 1/2] dt-bindings: edac: Add RISC-V RERI error bank
-Date: Mon, 14 Dec 2026 15:36:28 +0800
-Message-Id: <20261214073629.3042-2-lianfeng.ouyang@starfivetech.com>
+Subject: [PATCH v2 0/2] EDAC: Add RISC-V RERI error bank driver
+Date: Mon, 14 Dec 2026 15:36:27 +0800
+Message-Id: <20261214073629.3042-1-lianfeng.ouyang@starfivetech.com>
 X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261214073629.3042-1-lianfeng.ouyang@starfivetech.com>
-References: <20261214073629.3042-1-lianfeng.ouyang@starfivetech.com>
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-ClientProxiedBy: SH0PR01CA0021.CHNPR01.prod.partner.outlook.cn
@@ -98,194 +96,162 @@ List-Owner: <mailto:linux-edac+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BJSPR01MB0756:EE_|BJSPR01MB0484:EE_
-X-MS-Office365-Filtering-Correlation-Id: 1e3ba999-fecb-4e82-0686-08df59b4fc90
+X-MS-TrafficTypeDiagnostic: BJSPR01MB0756:EE_|BJSPR01MB0561:EE_
+X-MS-Office365-Filtering-Correlation-Id: a328f784-3edc-45fb-de4f-08df59b4fbf1
 X-MS-Exchange-SenderADCheck: 1
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|366016|1800799024|7416014|52116014|376014|22082099003|18002099003|38350700014|10067099003|261022105027099003|261026140227099003|261026121527099003|261009223027099003|261021121427099003|261102123227099003|261028144727099003|56012099006|3023799007;
+	BCL:0;ARA:13230040|376014|1800799024|7416014|52116014|23010399003|366016|56012099006|5023799004|261009223027099003|18002099003|261102123227099003|261028144727099003|261022105027099003|261026140227099003|261026121527099003|261021123027099003|261022075727099003|261021121427099003|38350700014|10067099003;
 X-Microsoft-Antispam-Message-Info:
-	UPOTlsMF15xzfKJ0xeGH2e0k3OFOO768X889tWVvCC8QLlyKdqk+E8+qKwu27uipNb/Q000g/0i7HtyI49VIMmYj3XncUT9zcv0nICxGyg8fJ3gD6GC1r1mGSONUjGC8h1fdh9vlVFsvW/Z8vULsCMkDyGHFbbm2jz+Rm9dzDqm53FmBhmHvHX7OQWK3T8WJONolur2LeKslUu1xFdDBNsn+VOA627Wpfcl+y0FJ4I8ShiSQCnBxGxNKiBKs71+p6fuB6O4rHvJrd6AVzO1zN5OCChAPD47oOnHF2LBSrPVIaB3TKUzO0+8ehc/jiHAlSQqiIuJyeCJsigYnM7ATyXTXGYt0Eaz9x0xmcYMYdiZfh+kcK3n8ifzY3atqok8K4QsHcRz/S+AR8TL+YcjU7ps34ahGdHlOWG4eivKCc8VA57BVUCelSAq8Z5LK3eOSh4hwSrYPPd8EKuoZ7WCyffAL7V6X5k+SF0vp5rH7VBFw0ENPcFplDJdC8YDrdi5cAA0re0Bzyv1Q9oeuS/cWxhL0kPG6UAeXdClmQe++fC48klUh8MTzlJKih8cxZ8oN
+	rx7QBW2XJ0K8PeQvcd32ITFc4CvhcUfn2sz9c9JhSdn0g3fhR5GIicSCeFZMOwApAhiBcx8/vJ2bG7Buu1W7a4+7X0wsAK0E6XEDlqtpYgOf9s9sAYEtwXkqM1dR7Oaw03UXtz+2C6xRMwNArZV69FR3Xu58qjVl8QspC3SRLLkhEkwzFddYQsdTVCl5m6qhhcBnbKTB5oS+uvqZAFlxaIQ+JgkXN3zWaMlA8Nh+PqLKGjCbhiHWsyOSqXGOoscICilnvvgzJ7n1dFyAwomMinVOKtj0UTfGOL8MI9CWi+FzL8RZvWMvwSttXO8aypdmiWR6UxdQ5wHsm0yoddDFpP3y01sqWfW8GJcGAUnMlOp5CjmRHr9xaY1YM1oz5l5AWr863/C4r/jeDpiJ4oRvAKl6spRDGca396nUjtBFsmUhtNcqDo2FxKoEJVYMZK39i5cqgiAYXp+M0pYdODeYygG8D/cQdbHhy3emvGplwWYM0oQqx6ZSvWJR7yKBdzhPu4wNea3Cu2WXN3gwGfXszDDmcGxV1vKv0no5+V0+HbJv91aI8foX58MKfUdm0vfE
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BJSPR01MB0756.CHNPR01.prod.partner.outlook.cn;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(7416014)(52116014)(376014)(22082099003)(18002099003)(38350700014)(10067099003)(261022105027099003)(261026140227099003)(261026121527099003)(261009223027099003)(261021121427099003)(261102123227099003)(261028144727099003)(56012099006)(3023799007);DIR:OUT;SFP:1102;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BJSPR01MB0756.CHNPR01.prod.partner.outlook.cn;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(7416014)(52116014)(23010399003)(366016)(56012099006)(5023799004)(261009223027099003)(18002099003)(261102123227099003)(261028144727099003)(261022105027099003)(261026140227099003)(261026121527099003)(261021123027099003)(261022075727099003)(261021121427099003)(38350700014)(10067099003);DIR:OUT;SFP:1102;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?SmvZ2RCoQUY0Cl/baZgcCtS9ydvYs7RyTno2zmZaTlyq+b9iIpgGUh2CChet?=
- =?us-ascii?Q?XhIqWiJTRuOP6waQbHEqwd5J3tdMRhPjIJxNQYNYHKn7cxanCZ1O8rf0RXL1?=
- =?us-ascii?Q?U6VvB2X+1V8mNpS4HifRjb9cM7Vt8PdJ69S7A6+nSTaaSaAhg+KBI/n0PQQA?=
- =?us-ascii?Q?4hd/d0Wz+vNS241qDUAdF5+KTrucsDhAO0lfgk2HKtUwegwsMAfan5UuznVx?=
- =?us-ascii?Q?c0Ypfqtitr0eV9HCuMNodvoKvMmBPIrp2b5pwbRcNmSq1lY/mTVkePiuYnKd?=
- =?us-ascii?Q?Po9cimhPyBPSAXvEu7N6/N56UDNBbFtTvvaq5vTmXX6CTHHt4d9DJd7wlWB7?=
- =?us-ascii?Q?aN7LCqc+adxcc8ap3l+OXoEz9ymzhMyvKVHxqaVWlEFr2+qrLRL5fQ+ex7LU?=
- =?us-ascii?Q?22uuznowFzxdC4PZgop/nvnIqwawyjeO+bwuwoXZ/6z6sQNtPJ4OT5DQ+0q2?=
- =?us-ascii?Q?tP5REOZVeVbPkNNZ7xzeraj2crtn6hcx9n8nTTJxDTXmilmrMCfG3OTTcuAR?=
- =?us-ascii?Q?B083d1LPzqNT9Kx/nVEWehpwfEfYI6YehI0SFzH55WC7C5TxO6zPD+JNqJaK?=
- =?us-ascii?Q?cWU5ZBg4TwgRYef0TCZcD9cPZesZu/RGQUfseWbdaBfLo0W9fhmwKxYxdeNZ?=
- =?us-ascii?Q?1dnG1LS4j+lJbzoe82GmxMM8diaCihoVOliptfdoI3Rhct3U54SVKq1ThIzz?=
- =?us-ascii?Q?TLNFD4XLnIrXfvtJ882JCS1Ot67LmJnVi7bkgJY42HD4xuy3pUY/ROq9aRBK?=
- =?us-ascii?Q?ZpAoPD42XwPe4XTeQ7AOADrcy6Z9X15lZ9bkj1H1BXOn8RdeX3kQ/hR10AzA?=
- =?us-ascii?Q?pepQzgr2F1nrdA3dX/RvwBwv4+6KZACCwYeGUcGb4NP2tBIHV3KUXf6Yw1An?=
- =?us-ascii?Q?l2D/SsUnNJdPj57qyifM5yTlTZNZzBx5zFXZ94nXS9/w4MnM28mVjvLDuOkT?=
- =?us-ascii?Q?dxK2RceODpejRVV5yV6JNjqJv0mZgAovJu7ctBVpMT4mHOIBq0dRQOno9t45?=
- =?us-ascii?Q?tf18h+Qkij5y5mCbpgxzrB3gabFMVz0c5xHw1iqC+PvwGC+A8e3m4j6sTmXG?=
- =?us-ascii?Q?F6RxmXbjE4QTpOn1riIVCimdVowoXBzXnN4EM457vkL6aIRyTgqdvZblDaEC?=
- =?us-ascii?Q?0rdyXi8/nw1ooJSrKlqSba+MGa5ZwO3yA5dOA/MErW6bAJwkGk713w9axiy0?=
- =?us-ascii?Q?O21l1jfsncM4aq56+rBCQz2tr9A0ho5cYwFsDYWn904RrBob7kCMkQqFyJoA?=
- =?us-ascii?Q?liQrM0Sw1D71oTpk5ONHjMrhwZ9x4TtcTygwa7dhSzvgmaidEk0fm9FhZMR4?=
- =?us-ascii?Q?KbHQE/zmVkLWlExzuh1gSjrHwrBHqiWjPBk4dpX7lERwyA51d4IvTPRIJVVz?=
- =?us-ascii?Q?q7x/00JacvyA6ZQXm5RzyIiYlCEPROTpR24FL59IiPpDkijttUrcZtOF9VcR?=
- =?us-ascii?Q?A0i00i7aMKBODpEpfywZYj8N4g3TvCzaftYygKC8WIPTcBM3WvvVM684TDZM?=
- =?us-ascii?Q?K3D926aYGM3xxv7LIh6SO07nQKwbBQ4Yj1n7n67vb1q1jTneEod46GzS0+bx?=
- =?us-ascii?Q?BsqHwZW2N9cE2Nb5KXnb7cADVfeVCx9oIU4NQGz2xYZoYNUeZvAnFldYik29?=
- =?us-ascii?Q?3qaEpf1BKvU4htfYD9DG1CEB+apeq+dcULgUQGQigTjGT4bubuVakmk4XBVD?=
- =?us-ascii?Q?CFy8oDyzHQYQhX9G27IeSsf6bZncvD9U/jXBEgZVX0d8EvgkSUhaMYEr/WDD?=
- =?us-ascii?Q?enTWAsgAElo/mjNMT0HTBhiPxh6QweKODynJ2xab75fPyGkrBW9e?=
+	=?us-ascii?Q?+Qz1aQ5YBy8HusAI1SbJ/kAoNJoDEiG1gZ2PkMtMqLgv+UPMWlY+R4pIgDau?=
+ =?us-ascii?Q?BSsbCt7/mkH4GScpEBGO0QrnlmRrulA1bkIMrW/gSPOOuwQ7O0/jSeziczyf?=
+ =?us-ascii?Q?zi3jQCZrFUHWd61GCNKihGxeS6F6CFlzxWFpkB0KSi712TIWTefEj+gv37Kh?=
+ =?us-ascii?Q?IIz1CVBpQeS09zMiPcnv17/wgSEQS1QSfI0M0R0YPhmcr2SZDYcdmgjuXvJH?=
+ =?us-ascii?Q?66Npcu5jLo3cCCSNnTFMf/cVcMGXjGi3kh/4TkCH4XM+DeXzEn8fJ8ldRhwI?=
+ =?us-ascii?Q?LyxmDyg6xXcxUDlqwstPZY5+FA9+yIhmJUmF/A500uBn+ztDXwJ6i3P1WQwI?=
+ =?us-ascii?Q?TPWa9ofoKS5QhhsXEFWYFgpUZnoSE3mkJGwPn7SYg7uwLYQsHj3MMCNJy+WX?=
+ =?us-ascii?Q?cTqrwOCb+K2+5BpotoY95mEgcDzha2sG/IsPWTRKuPaezOMhFHJGb74350gS?=
+ =?us-ascii?Q?DpwPJAs1233t8NhIb7ccIaWgOtJ/UPsjkvqxQRoesELtLAUObKe+ja2IdDck?=
+ =?us-ascii?Q?3WmmOdd4IK30o1foXgoGaa+EFINn1kDpVbhTJtabWWYEoweAaZSfHKQ29p52?=
+ =?us-ascii?Q?zedKwbCZywKhtDKWtd4UUgNzlKFuIk9THTkYw1FnAyfJI8c5LV+8nQchEwvV?=
+ =?us-ascii?Q?Dteqff/sWmwN8WlyWXfi/LcfozXI0HUsK7w2dm/4dY9EW9ct0q3FptSrKa2i?=
+ =?us-ascii?Q?2xPGqG2CF/+2XyXiFRTLW/ttIn9mRJAqRBJG00B2rD5fh54NoDhg4MfCjM9u?=
+ =?us-ascii?Q?5dEnqanZ1orMotEKQM2tvjTfXjZuBkUjmj+EoLczOVJadAL+tRiMQXvikqJU?=
+ =?us-ascii?Q?Lu9ePKaEPDK8AJijqRgNcfccr9gHvqzvrg1ZtOz2IY2HMzBXzCHE69ttcby6?=
+ =?us-ascii?Q?nv3GGn9PV0vUszrqPvuwvgZgduc7rK6aK7Dlj3VvlNk3fn39EfbCi7qteKBC?=
+ =?us-ascii?Q?8nCjvsvI9SNGIJKVcTGmqRdZDxSLasFIKrRLhP0Srq0tg3kCc73ebPRSbdNW?=
+ =?us-ascii?Q?aBgAi14BDihKIV6kieww70CoVmSYeCTBIY8qAJP8Ra0+pLhs52jaL8t6s1xb?=
+ =?us-ascii?Q?KG1/ma10JW7Iff8eJepuUvuGL+lcIqnKdclasv5bEDAn/oRE/P01QZEw19In?=
+ =?us-ascii?Q?fLqDf4lOqw6fvtNJXiWEShKApbWHF5ovqjU6d8eZhAP0eY/nhQrgf1pj8Qn4?=
+ =?us-ascii?Q?/C2ku0Y584m/XljWIQJYJcGcRAw30mgbNH6T1N9R4mYbWT5dekGgwdPbf0nC?=
+ =?us-ascii?Q?nhJft4Z3uxkMzWCSgzpum08f/V/mFuVKHeHbo3J8nQ+6I4qRi0hyerOV7Lry?=
+ =?us-ascii?Q?q/PyfahEt2miYhk8lAamH7c0+KcYVtWctQCO9/6pP0FFd0+ZewPFIr5m/aeg?=
+ =?us-ascii?Q?VOAW9m8ZCkeYCCeF1nsrIjwc3hvg2moEHu8Pp4YaaFZrhZ3m3XCH/BC1TXR/?=
+ =?us-ascii?Q?2IYjNtgzUj2yEJij5YuCQyY2D/aXVRxv6MiH0UwFdeLy2UI/MESYX+PLoIMI?=
+ =?us-ascii?Q?QdXRbFdR8NtcJ0xKuFD/4ooJqEF+kHJuH1tIWeJw1VV7O/F2L2IwKFP/BeIV?=
+ =?us-ascii?Q?IRTUInM28YYa7RsWrf9UV4t5z2O6FGFEGhwKAC6u8OcaAKIkOVSRnfKAN7h5?=
+ =?us-ascii?Q?qykzUvB2L3yHZ4m5J7FbVBBJf91SChr2HB6rBRU8P0T7/qyARyDQccxyfsgc?=
+ =?us-ascii?Q?hopIHZPe6hsLB3gxWqwkzHM+1VrkdnVSgfn7cuZOWnapxf/41y3YgU2FL+UB?=
+ =?us-ascii?Q?x11Dx80y9osags13uDztmfrKMCbGC+7cn8B0z3tSJgjHVVZHN/jR?=
 X-OriginatorOrg: starfivetech.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 1e3ba999-fecb-4e82-0686-08df59b4fc90
+X-MS-Exchange-CrossTenant-Network-Message-Id: a328f784-3edc-45fb-de4f-08df59b4fbf1
 X-MS-Exchange-CrossTenant-AuthSource: BJSPR01MB0756.CHNPR01.prod.partner.outlook.cn
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 07:36:37.6988
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 07:36:36.7607
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 06fe3fa3-1221-43d3-861b-5a4ee687a85c
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: tcyVUq8HVX7eHf9EzqC7FWV8oygkK+nD/lG55e3xSGlzmeqnzf0/HYNJQsyzstzY2a6HAy8Or/ySK80b/peN4gkbQy8hOgj6Q2wy6hZuLdOxzEnBxT4ENyG2bjmRKjex
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BJSPR01MB0484
+X-MS-Exchange-CrossTenant-UserPrincipalName: eAEgZhXvTT3Canu32otitRqpYwZLQVIVDfF9jpIpM6b9A41rloH7QrK3WCuuSB+4iNRsReMSbF4ijUqXOEvkBsupENKsFw6BFcZNTQI4XSPaz2mLxFoAvhkaQbI6qPwZ
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BJSPR01MB0561
 
 From: Lianfeng Ouyang <lianfeng.ouyang@starfivetech.com>
 
-Add a binding for the error banks that implement the RISC-V RAS
-Error-record Register Interface (RERI). An error bank logs the errors
-detected by a hardware component in its error records, and signals them
-with a high-priority and a low-priority RAS signal. Each error source of
-the component is wired to one error record of the bank.
+Error banks that implement the RISC-V RAS Error-record Register
+Interface (RERI) [1] log the errors detected by a hardware component in
+error records. This series adds a common DT binding for them and an EDAC
+driver that reports the errors logged in them. The first user is the
+StarFive JHB100 SoC, which collects the SRAM ECC and datapath parity
+errors of its partitions in five RERI error banks.
 
-The RERI registers do not tell which error source a record belongs to.
-Describe the component with the standard "label" property and the error
-sources with "riscv,record-names", one name per record, so that an error
-can be attributed to the hardware that reported it.
+Patch 1 adds the DT binding, patch 2 adds the driver.
 
-The first user is the StarFive JHB100 SoC, which collects the SRAM ECC
-and datapath parity errors of its partitions in RERI error banks. Its
-error banks are clocked and reset by the Peripheral-1 clock and reset
-generator. They do not record errors while the clock is gated or the
-reset is asserted, and asserting the reset clears the error records.
+RERI error records can also be handled by firmware, which then reports
+the errors to the kernel through SSE and APEI/GHES, as proposed in [2].
+That depends on ACPI. This driver is for systems that boot with a
+devicetree and leave the error banks to the kernel.
 
-Signed-off-by: Lianfeng Ouyang <lianfeng.ouyang@starfivetech.com>
+The JHB100 devicetree is not upstream yet, so this series does not add
+the nodes for the error banks. Neither is the JHB100 clock driver, which
+has to keep the clock of the error banks running: the driver leaves it
+alone, as the error banks do not record errors while it is gated.
 
----
+The driver was developed with the help of an AI coding assistant. It
+proposed most of the code as diffs over several review rounds and
+drafted the changelogs. I reviewed, applied and built every change, and
+tested the result as described below.
+
+v2 was tested on a JHB100 EVB1 board, with a kernel based on v7.4-rc6
+(7.4.0-rc6-gcd04a6dbfcf8-dirty) and CONFIG_EDAC_DEBUG=y. All five error
+banks report version 1 and layout 0 in bank_info.
+
+The driver was unbound from the DDRSS error bank. A corrected error with
+the custom error code 0x40 was then written into record 1 with devmem
+and made valid through eid; a second write to the status register while
+v was 1 was ignored, as RERI requires. When the driver was bound again,
+it reported the error as a custom one, not as an injected one:
+
+  # echo 130e0000.reri > /sys/bus/platform/drivers/riscv-reri/unbind
+  EDAC MC: Removed device 0 for riscv-reri riscv-reri: DEV 130e0000.reri
+  # echo 130e0000.reri > /sys/bus/platform/drivers/riscv-reri/bind
+  EDAC DEVICE5: Giving out device to module riscv-reri controller riscv-reri: DEV 130e0000.reri (POLLED)
+  EDAC DEVICE5: CE: riscv-reri instance: reri-DDRSS0 block: DDRSS1 count: 1 'Unspecified custom error'
+
+Then a corrected and an uncorrected error were injected through debugfs
+into each of the records 0 and 3. Before that, ce_count was 1 for the
+instance reri-DDRSS0 (the error above) and 0 for the block DDRSS0, and
+ue_count was 0 for both:
+
+  # echo 0 > /sys/kernel/debug/edac/reri-DDRSS/inject_ce
+  EDAC DEVICE5: CE: riscv-reri instance: reri-DDRSS0 block: DDRSS0 count: 1 'Manual Error Inject CE'
+  # echo 3 > /sys/kernel/debug/edac/reri-DDRSS/inject_ce
+  EDAC DEVICE5: CE: riscv-reri instance: reri-DDRSS0 block: DDRSS3 count: 1 'Manual Error Inject CE'
+  # echo 0 > /sys/kernel/debug/edac/reri-DDRSS/inject_ue
+  EDAC DEVICE5: UE: riscv-reri instance: reri-DDRSS0 block: DDRSS0 count: 1 'Manual Error Inject UEC'
+  # echo 3 > /sys/kernel/debug/edac/reri-DDRSS/inject_ue
+  EDAC DEVICE5: UE: riscv-reri instance: reri-DDRSS0 block: DDRSS3 count: 1 'Manual Error Inject UEC'
+
+Afterwards ce_count was 3 for the instance and 1 for DDRSS0, and
+ue_count was 2 for the instance and 1 for DDRSS0. Each injected
+uncorrected error raised the high-priority interrupt once, the injected
+corrected errors were reported by the poll without an interrupt.
+
+The name attribute of DDRSS0 read "Port 0 Read SRAM ECC".
+
 Changes in v2:
-- Make it a common binding for RERI error banks: rename it to
-  riscv,reri.yaml, add the "riscv,reri" fallback compatible and rename
-  "starfive,record-names" to "riscv,record-names" (Drew)
-- Add the clocks and resets properties, required for the JHB100
-  (Sashiko)
----
- .../devicetree/bindings/edac/riscv,reri.yaml  | 96 +++++++++++++++++++
- 1 file changed, 96 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/edac/riscv,reri.yaml
+- Make the binding and the driver generic for RERI error banks, as
+  Drew suggested: the binding is riscv,reri.yaml, with the "riscv,reri"
+  fallback compatible and the "riscv,record-names" property, and the
+  driver, now riscv_reri_edac, binds to "riscv,reri". The driver does
+  not bind to an error bank with an unsupported register layout, and
+  only decodes the custom error codes of the errors it injected.
+- Fix the issues found by the Sashiko AI review of v1 [3]: the EDAC core
+  freed the devres allocated private data on unbind, a CE counter
+  overflow and a record that logged both a deferred and an uncorrected
+  error were undercounted, corrected errors were reported again after
+  the driver was bound again, a record could be invalidated before
+  checking whether it was updated while it was read, and the error
+  injection delay was written back to the control register.
+- dt-bindings: add the clocks and resets properties, the JHB100 error
+  banks are clocked and reset by the Peripheral-1 clock and reset
+  generator. The driver leaves both alone.
 
-diff --git a/Documentation/devicetree/bindings/edac/riscv,reri.yaml b/Documentation/devicetree/bindings/edac/riscv,reri.yaml
-new file mode 100644
-index 000000000000..b590fe50882b
---- /dev/null
-+++ b/Documentation/devicetree/bindings/edac/riscv,reri.yaml
-@@ -0,0 +1,96 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/edac/riscv,reri.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: RISC-V RAS Error-record Register Interface (RERI) Error Bank
-+
-+maintainers:
-+  - Lianfeng Ouyang <lianfeng.ouyang@starfivetech.com>
-+
-+description: |
-+  An error bank that implements the RISC-V RAS Error-record Register
-+  Interface (RERI) logs the errors detected by a hardware component in its
-+  error records. Each error source of the component is wired to one error
-+  record of the bank. The bank signals the errors with a high-priority and a
-+  low-priority RAS signal.
-+
-+  Visit https://github.com/riscv-non-isa/riscv-ras-eri for more details.
-+
-+properties:
-+  compatible:
-+    items:
-+      - enum:
-+          - starfive,jhb100-reri
-+      - const: riscv,reri
-+
-+  reg:
-+    maxItems: 1
-+
-+  clocks:
-+    maxItems: 1
-+
-+  resets:
-+    maxItems: 1
-+
-+  interrupts:
-+    items:
-+      - description: High-priority RAS signal
-+      - description: Low-priority RAS signal
-+
-+  interrupt-names:
-+    items:
-+      - const: hp
-+      - const: lp
-+
-+  label:
-+    description: Name of the hardware component the error bank belongs to.
-+
-+  riscv,record-names:
-+    $ref: /schemas/types.yaml#/definitions/string-array
-+    minItems: 1
-+    maxItems: 63
-+    description:
-+      Names of the error sources that are wired to the error records, one
-+      for each error record the bank implements, starting with record 0.
-+
-+required:
-+  - compatible
-+  - reg
-+  - interrupts
-+  - interrupt-names
-+  - label
-+  - riscv,record-names
-+
-+allOf:
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            const: starfive,jhb100-reri
-+    then:
-+      required:
-+        - clocks
-+        - resets
-+
-+additionalProperties: false
-+
-+examples:
-+  - |
-+    #include <dt-bindings/clock/starfive,jhb100-crg.h>
-+    #include <dt-bindings/reset/starfive,jhb100-crg.h>
-+
-+    reri@130e0000 {
-+        compatible = "starfive,jhb100-reri", "riscv,reri";
-+        reg = <0x130e0000 0x1000>;
-+        clocks = <&per1crg JHB100_PER1CLK_MAIN_ICG_EN_RAS>;
-+        resets = <&per1crg JHB100_PER1RST_MAIN_RSTN_PERIPH1_RAS>;
-+        interrupts-extended = <&plic 79>, <&intc 0>;
-+        interrupt-names = "hp", "lp";
-+        label = "DDRSS";
-+        riscv,record-names = "Port 0 Read SRAM ECC",
-+                             "Port 1 Read SRAM ECC",
-+                             "Port 2 Read SRAM ECC",
-+                             "Port 3 Read SRAM ECC";
-+    };
--- 
+[1] https://github.com/riscv-non-isa/riscv-ras-eri
+[2] https://lwn.net/Articles/1096717/
+[3] https://sashiko.dev/#/patchset/20261208083558.2658-1-lianfeng.ouyang@starfivetech.com
+
+---
+v1: https://lore.kernel.org/r/20261208083558.2658-1-lianfeng.ouyang@starfivetech.com
+
+Lianfeng Ouyang (2):
+  dt-bindings: edac: Add RISC-V RERI error bank
+  EDAC/riscv-reri: Add RISC-V RERI error bank driver
+
+ .../ABI/testing/sysfs-devices-edac-riscv-reri |   8 +
+ .../devicetree/bindings/edac/riscv,reri.yaml  |  96 +++
+ MAINTAINERS                                   |   9 +
+ drivers/edac/Kconfig                          |  16 +
+ drivers/edac/Makefile                         |   1 +
+ drivers/edac/riscv_reri_edac.c                | 721 ++++++++++++++++++
+ 6 files changed, 851 insertions(+)
+ create mode 100644 Documentation/ABI/testing/sysfs-devices-edac-riscv-reri
+ create mode 100644 Documentation/devicetree/bindings/edac/riscv,reri.yaml
+ create mode 100644 drivers/edac/riscv_reri_edac.c
+
+--
 2.43.0
 
