@@ -1,70 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797362275;
-	b=IrppS255+ij4OEITSIW+3+l385/FIZKQ+/CP3ACAZbFzh586u6lI35JzfSOMDS8aFdGY
-	 b+BRTpKMKAooKPMQ8bWKDGaTkVRZgjlXX7guKgjK0PgJyV2F9RavD8SOmDi7oY2N5U/xg
-	 HbWUn2FjOTG3yS33s80Kd7r+m/a4QoUgE5sXG4JTqLKj6X5vyOk07OqqrQC2hIxTDB1Lw
-	 Xg5RyN/geT7TVGYFXXgH91XAsnGtYwdGi8IHl4+Fu7ogigO39qSeXolj7hBzq8O0trZir
-	 GfqsFO9+i28VwPzh/devhB4cMEhmft7j4b8dnKV1+S/hNv8j3bmlVIRv8YCk03G/G5g==
+	t=1797376580;
+	b=OPN3jTDtqK9UDDf/AxiiMmXiJWImyIf4xmjpB2IS0y8DaI52d51/DfheK8Y+RBwWGudn
+	 djird9H58ySyhgbEzBxhW0r8tHYWMEG3P8QPrf9JYrSHVaB9oXR1m815MPmmPp5WjPKB3
+	 hpOK9W24QbvySEqGdlKLyzwvO+NZHgjHGDr8US0zm3VLmsKCEBtD4EHWgnIa3xRf61f/C
+	 K7C4rgC8/ftEBRjTZO/bJkroJ/STweQsxpD73KF11ZRaEK0xZ4wHmMgGm9LSmIoDoZcCy
+	 Cm9YRjDkpzdFpCerVTDio698zXKlUc/0uw9XC/WBXzRjcRO42nAFQKc78jPJvhusojw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797362275;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=UJ02ZNgxlRZ+p+gh+GUzAmregZVhN/MgVzi99pLOExI=;
-	b=wVVoYGitKQ+hpbNmtV0VZRKrMB8Fe7/n0IPc21LSVXE9qipEuhLR12uuhmWucpK2j5+W
-	 S2XlW9rlJehEN2TeiqdEH3FYjwo156LYwfj8bOXICoOhJs+jXB28tgbEKKME19KaE+BPC
-	 W+CB1rd0wgR30D2ssy+o1E5/yKUjOWEQ+Twc/sVB+oRlz4iYJWtndKoWHozzNXTjUXGxx
-	 14HVvB6cRoBCzSQlJ8JXkQ0BhgNnEG2RjwdlE90oUB+AIet1uFPKtgSXgGVH8A48Sr2fc
-	 VaO2JULcG39jN/VsWOsYqStBUZnRATRRvOZVLhHmnWfZFzW0k+XhRX6XrDzqPKNmUbg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797376580;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=3iUEzAl/ORiP/v3CuSaiwbd/iNdh4hxFRt7dZzIEjO4=;
+	b=gYamX+6a54eykfZeVUxB2nSWhNyP3x/pTMHjgfEzoLaoHtXGwvy1uSBXtj5xWWnvgc1N
+	 dG5weVv3lrDRm+rMqGlr5jZayqp+f4a2mrUwJU025fn8r/4PV2aTcXDkWUL9odO727SVg
+	 jraszroKwL2tzXbsXNBwpBvp6D8kKT7eoxFCaTZ8WKXbFdCDlrqeMF02gLkrCQcOr587g
+	 qziQ6NixnVPwjKju0bA58hTig5fBP6C0rgmgBj99UP7wuIEUO2JlrrRwlXxMLTxf6j6vW
+	 AukTjrGgQSY7R85w2usiuG4nF5vCkiPyUfyr/nJmWjMQELbjfHmpk2uKpIaC3IFlz1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=bdERUo5V;
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1404F606A31D;
-	Tue, 15 Dec 2026 19:17:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1404F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=NeJ3HOx8;
+	arc=none smtp.remote-ip=209.85.216.70
+Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1D16606A324
+	for <linux-edac@vger.kernel.org>; Tue, 15 Dec 2026 23:16:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1D16606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=bdERUo5V
-Received: by linux.microsoft.com (Postfix, from userid 1127)
-	id 17C1320B716D; Tue, 15 Dec 2026 11:17:48 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 17C1320B716D
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1797362268;
-	bh=UJ02ZNgxlRZ+p+gh+GUzAmregZVhN/MgVzi99pLOExI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=bdERUo5V+Iy0HgMP3D9lSc8gaTRS6m8OTR99tocnjfqKxVpRnzYZFGO2QvTERH0ig
-	 f3wityReVLkWRYTxpWc/5bZMlB1eVBLd23MV6bspASTjSoDLeA30O3a+kvCRyE7TTw
-	 ZZnlYrvKVP0cBWwA9cTQ0HhUoZs39jEW0/zy6yyk=
-Date: Tue, 15 Dec 2026 11:17:48 -0800
-From: Saurabh Singh Sengar <ssengar@linux.microsoft.com>
-To: Pasha Tatashin <pasha.tatashin@soleen.com>
-Cc: kees@kernel.org, rppt@kernel.org, juri.lelli@redhat.com,
-	nik.borisov@suse.com, tglx@kernel.org, vschneid@redhat.com,
-	kprateek.nayak@amd.com, vincent.guittot@linaro.org, bp@alien8.de,
-	jpoimboe@kernel.org, cgroups@vger.kernel.org, tony.luck@intel.com,
-	david@kernel.org, mingo@redhat.com, akpm@linux-foundation.org,
-	linux-mm@kvack.org, seanjc@google.com, ljs@kernel.org,
-	zhangguopeng@kylinos.cn, dietmar.eggemann@arm.com, mhocko@suse.com,
-	vinicius.gomes@intel.com, vbabka@kernel.org,
-	linux-kernel@vger.kernel.org, peterz@infradead.org,
-	surenb@google.com, hpa@zytor.com, x86@kernel.org,
-	dmatlack@google.com, tim.c.chen@linux.intel.com,
-	kexec@lists.infradead.org, pratyush@kernel.org,
-	dave.hansen@linux.intel.com, rostedt@goodmis.org,
-	gmonaco@redhat.com, jgross@suse.com, mgorman@suse.de,
-	graf@amazon.com, linux-edac@vger.kernel.org, liam@infradead.org,
-	ridong.chen@linux.dev, blum@kernel.org, longman@redhat.com,
-	bsegall@google.com, srivatsa@csail.mit.edu,
-	jloeser@linux.microsoft.com
-Subject: Re: [PATCH v2 0/8] x86, sched, mm: Speed up CPU hotplug on large
- systems
-Message-ID: <ayGSXCel82tmLhd0@linuxonhyperv3.guj3yctzbm1etfxqx2vob5hsef.xx.internal.cloudapp.net>
-References: <20261019011446.834487-1-pasha.tatashin@soleen.com>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=NeJ3HOx8
+Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b41333cb47so1320936a91.0
+        for <linux-edac@vger.kernel.org>; Tue, 15 Dec 2026 15:16:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797376579; x=1797981379; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=3iUEzAl/ORiP/v3CuSaiwbd/iNdh4hxFRt7dZzIEjO4=;
+        b=NeJ3HOx8E78yerwFGBZXxS3fakBNV3yz/lVJzFbPk26t4QdK74OMyM5DX9NLbxoAfN
+         M/7G5RqgKGdfEYVRGkn7JpFpymE5ERQLOSEZ0VWqFDGv7VmdQWmdccguPd9Obf3JsPVs
+         8tqT9ApTSU01eR1nMZmW8V6OCF2FZp33mNZPqP7Niloyr2Te6DGu9ak+6GxwgT5Jh8jt
+         zXnbCp2ljQQYLI4SUOoI1zwR81umwegEZlhv3l7B49viBrVIp3yYcMdJQ/K3S/4n24iK
+         mgUFLCJHUBzrzvZqvMRguKIeDBKFU2J3CxRq2MxlLxNIByOCVpSkfKw78n8zFkhEja4Q
+         GmQw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797376579; x=1797981379;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=3iUEzAl/ORiP/v3CuSaiwbd/iNdh4hxFRt7dZzIEjO4=;
+        b=cXmta3tFVB/4U4KcLPEBf9ficG5t8E7i4J/Swp0tNGGR1a86ZIn262uKobm22LEJPN
+         ivxghq2DA2Hgns+H8HKFuuA5WbXrEZch1TlImkSTlaiu78OZHh75hBjpSTqBwoEUPyb9
+         nvzuKC1VatESwJGmJkqYqTIj2d/N9hUfLOLeH23XGNqaa5pDcKHa3aAsXyrHZErKz8xd
+         Xyhqhxctxfao9yLXzqWT/+hL92b3ql5edLjOM285n0PxtH8w7mAfjfiYseSL7OAlBPzH
+         voCqB2UDYxocFGvS9s+ro4KQHktPihIFxp8c7SFH/YxTE/D8ll2Z6ujAW+fsnYfUtBUI
+         U4qA==
+X-Forwarded-Encrypted: i=1; AL+hErERk8DDellaDU503vrT3zfCkflbMA+qHe7vYmvZ+Gu0zTNzbw+6kWIQH+ICHA9pQTqh0laf0mYgvECx@vger.kernel.org
+X-Gm-Message-State: AB4q+uFzJRqwmu/v02nEyvWM5bmOmZ9Lz61ZRe+BEhReswXwo0Qy7ZuL
+	+eAjQCwAZKUm+IojtdC4S4EUf5r5DMbQRKtE7e7NEOv59nDYxksoofeu6wBqXOLroQIvAerSQYl
+	ZuuzP4OqOY7Mnbgx9kCyUur9en+S9zaXf2g==
+X-Received: from pjff13.prod.google.com ([2002:a17:90b:562d:b0:3a8:8d0:61eb])
+ (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a17:90b:4b83:b0:3b9:47d2:ebc5 with SMTP id 98e67ed59e1d1-3b94c958b7bmr127477a91.19.1797376578856;
+ Tue, 15 Dec 2026 15:16:18 -0800 (PST)
+Date: Tue, 15 Dec 2026 23:16:17 +0000
+In-Reply-To: <20261204181556.1418843-1-yazen.ghannam@amd.com>
 X-Mailing-List: linux-edac@vger.kernel.org
 List-Id: <linux-edac.vger.kernel.org>
 List-Post: <mailto:linux-edac@vger.kernel.org>
@@ -73,43 +78,32 @@ List-Subscribe: <mailto:linux-edac+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-edac+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-edac+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha256;
-	protocol="application/pgp-signature"; boundary="XbXIUWgv9NCHF7v8"
-Content-Disposition: inline
-In-Reply-To: <20261019011446.834487-1-pasha.tatashin@soleen.com>
+Mime-Version: 1.0
+References: <20261204181556.1418843-1-yazen.ghannam@amd.com>
+X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
+Message-ID: <20261215231617.142360-1-rathodpriyank@google.com>
+Subject: Re: [PATCH v3 0/6] PCIe Flit Logging Ext Capability Support
+From: Priyank Rathod <rathodpriyank@google.com>
+To: Yazen Ghannam <yazen.ghannam@amd.com>
+Cc: Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-acpi@vger.kernel.org, 
+	linux-edac@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
+Hi Yazen,
 
---XbXIUWgv9NCHF7v8
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+Thanks for working on this. I went through v3 and left a few comments on
+patches 3-6, trying not to repeat what Sashiko already flagged.
 
-On Sun, Oct 18, 2026 at 09:14:38PM -0400, Pasha Tatashin wrote:
-> For live update we require a fast CPU online and offline capability.
-> However, sequentially offlining and onlining all application processors
-> on modern high-core-count x86 servers exposes a series of hardware and
-> algorithmic bottlenecks across arch/x86, the scheduler topology builder,
-> deadline bandwidth accounting, and vmstat.
+One general suggestion: consider caching pdev->flit_cap unconditionally
+in pci_flit_init() (like pci_aer_init() does for dev->aer_cap) while
+keeping flit_info allocation and counter setup gated on flit_is_native()
+and info->err_cor. Right now skipping pci_find_ext_capability() when
+!flit_is_native() and clearing pdev->flit_cap in pci_flit_exit() leaves
+flit_cap unset on Cap v1h Endpoints and on systems without _OSC bit 11.
 
-The scheduler patches also help at boot, when sched_init_smp() builds
-the sched domains for all CPUs. On a Hyper-V guest with 640 vCPUs (AMD
-EPYC 9965, 10 NUMA nodes), patches 5-7 on top of a v7.3 based tree
-take sched_init_smp() from 85 ms to 35 ms (mean of 3 boots each). The
-boot logs show no new warnings. I didn't test CPU hotplug with them.
+Minor note: on pci/next, vmd_copy_host_bridge_flags() shifted down in
+drivers/pci/controller/vmd.c, so patch 3 will need a small rebase.
 
-Tested-by: Saurabh Sengar <ssengar@linux.microsoft.com> # 5/8-7/8, boot
-
-- Saurabh
-
---XbXIUWgv9NCHF7v8
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYIAB0WIQSOqWrMiH3/c1LKmklbHLbp+maJpgUCayGSWwAKCRBbHLbp+maJ
-pkFnAPoDjHS4vOxds3Jcf++GYkuMPqeFQENBowzSp8ugdAY76wD+P+vfI6uKphVg
-A/KX+HtoMrQx1k7+6C5zpw4/YJ5jDwM=
-=ZQTt
------END PGP SIGNATURE-----
-
---XbXIUWgv9NCHF7v8--
+Thanks,
+Priyank
