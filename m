@@ -1,58 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797318369;
-	b=d1uCb5mvNcI14VVY2dI6pzEN6prcSpOA4gIl0f6G5aM+wnf9OYSkQbKSqDth8kdHJI1b
-	 xC6uY2LgI3mInzm0GDBHxWBulfa0Lf5Lzo1IgdWkDMaVtvc4tpJ8HrGMD+MDURA+FBLZ+
-	 qATQ2eMqgmyrH3B6wH+hoioWU1T7BUilw61DWS0Rqxgr+ixm6x5bEQzdgXZvOVDbznTNM
-	 LS9zg87ywlmmcfNcI9EnH9Sko8gdlGWdhGFOqmfImmJxGnl8eWKlgiKdoibkCT5U/H7c1
-	 SzSvATf6vFBan92Hw86wuKLoG+FeGabMJ2pBemUkIj1AX5Tdhrzxm3QiGQCxYAn1zeg==
+	t=1797362008;
+	b=KKu9cyrTTxt7+pVSrWfXqM3wDUZ4NGIEB8522TQd69k14CpY6GA1fLlrXRBuh8OoCu2X
+	 FrQajg6vcMns3HcxlCkc/R4V+b5EJLsQ+NW1LqGhxRJKn7QoJurj5+OKjNhLCgZiS5HcT
+	 lO0ORjKUlZKKlPhJZhXEIT61Eo8HdgJgpGKDNJ+iRe5h0oSz+S2f9A0WRSYo8FkbxpbzR
+	 SzYuvVly3P3yoDF2ukdsdzaSmgg9o5b9fedi1G4sdqZN/2zxGSgAItC+yqkO54kent54M
+	 pVKrEXx9W46NdoV1t3k3ehZc6FZ2a/3gPxLfdZc1UOSH/k3LBROQVhBogrIVRxXj7ow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797318369;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=bW9CsK+O6+Adf1APThm+jOteIOJRnHpIYsup3THnSQM=;
-	b=Xa3ce5jjsRGqnTCkmRg/RQ26lGontBhwJyWpBaH7tSMzl74aeLFx/MxrVSBRbSlQZDt1
-	 SAJ5LKRXp+hOzO3RSRLtCN7Q6CiN93UJ5BdDNBt+VE4B2X/SmEp1AzN+mqbEWBUWJuwV5
-	 jlKqhrR1RMqlHbXFoVq1WXWMAhAkM3p2mbwXpkL6Y4coCPiC6YPAS9C2KYlzndd4cfAub
-	 uiih+sR6i2CPpDm15MLxCbtjyN0Zk4XRkLolI+HgRR8yh5/NS5XftAqcfdE5kK1jANiy0
-	 cU+7V6D6CkTV1LNuE7KBfOSYBJnQ1z8+CFNyemlFlRFUTEtrn3etxF6QQRkvAQJJgdw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797362008;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=8NRE/HsRfxbvXDO5rn3UvgarUahNwicaID+ukkox3B8=;
+	b=4lZWpw8gOGZIg02cIbr6D1M4yOSz6Qr5ih1H8ztxfLaciPqAMLrNsg5i3CG70v8bzPV2
+	 /hdQy/90GEnQVgLajPxhuovNvNHYbKXHnUjAp3q8m9zXLi2laSmy+ZxC20rsf4j32YsUt
+	 Qix6UPpFxrZ8J3x8EFr+ygbE07ZwAATmjdEB8CGXaRY7CvNyZV6yhuPHMzBfQF5YBacPE
+	 2cth5i7bTWP8/oQJhw+i9Bef0hi2OA0Jvkbih+xW5NnX1Jpryv0izSfoQEhjtnq4ekX2A
+	 suCZ4OyumN71zisIEc7eW+JQ+zeEmUxUnO6tD1yOFWdHERNZa9Q5Kf4FsbU4AQpbY5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FwUlzGVe;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 519BF606A31D;
-	Tue, 15 Dec 2026 07:06:09 +0000 (UTC)
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=jpE6PVe7;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2B32D606A31D;
+	Tue, 15 Dec 2026 19:13:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B32D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FwUlzGVe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B83A91F00936;
-	Tue, 15 Dec 2026 07:06:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797318369;
-	bh=bW9CsK+O6+Adf1APThm+jOteIOJRnHpIYsup3THnSQM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=FwUlzGVe9Z6+Ga0vTn6JCLBG/9EQB/byKPvh3htRwAxFKc98ZC69zjltroLGHm6SA
-	 DKdGtuYnl019EXJH8/BYsaGwrgLJ5daRslH130T8ds2YXdUkkU41eGFONVqw+pcCdl
-	 +BqXL+BImBZXMNrho8wx/YqG/BX+nkgw/tZ+labh2gUrNwyphiujC/01UVdJCv88v5
-	 dHDM3yfbiFmRhUbyIY0AVHHF0Asn5WSsyJzNh85PoAUqMuBDQbFobqoq+Oa7ovPdhx
-	 AG/rqN/ppULEQaHrMKADi5FiV9zsOqZ1jYv4lI1kGGXV2Qb/j+1cd5VFzRQH44Z6U0
-	 eBWNv46C5sS6A==
-Date: Mon, 14 Dec 2026 23:06:07 -0800
-From: Drew Fustini <fustini@kernel.org>
-To: "lianfeng.ouyang" <lianfeng.ouyang@starfivetech.com>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Borislav Petkov <bp@alien8.de>,
-	Tony Luck <tony.luck@intel.com>, Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
-	linux-edac@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org
-Subject: Re: [PATCH v2 1/2] dt-bindings: edac: Add RISC-V RERI error bank
-Message-ID: <ayDm34BWgoYMiDqv@thelio>
-References: <20261214073629.3042-1-lianfeng.ouyang@starfivetech.com>
- <20261214073629.3042-2-lianfeng.ouyang@starfivetech.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=jpE6PVe7
+Received: by linux.microsoft.com (Postfix, from userid 1127)
+	id 2067920B716C; Tue, 15 Dec 2026 11:13:21 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 2067920B716C
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1797362001;
+	bh=8NRE/HsRfxbvXDO5rn3UvgarUahNwicaID+ukkox3B8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=jpE6PVe7Uuur6Iqt3vsQeKeBynXd/9L2PnKL87XzC2pxVRvwRicwof1vBcOpXA0HQ
+	 yyq5LYPYVduRWwSsmd2yLrFcDKRTDagkd2TiomNGoXh2UUu/94d9KCPEtT0F8EDAkI
+	 ZCHMtudWl1mnONuZVD+Oqk5a2NEcf35hWnaNe8Rw=
+Date: Tue, 15 Dec 2026 11:13:21 -0800
+From: Saurabh Singh Sengar <ssengar@linux.microsoft.com>
+To: Pasha Tatashin <pasha.tatashin@soleen.com>
+Cc: kees@kernel.org, rppt@kernel.org, juri.lelli@redhat.com,
+	nik.borisov@suse.com, tglx@kernel.org, vschneid@redhat.com,
+	kprateek.nayak@amd.com, vincent.guittot@linaro.org, bp@alien8.de,
+	jpoimboe@kernel.org, cgroups@vger.kernel.org, tony.luck@intel.com,
+	david@kernel.org, mingo@redhat.com, akpm@linux-foundation.org,
+	linux-mm@kvack.org, seanjc@google.com, ljs@kernel.org,
+	zhangguopeng@kylinos.cn, dietmar.eggemann@arm.com, mhocko@suse.com,
+	vinicius.gomes@intel.com, vbabka@kernel.org,
+	linux-kernel@vger.kernel.org, peterz@infradead.org,
+	surenb@google.com, hpa@zytor.com, x86@kernel.org,
+	dmatlack@google.com, tim.c.chen@linux.intel.com,
+	kexec@lists.infradead.org, pratyush@kernel.org,
+	dave.hansen@linux.intel.com, rostedt@goodmis.org,
+	gmonaco@redhat.com, jgross@suse.com, mgorman@suse.de,
+	graf@amazon.com, linux-edac@vger.kernel.org, liam@infradead.org,
+	ridong.chen@linux.dev, blum@kernel.org, longman@redhat.com,
+	bsegall@google.com, srivatsa@csail.mit.edu,
+	jloeser@linux.microsoft.com
+Subject: Re: [PATCH v2 4/8] x86/cacheinfo, mtrr: Skip stop_machine rendezvous
+ in cache_ap_online() when MTRRs match
+Message-ID: <ayGRUUBYSMetB4LM@linuxonhyperv3.guj3yctzbm1etfxqx2vob5hsef.xx.internal.cloudapp.net>
+References: <20261019011446.834487-1-pasha.tatashin@soleen.com>
+ <20261019011446.834487-5-pasha.tatashin@soleen.com>
 X-Mailing-List: linux-edac@vger.kernel.org
 List-Id: <linux-edac.vger.kernel.org>
 List-Post: <mailto:linux-edac@vger.kernel.org>
@@ -62,84 +75,101 @@ List-Unsubscribe: <mailto:linux-edac+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-edac+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha256;
+	protocol="application/pgp-signature"; boundary="s80DGtgJQ10uoz9g"
+Content-Disposition: inline
+In-Reply-To: <20261019011446.834487-5-pasha.tatashin@soleen.com>
+
+
+--s80DGtgJQ10uoz9g
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261214073629.3042-2-lianfeng.ouyang@starfivetech.com>
+Content-Transfer-Encoding: quoted-printable
 
-On Mon, Dec 14, 2026 at 03:36:28PM +0800, lianfeng.ouyang wrote:
-> From: Lianfeng Ouyang <lianfeng.ouyang@starfivetech.com>
-> 
-> Add a binding for the error banks that implement the RISC-V RAS
-> Error-record Register Interface (RERI). An error bank logs the errors
-> detected by a hardware component in its error records, and signals them
-> with a high-priority and a low-priority RAS signal. Each error source of
-> the component is wired to one error record of the bank.
-> 
-> The RERI registers do not tell which error source a record belongs to.
-> Describe the component with the standard "label" property and the error
-> sources with "riscv,record-names", one name per record, so that an error
-> can be attributed to the hardware that reported it.
-> 
-> The first user is the StarFive JHB100 SoC, which collects the SRAM ECC
-> and datapath parity errors of its partitions in RERI error banks. Its
-> error banks are clocked and reset by the Peripheral-1 clock and reset
-> generator. They do not record errors while the clock is gated or the
-> reset is asserted, and asserting the reset clears the error records.
-> 
-> Signed-off-by: Lianfeng Ouyang <lianfeng.ouyang@starfivetech.com>
-> 
-> ---
-> Changes in v2:
-> - Make it a common binding for RERI error banks: rename it to
->   riscv,reri.yaml, add the "riscv,reri" fallback compatible and rename
->   "starfive,record-names" to "riscv,record-names" (Drew)
+On Sun, Oct 18, 2026 at 09:14:42PM -0400, Pasha Tatashin wrote:
+> During initial boot (cache_aps_init()) and across warm CPU offline/online
+> cycles, the AP's hardware MTRR MSRs have already been programmed to match
+> the saved mtrr_state. Stopping all online CPUs in stop_machine (and
+> flushing caches on the AP) when the AP's MTRRs already match mtrr_state
+> is unnecessary.
 
-Thanks for making this a common binding.
+The same check can help at boot as well. Once all the CPUs are up,
+cache_aps_init() stops them all with stop_machine(), and each CPU sets
+up its MTRRs and PAT again in cache_cpu_init(). That takes
+cache_disable_lock, so the CPUs do it one at a time, and each one may
+flush its caches while the others wait. With 640 vCPUs that adds up to
+about 50 ms.
 
-> - Add the clocks and resets properties, required for the JHB100
->   (Sashiko)
-> ---
->  .../devicetree/bindings/edac/riscv,reri.yaml  | 96 +++++++++++++++++++
->  1 file changed, 96 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/edac/riscv,reri.yaml
-[..]
-> +required:
-> +  - compatible
-> +  - reg
-> +  - interrupts
-> +  - interrupt-names
+Since the MTRRs normally match already, all the CPUs can instead check
+them at the same time with mtrr_generic_state_matches() from this patch
+and just set up their PAT. The stop_machine() rendezvous is then only
+needed if a CPU doesn't match. Something like this on top of your
+patch:
 
-This requires both interrupts for every error bank, but RERI does not
-say how the RAS signals are wired. I think interrupts and
-interrupt-names should only be required for the JHB100.
+--- a/arch/x86/kernel/cpu/cacheinfo.c
++++ b/arch/x86/kernel/cpu/cacheinfo.c
+@@ -802,15 +802,41 @@ static int cache_ap_offline(unsigned int cpu)
+ 	return 0;
+ }
+=20
++static void cache_check_mtrrs(void *info)
++{
++	atomic_t *mismatch =3D info;
++
++	if ((memory_caching_control & CACHE_MTRR) &&
++	    !mtrr_generic_state_matches()) {
++		atomic_inc(mismatch);
++		return;
++	}
++
++	if (memory_caching_control & CACHE_PAT)
++		pat_cpu_init();
++}
++
+ /*
+  * Delayed cache initialization for all AP's
+  */
+ void cache_aps_init(void)
+ {
++	atomic_t mismatch =3D ATOMIC_INIT(0);
++
+ 	if (!memory_caching_control || !get_cache_aps_delayed_init())
+ 		return;
+=20
+-	stop_machine(cache_rendezvous_handler, NULL, cpu_online_mask);
++	/*
++	 * The firmware normally sets up the same MTRRs on all CPUs, so they
++	 * already match mtrr_state, which was read from the boot CPU. Check
++	 * all CPUs at the same time, and only stop them all if one of them
++	 * differs: cache_cpu_init() runs on one CPU after the other and
++	 * flushes the caches, which adds up with many CPUs.
++	 */
++	on_each_cpu(cache_check_mtrrs, &mismatch, 1);
++	if (atomic_read(&mismatch))
++		stop_machine(cache_rendezvous_handler, NULL, cpu_online_mask);
++
+ 	set_cache_aps_delayed_init(false);
+ }
+=20
 
-> +  - label
-> +  - riscv,record-names
-> +
-> +allOf:
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          contains:
-> +            const: starfive,jhb100-reri
-> +    then:
-> +      required:
-> +        - clocks
-> +        - resets
+On a Hyper-V guest with 640 vCPUs (AMD EPYC 9965), smp_init() goes
+=66rom 837 ms to 780 ms with this on top of your patch (mean of 3 boots
+each). The boot logs show no new warnings, and after boot the PAT and
+the MTRRs read back the same on all 640 CPUs as without the change.
+If you think it fits your series, feel free to fold it in. Otherwise I
+can post it on top once yours is in.
 
-Add the interrupt properties here.
+- Saurabh
 
-> +
-> +additionalProperties: false
-> +
-> +examples:
-> +  - |
-> +    #include <dt-bindings/clock/starfive,jhb100-crg.h>
-> +    #include <dt-bindings/reset/starfive,jhb100-crg.h>
-> +
-> +    reri@130e0000 {
+--s80DGtgJQ10uoz9g
+Content-Type: application/pgp-signature; name="signature.asc"
 
-The node name should be generic so I think edac@ would be better.
+-----BEGIN PGP SIGNATURE-----
 
-Thanks,
-Drew
+iHUEABYIAB0WIQSOqWrMiH3/c1LKmklbHLbp+maJpgUCayGRTAAKCRBbHLbp+maJ
+pnJJAP49ac6nQXs6MAa3/anR7zqn3JY4P18xO3qZLYAFLVy9YQEAtJ1cNOnlMU1s
+7OlNeNwj5ZyEYNuWa186PZjC4/KU4gk=
+=KdfD
+-----END PGP SIGNATURE-----
+
+--s80DGtgJQ10uoz9g--
