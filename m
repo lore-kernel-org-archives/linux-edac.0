@@ -1,75 +1,75 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797376591;
-	b=uXr97tZ/QSnO4j4nlbPq5mEQjKG0d1aKgxy9T2r5EY18YerljUHnS/YhtiZXA0n0tNpo
-	 /T1EchXtpHtAFTZomGlvQScyMZPe1YY10NAb8LBIxFneNszrSrOV6VWEE31DOcGxdBqQ3
-	 35FUOjSvJxeI4Db4Px0iZmnt4kOx1UiDzJ87b/llOOXtSszqG5kbp5rYhk9oG9a4hS4Pz
-	 QerOgvHAEHLFMLCV89axMj3D3wYYRCqiu7npPe7qkECfnTPYJHOIaSDwA0tDDU8ssmo1F
-	 zjgCz1wrNwfei7RhBXZCKTX777w7chac4f8bJ8AccA6VTYJMUt3JMmmDB1YXpRvIXSw==
+	t=1797376593;
+	b=5PoYMDsIHKr9TnS9f8nWKEhmr/fD+ZJOUopoS4F1s82rSUW7Ll65K0NEgzY2yVDaxWh+
+	 HgA/LiP0xqWf0QGW9WZL+taZz+et+gxAzkGlgHDi1q0EqTDji9A1vTFIkWbx+kmFgJdjc
+	 o3WzT55hdGVBkCKoyD/i/jpv+qIeDmXvB242W2Dq6l4aMs1xXCXyZe2ySZeuoBq5MIxiq
+	 wck5KdibLZipAEVo52UEhP+4IM+vD86vgHiEjckuNZNYvsZWVcRSc2c1xta/9fbZhm21b
+	 no1gZutQeUgcUBgBaXsMXZZCfMJavciHQ4JLJopCzTCxD7BDFfqEJdZVhoSmOP3g8rQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797376591;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797376593;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=oAKnyQeiBUbPTo4V5yTANSd8NeoGycoLq08tKeyJ59s=;
-	b=SsEvrAEQv6+aNsjCb5RqS21m8ajVMEMYwbtrNKfaJs0gqav7S2zThg9KBuhzD7vVJzjG
-	 Jyxe3vKlLMuL9PVVRgTnCQ/CKEHl1CGhkpX6YqHOajGREO7HPBKsI5CdxJgoKyl5TOzlx
-	 8GzK5mLdQHN6Cna3nJ0n44QdzM3eef9cFZrTmkrqXYHK2i+GosSpSmnes+r48GcqJzhNX
-	 widKUD3GB6ciLH1oBpjRF8pjnApPgfvuzCC0AjoWj5tEhso+xy9kS1SEeaO8yLO+ar12v
-	 T5cWuHHtj8PFN/KJzuVL6vI+mDxmhYDlS6+fxPOD+rP0AlHZivimtB+GTv4p9lV1n5w==
+	bh=b9mZvxQE3IUvNDpNqsj0szLehSiuZkobv/P7AbCJE8w=;
+	b=knnbJO4BhXRQy7Ka2p3wjPOh85imtmrXXHFZkA15O/xC1RVvwngk+D3Bcm2jXZk0Fw9b
+	 yvzmyUh1E8isNBZFtLBNN361sN0oNN82708YUxs1nJRrcBEiWs5yTv4ng1pKu9J9msPb5
+	 rck8jA4j7CrPpRS2mfz5ODn1j7X7X0qjS3nKNBTUnbtyknj4X/On451k/+neOeJ9TkCSa
+	 miFFIN9xUL1y+RxZhnmqygTExVXsC8YKZSmgXFrSVCVKop9I6VfWo7a2CXFv5+0+XiNk/
+	 zuzNoKNWjk17J0X4ZZI8Fbx+JWYCtGyMvEcnJsP2QKp8lLhsE+OHseriHEaQiHNPcDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=GuUT7zSN;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KZ5I1E92;
 	arc=none smtp.remote-ip=209.85.161.72
 Received: from mail-oo1-f72.google.com (mail-oo1-f72.google.com [209.85.161.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95674606A31F
-	for <linux-edac@vger.kernel.org>; Tue, 15 Dec 2026 23:16:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95674606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AED3606A331
+	for <linux-edac@vger.kernel.org>; Tue, 15 Dec 2026 23:16:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2AED3606A331
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=GuUT7zSN
-Received: by mail-oo1-f72.google.com with SMTP id 006d021491bc7-71e0362f735so942054eaf.0
-        for <linux-edac@vger.kernel.org>; Tue, 15 Dec 2026 15:16:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KZ5I1E92
+Received: by mail-oo1-f72.google.com with SMTP id 006d021491bc7-71c802b53deso1064931eaf.0
+        for <linux-edac@vger.kernel.org>; Tue, 15 Dec 2026 15:16:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797376589; x=1797981389; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797376592; x=1797981392; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=oAKnyQeiBUbPTo4V5yTANSd8NeoGycoLq08tKeyJ59s=;
-        b=GuUT7zSNhrGr3dW04foYtTRm2ybGGiQYr8TtF+/Isgs1IbChzWy79b91ilexOBNGlW
-         L8FYctTJBgWbEChKAF1hku04fy+KF53SwJ3p38d35pncqfBXY4skE0agSOij1d7m+N8f
-         sI56YFiG5aEgTaWUk+30xn4osmaPZ7RxB4e2+Ve7YA36MEXjYHnXKc0gEqmcTPSDcPjS
-         OF7NjqKKdG6qzMEQOmQ6w3ScWGrIf1y6TsCFLi6IZg7usmA1bnO+KV1uy7wrmRkzCByp
-         EB85IduskkhzxVYfgXceWFld8ObVBYfx1qvN/BC1zlmn1uSh4I4oqlEBOqC8GxcLdDr4
-         XiHQ==
+        bh=b9mZvxQE3IUvNDpNqsj0szLehSiuZkobv/P7AbCJE8w=;
+        b=KZ5I1E92Vrvsqt1aPjKHCVUKIyV0bBYy5ErwAuelro19AWe7nvAH/oenBdYseg5UKt
+         ERLg1kkO4+i5cAjFmgJVVDFc28b5A4g2y0EbKInF9gromMlOBv2evsJSsDFINrmh9Wdf
+         eHvSDvzLTXOvBsASrqSJK1woA+bcwoMPL0uNYX0+FuQl3BdwbftLkE0vE2iUnuWRDc+4
+         9loxEREAEnth427VK8CJAIrZvEP5tyWj7PZtwHMNIlXRUG+8GwPgsIiEXv1z8xO/mT/A
+         zr/xPGose6RuyhgwZekD3CCLhzEpIX462JZsMTgTVdewa5zmfXNbGy+rxfFJR8Iw3f4h
+         MceA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797376589; x=1797981389;
+        d=1e100.net; s=20260707; t=1797376592; x=1797981392;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=oAKnyQeiBUbPTo4V5yTANSd8NeoGycoLq08tKeyJ59s=;
-        b=otebtvcxeHmfGKtNhQWHvV6NQ7ReUNhGdOjCXS3jH87iaVs3hedQONrb3oseM+qwV5
-         dF5vzoL4zc6FoZz0vnB8gxCUKe5uqsTK3c9Spfrf274R6D4KOg7itKaSD8nkJSqf8+re
-         XLBoITFvc9YoM/UCQJwWE4cJZTbK4L1dKi02kYyN++Gn667UiLDeYfxEe/SUDpvlQrgS
-         ElueNgVHrZ3RNBmgZRvxQO02zYPPm9uqDD5P5Jp7YTl8C1w0j5qnx2QdDWCnDbeqFMLn
-         kTm4tT+1W1LDNMtHqZDMIFVy/kaXInrDlhUqxG11uJQwme8v6H/ew1/mhoXjUTXQfHg6
-         4usg==
-X-Forwarded-Encrypted: i=1; AL+hErGnmiLmYF14LLyUULRukI6jnmikYNFyqisqjyP5CXJp0xCth5BaDXF1TSzW7oDTyjCn0+W6pBnXMZ5a@vger.kernel.org
-X-Gm-Message-State: AB4q+uFVRayD5Q2NsyYkkwS/QI6COnxEsPva9qB6sbm/ue1GEfVVqub3
-	SoHEGZxIFMijozij/4IaRpHGBCsrt70TEwReKRfO66e+7NZUraV5aRvK8secxFxiVlsjaNVuLHt
-	RPdKkPZ8TWX+enubCrhVJet50X36ZUL/rbQ==
-X-Received: from ioo22-n1.prod.google.com ([2002:a05:6602:8656:10b0:9ca:dc6e:2262])
+        bh=b9mZvxQE3IUvNDpNqsj0szLehSiuZkobv/P7AbCJE8w=;
+        b=jAI2h36ocuKe0K1pDzDJNThlIjX39g8TsSCPnhuryUfx9wWTupDj4fErlE14i1q12l
+         i/+cxEd0XGeueu9Q2lgI92WLXdNbaMbDM0F/WST22nQenz1zoudLkxyI55ZzQTIgg5bh
+         0cLWwLT8SaTPScgFCunDW19lkhp3yMgKAN+WzYNHZsLVLV2EpTz9rTdMm1EjB9B11p6c
+         Kx6X1GKQWxqRfRNxg4I4CSVTCxNMp7Jg16t+q+C8LUQ77swzSB8JnN9GIMQVmImn3xUC
+         rohVb9d7FQrn0FcdKrinSJnptYo9OFaKOc+Qe+zA3Ro6pOeGXhL2tULAYWlt1wArPc9y
+         CTxA==
+X-Forwarded-Encrypted: i=1; AL+hErHFWiGpHjyaS2zf6neuYWM63jCm0PRA4dfIBKbeOizinBH5LYVrJz0y5QIqBmm6ba7aNvYNOigGeGrt@vger.kernel.org
+X-Gm-Message-State: AB4q+uFXKkdD3k0JHEom/5gB4hhgMlfr/bLAisKCo4ajHnD6HruEyjtq
+	sx1pNHF5eQdFqHrew5jWRIu05IK33JMKupYUE7Nsi9l7QXwtGv43zahRnLd/l2Ie1vYlPeA8Qpr
+	149s7QC3dw4GgRBzxxjaHf1RVB+bFuRd53g==
+X-Received: from jabfs7.prod.google.com ([2002:a05:6638:65c7:b0:622:e2ef:b207])
  (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6820:160b:b0:719:1627:6c11 with SMTP id 006d021491bc7-71fe4ebb401mr345626eaf.11.1797376589003;
- Tue, 15 Dec 2026 15:16:29 -0800 (PST)
-Date: Tue, 15 Dec 2026 23:16:27 +0000
-In-Reply-To: <20261204181556.1418843-6-yazen.ghannam@amd.com>
+ 2002:a05:6820:4104:b0:716:d5d7:6104 with SMTP id 006d021491bc7-71ff1f2598emr234846eaf.15.1797376591877;
+ Tue, 15 Dec 2026 15:16:31 -0800 (PST)
+Date: Tue, 15 Dec 2026 23:16:30 +0000
+In-Reply-To: <20261204181556.1418843-7-yazen.ghannam@amd.com>
 X-Mailing-List: linux-edac@vger.kernel.org
 List-Id: <linux-edac.vger.kernel.org>
 List-Post: <mailto:linux-edac@vger.kernel.org>
@@ -79,10 +79,10 @@ List-Unsubscribe: <mailto:linux-edac+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-edac+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-References: <20261204181556.1418843-1-yazen.ghannam@amd.com> <20261204181556.1418843-6-yazen.ghannam@amd.com>
+References: <20261204181556.1418843-1-yazen.ghannam@amd.com> <20261204181556.1418843-7-yazen.ghannam@amd.com>
 X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-Message-ID: <20261215231627.142946-1-rathodpriyank@google.com>
-Subject: Re: [PATCH v3 5/6] PCI/FLIT: Signal Flit Error Counter events with ERR_COR
+Message-ID: <20261215231630.143220-1-rathodpriyank@google.com>
+Subject: Re: [PATCH v3 6/6] PCI/FLIT: Manage Flit Logging on Endpoint Upstream Ports
 From: Priyank Rathod <rathodpriyank@google.com>
 To: Yazen Ghannam <yazen.ghannam@amd.com>
 Cc: Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org, 
@@ -92,51 +92,26 @@ Content-Type: text/plain; charset="UTF-8"
 
 Hi Yazen,
 
-I spotted a few spec and lifecycle edge cases here:
+A few things I noticed on Endpoint support:
 
-1. RsvdP check in flit_err_cor_usable():
-   PCI_ERR_ROOT_COMMAND bits 3 and 5 (ECS_LEGACY_SFW / ECS_SIG_OS_SFW) are
-   RsvdP unless RC ECS Handling Capable (PCI_ERR_CAP bit 24) is set on the
-   Root Port (PCIe r7.0 Table 7-155). The root_cmd check should be gated on
-   that capability bit, with PCI_POSSIBLE_ERROR() checks on ctrl/root_cmd.
+- Strongly seconding Sashiko's vfio-pci catch: PCI_EXT_CAP_ID_FLIT isn't in
+  pci_ext_cap_length[], so unassigned_perms leaves the capability raw RW
+  for guests. An untrusted guest could set trigger=1 to spam host AER or
+  flip SIG_SFW_EN.
 
-2. SIG_SFW_EN / RC ECS fallback on Ports:
-   When flit_err_cor_usable() returns false because firmware claimed events
-   via SIG_SFW_EN or RC ECS Handling, patch 6 bails out cleanly for
-   Endpoints, but Ports fall through to IRQ mode (pci_flit_uses_irq() ==
-   true). flit_probe() then toggles EN, programs INTR_EN, drains the FIFO,
-   and leaves SIG_SFW_EN set -- hijacking firmware's counter and
-   dual-signaling both OS IRQ and SFW.
+- Non-FLR resets: the commit message notes FLR doesn't disturb Flit
+  Logging, which is true, but pci_reset_function() also falls back to PM
+  reset, SBR, and ACPI reset (and DPC / bus resets do SBR), all of which
+  reset Flit Error Counter Control to 0. Because flit_service() doesn't take
+  pci_cfg_access_lock(), AER servicing can also race with endpoint resets
+  (including guest-triggered VFIO resets).
 
-   Separating "hardware lacks CAP_ERR_COR -> fall back to IRQ" from
-   "firmware owns the counter -> leave it alone on both Ports and
-   Endpoints" would avoid that.
+- Defensive check in flit_is_endpoint(): per PCIe r7.0 sec 7.7.9 / 9.3.7,
+  the capability is only valid on Function 0 and never on VFs, so guarding
+  !pdev->is_virtfn && PCI_FUNC(pdev->devfn) == 0 is cheap insurance.
 
-3. Devices without dev->aer_cap in aer_process_err_devices():
-   For !dev->aer_cap, aer_get_device_error_info() unconditionally returns 1
-   with status=0. So a Flit-only ERR_COR from an AER-incapable device will
-   also print a bogus "Correctable (no details available)" AER log,
-   increment dev_total_cor_errs, emit trace_aer_event(status=0), and invoke
-   cor_error_detected().
-
-4. Missing teardown & rearm gaps for ERR_COR mode:
-   - Because flitdriver never binds in ERR_COR mode, pci_flit_exit() frees
-     flit_info without clearing EN / ERR_COR_EN. Safe hotplug / sysfs
-     remove, aer_remove(), and kexec leave the hardware armed and emitting
-     ERR_COR with no handler.
-   - pci_flit_handle_err_cor() checks pci_flit_err_cor_pending() outside
-     service_lock, so it can race with pci_flit_rearm() and pause/wipe a
-     freshly rearmed counter.
-   - Besides aer_root_reset() (which Sashiko noted), DPC/EDR resets and
-     aer_fifo overflow also clear PCI_ERR_ROOT_STATUS without rearming.
-   - Skipping config reads in pci_flit_err_cor_pending() / pci_flit_rearm()
-     when a device is in D3 avoids unnecessary config accesses to low-power
-     devices.
-
-5. On Sashiko's is_error_source() / PCI_EXP_AER_FLAGS point: in PCIe r7.0
-   sec 6.2.11.2/6.2.11.5, non-error ERR_COR is gated by DEVCTL.CERE unless
-   SIG_SFW_EN=1, though once patch 6 includes Endpoints a VFIO guest can
-   clear DEVCTL directly. Worth confirming against r7.1 sec 6.2.12.
+- Same pci_flit_exit() / kexec teardown gap from patch 5 applies when an
+  Endpoint is removed or unbound.
 
 Thanks,
 Priyank
