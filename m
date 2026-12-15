@@ -1,133 +1,44 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.20.114.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797289709;
-	b=bv86tySAd4beaNub/i1Ah22MCVsFMaVXX9Hqb1JeckNSYgEFb8qrP7DcEE6GeSzp4eir
-	 Z1w25KYGKFvQaNFsaKxYz5+idwMs186IakIJGUYZaAETD3gzhgtbpdQebCEQunuclWfNK
-	 PxfzIqm4atCeBwrRXt+IPeQNlCJeAJEWs7zz/KT8gPTCSdH34HcY/cW2OClSyFrcM0kuG
-	 REfWw1xy4x0S3i0MhuGIaus2RvTLYoR7CUWqj15oJTHuwXn1Qu6JW8ESQUgmp0M0EEWHp
-	 WDRp7P24FRF8q1RHg1b56llcXtXL6sy5ry4AdgX0RrDWEZBpQ08uinI+jPO2QQgCPaA==
+	t=1797300695;
+	b=v1iTpMqTGX6prNDMJ7FqhrBq8i7J2A3E+XimL7txLlgTK/ggIffgWkYhWgRSG4pyXRaJ
+	 nb4G11FAgL9Hvkmd7ccaXgev1upe8FNaoKpTU5jnT/adG575riecU8DhmTe2nHzHJyD3r
+	 Tgdjqs4kFAqniigvfmV5FMSnX/mtIjcIIui7a8QZB1Ra9rg49mNiixB6Oatu8TPHaHqVI
+	 3ngLEjNsqrVmUekFY7W0X+N041e27KBWCAzR7wEVUtsuIVa+i57LHHbJtiRM0jUyDOo8M
+	 sy4Pc7so6ECFDZTitFEKDAuWsoLvY0R+fiDcapQpnmz2xLo/or7jQWXfNFGkpnbXvQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797289709;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=LfMYZXKbZaxvQi2eDJJThuPgNxcH3N2dR0SRZObyz98=;
-	b=eSQ71iroC70UchtvOoIQwuqHtNHy3wnqWTBVGA1/7f6jf8o1lnAqgtv5IM4DUhhIpmRE
-	 asSAogaSzreS1H3CIEfeSH3abErSzCqjhGLBVnxCdlVdteqGn1sFmP5YMwRABSHrK1vL2
-	 M5WYdlUhCN4mb7YBxO6WVFeVZnrtbeVQrJTFvGMVJAKFY42d50JPQVEH10wXAL52toOtV
-	 fGWcNgCTghSGNnIk3PILKRO+qx/n/CSBNP6J3UvnTeZ1xq6qSxyXdNmefdnTZ0NEwUnaD
-	 t0t7ih28uQBnyJu+jPagWPd0kmfOJG6xnj6bv+bB69p5WVjDhy/vTDjGB6XmEKQvMEw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797300695;
+	h=DMARC-Filter:Received:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-ID:X-B4-Tracking:
+	 X-Change-ID:To:CC:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=C66ec2IJf3JPsH7CkDoDkN9yi5tFmFYdVUnzKf4jGTI=;
+	b=AMhqp9nS4fON3fKbCwKlgit8XWWzJaNghvQ/ZrGqLvool7Wc1Y7wnsmndmOMZ5/2zX76
+	 L345X7Ws4Di+gkLRvJCHMhgLBp+IqyrehB6pEBIo3EcftwdSaA9eZvNTJK3kwdxQCmJ5r
+	 fqrdun+WFFYQts7EsbiKK4I2hxYSiUkLm5G8wsygqz7kEc+4GrwSoEJ00DwMPCK7FyZE5
+	 DH6tp8Jq/u2/jLkWbC9QnxkpBcGf3+WDHO4e9A4IVsRVx5g9RJ2mrqGFCq/sklMHoyQYk
+	 m17JADnS00ZkKNKT+ramF62kUCuz7b+a4/T6nUHOq2n5qjSU2bNn6nVKOdr3TdKo0HQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=HS9CzUl9;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=MU6wd0uB;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=aspeedtech.com;
+	spf=pass smtp.mailfrom=aspeedtech.com;
+	arc=none smtp.remote-ip=211.20.114.72
+Received: from twmbx01.aspeedtech.com (mail.aspeedtech.com [211.20.114.72])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FBCA606A31D
-	for <linux-edac@vger.kernel.org>; Mon, 14 Dec 2026 23:08:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FBCA606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=HS9CzUl9;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=MU6wd0uB
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEN6veA1319634
-	for <linux-edac@vger.kernel.org>; Mon, 14 Dec 2026 23:08:28 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=LfMYZXKbZaxvQi2eDJJThuPg
-	NxcH3N2dR0SRZObyz98=; b=HS9CzUl95XDEFpe1yx9TxQkiPqwna5gG7fSom5JG
-	MukpPxW5MNat+WgqdJI+DJQYsZ/le+8zn8NCQHYWN1zJLTc7hYqC6W2NBQFr5Yuz
-	EYLefy/44OVS3YRJ4ogzN6+Vd4PHnYPjpMFfwZrooX3lKKjw5It6HY34qnxSBUnm
-	2gSp8Ats3U+/KngpKbWFaWZy0wcWb8ipJrgSgJkB6rk98xpawWRx3DA0LuWIT4uh
-	NEH5Khf/SoeDQEZvrmgRbDIiYXegoq4GpDa8EAws2Uu1fxBg+Im9tGR4+EP5qwSL
-	0fp8ygZNvSHYaFZurrLEpEIpsY11uxE0r+M27XhmRjn9Ng==
-Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjegcjxea-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-edac@vger.kernel.org>; Mon, 14 Dec 2026 23:08:27 +0000 (GMT)
-Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-38a3b2cd6aaso199424eec.1
-        for <linux-edac@vger.kernel.org>; Mon, 14 Dec 2026 15:08:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797289707; x=1797894507; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=LfMYZXKbZaxvQi2eDJJThuPgNxcH3N2dR0SRZObyz98=;
-        b=MU6wd0uBue0aUpcjKEoxjvVeqzo46fzMBpaPxM60devOaJhE/gNSkAo//qmLZgCyM/
-         Bi2vke3b2ICeXJLqYDrTy7InsKqmTXDk7Mr8py3Yj83+AEDauV8e1r44YPcFjqhCJKGJ
-         pcx0flNAhC2uYpGpBO7Sws8Kr+gj3ElJBXG5Qrexz+3Wl2fA/e720BCUv90TrjoeCMc0
-         B6g6mjZnI0iLA+FKFu9XzBr6CkYo7B+HjH5CZHJGMiF6CHtC1/fYmIWQ5Ae8FjHJRskm
-         8RcoU2YOxPSZ4iixOh3hrF03qagdoWmBHx5AZKwL4DBw3NUs3jtkC+XUpN11MxiAF3ug
-         LOJA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797289707; x=1797894507;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=LfMYZXKbZaxvQi2eDJJThuPgNxcH3N2dR0SRZObyz98=;
-        b=B88OMr46P/uybUWb3YqNqPpTAqY5ZjJaF48GkGCLuXJ3Q98UhlEMH0v6IWHgR2e7gC
-         ddA1coGyrLGueqIHra4D8+qxMHgEGR3YavCPa0dN2ATElO96NYBD+/QOCjMDTX2U1s1/
-         wzB3QmHTk3iExLk0Z7Iy+YiycV7NDVEBwJzxdSbZ0yAeqnBsc9fsHBoPONirNIyTd2d8
-         dyO2DWbJFvdGvGxTTBOy8Cz9XHNo3au2Ilp1zD0dIC3oqFMDoIYesOAfrq09nP/xatCU
-         XzYIHkuEqV/2p7rN2zAnQ+m/LtqHwp4rmY9AF+c0GVcNeI/qMmFosFmhMdREIBLrbG+b
-         TLjg==
-X-Forwarded-Encrypted: i=1; AL+hErEXgvOX8BXyt29k0mHUEiC8e8lUHZqXEVhTPP5jpKnBSUThSkLlcztrpnGxGPD5kjt7HMYI1IXIzMj2@vger.kernel.org
-X-Gm-Message-State: AB4q+uEn0ugTljfopp14VJgMvxOibXO756GpU6Efvk28lCL4Cuz7uN9W
-	rJMcheyqorQUVddyYSKSUkAVCnB6QtmECGOyX0oFXRL8pXCaPkEfmHh/IRrXtfMJjrcHIrSfzzQ
-	i0yoN2nXw/dV05dw9ETNlFFEkHk+rYuTDMSiWKkv+AuieBAPJPHU4CA4iSV4IR4IM
-X-Gm-Gg: AZFdTZf8/G4oguOimFD/Y44IkO+aUixn0qA/hRJEdjrPdDNI0vYkoXgsd0kTlA/B1IS
-	t3KC4bmlf/1BLHTL/SCcbh4T10AnGr/RDpRKxWdlJQoY8ZDas+Ih4/boASP3oezrloKQGO3G1Fz
-	tp664H3munmH2OKqw0R9dv/itVYmXu/y58uySHfAOH1kBV4WQUq6fJNw3cmI3WQPDi+KbCtqB3t
-	jbOhNTTTeh+FalB/6UVKULPogmDtR9WIziv5KCpZFw+Lakpb8z+taLVpG3Eg5jXqDraDr8ILdXe
-	mjnJTEqsK/sk5ulmUe7KzsFUfKKFLooCDkLDRXwu6VP16vtZit86Iwh83A+nFGpJkSaUoZ6NFxi
-	Rm+M+1WWEr1XYJvgsyeBbNeDnQK4yIdz4ILi0P2JE/LGKRrbOzDgpYr9+IYqVsEbAKmHOJnLt5j
-	uFUEOc6nCLzWBqnVF/j5TChA==
-X-Received: by 2002:a05:7300:8182:b0:387:49ca:50e5 with SMTP id 5a478bee46e88-38a40ad6d11mr289696eec.20.1797289707024;
-        Mon, 14 Dec 2026 15:08:27 -0800 (PST)
-X-Received: by 2002:a05:7300:8182:b0:387:49ca:50e5 with SMTP id 5a478bee46e88-38a40ad6d11mr289668eec.20.1797289706545;
-        Mon, 14 Dec 2026 15:08:26 -0800 (PST)
-Received: from hu-ashoraj-lv.qualcomm.com (Global_NAT1.qualcomm.com. [129.46.96.20])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419c9fa2sm177009eec.9.2026.12.14.15.08.25
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 15:08:26 -0800 (PST)
-Date: Mon, 14 Dec 2026 15:08:23 -0800
-From: Ashok Raj <ashok.raj@oss.qualcomm.com>
-To: Borislav Petkov <bp@alien8.de>
-Cc: Shiju Jose <shijujose2008@gmail.com>, rafael@kernel.org,
-        akpm@linux-foundation.org, rppt@kernel.org,
-        dferguson@amperecomputing.com, linux-edac@vger.kernel.org,
-        linux-acpi@vger.kernel.org, linux-mm@kvack.org,
-        linux-doc@vger.kernel.org, tony.luck@intel.com, lenb@kernel.org,
-        Yazen.Ghannam@amd.com, mchehab@kernel.org, jic23@kernel.org,
-        linuxarm@huawei.com, rientjes@google.com, jiaqiyan@google.com,
-        Jon.Grimm@amd.com, dave.hansen@linux.intel.com,
-        naoya.horiguchi@nec.com, james.morse@arm.com, jthoughton@google.com,
-        somasundaram.a@hpe.com, erdemaktas@google.com, pgonda@google.com,
-        duenwen@google.com, gthelen@google.com, wschwartz@amperecomputing.com,
-        wbs@os.amperecomputing.com, nifan.cxl@gmail.com, tanxiaofei@huawei.com,
-        prime.zeng@hisilicon.com, roberto.sassu@huawei.com,
-        kangkang.shen@futurewei.com, wanghuiqiang@huawei.com,
-        Ashok Raj <ashok.raj@oss.qualcomm.com>
-Subject: Re: [PATCH v23 2/2] ras: mem: Add ACPI RAS2 memory driver
-Message-ID: <ayB259sZuh1Jpho8@hu-ashoraj-lv.qualcomm.com>
-References: <20260726212812.89266-1-shijujose2008@gmail.com>
- <20260726212812.89266-3-shijujose2008@gmail.com>
- <20261203063345.GBaxENSUIBMDf1JfvL@fat_crate.local>
- <CAG4KcRLnr1ULtpoP+1SiEBZYfj71aMxjbGdM9+24f3ZNtufPjg@mail.gmail.com>
- <20261204220446.GBaxM4_pbBnrQGJM5N@fat_crate.local>
- <20261214190721.GBayA-aZFdxZeTvuRi@fat_crate.local>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB516606A31D;
+	Tue, 15 Dec 2026 02:11:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB516606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=aspeedtech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=aspeedtech.com
+Received: from TWMBX01.aspeed.com (192.168.0.62) by TWMBX01.aspeed.com
+ (192.168.0.62) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.1748.39; Tue, 15 Dec
+ 2026 10:11:25 +0800
+Received: from [127.0.1.1] (192.168.10.13) by TWMBX01.aspeed.com
+ (192.168.0.62) with Microsoft SMTP Server id 15.2.1748.39 via Frontend
+ Transport; Tue, 15 Dec 2026 10:11:25 +0800
+From: Ryan Chen <ryan_chen@aspeedtech.com>
+Date: Tue, 15 Dec 2026 10:11:21 +0800
+Subject: [PATCH v10] EDAC/aspeed: Add AST2700 support
 X-Mailing-List: linux-edac@vger.kernel.org
 List-Id: <linux-edac.vger.kernel.org>
 List-Post: <mailto:linux-edac@vger.kernel.org>
@@ -137,63 +48,194 @@ List-Unsubscribe: <mailto:linux-edac+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-edac+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261214190721.GBayA-aZFdxZeTvuRi@fat_crate.local>
-X-Proofpoint-GUID: KJZT_wqEUvf1UsaAohNVIIvbYu1cAmBx
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA5MiBTYWx0ZWRfX+sQ7WWgAoXpc
- yvyZHHheuYrgM3iqE2GlqJ8moPcLjUsZ5LZRCo31F4td5xZEmLsfJtaXYoW1yNXvLiyyApPgCwl
- OYcuiSfPjhLFJoSXJJzD893UGUZqB74m9A/B5tz0LJ4fuui0cMaXkbgF//0/LYkRPY3SvA6n/1k
- 4xv8Q3VIfOPYFnpMj2ZoZbQtHbd77eZLBSXonkqnZYQjmptOsvoy1VnpCg5j74u6V/FoLEhcxc1
- qNyD8vk9qwPiYu1xfE7BHvTzZI3PKaW8emCOTDNkGKw88EBCwt41SLpa4qW5U3uBw7FR6WnBPnM
- QJYvSfrvHAo0pbUnQGsLCkbPk60D+S9xX3x4sO8C0XdXl2r91R1RFt2fRB38ubqePbKVfaw9sOu
- 1Bh/0QUms73xqBtrJPdQreh3QWdWsYY46YchvTsl7TRvy+DKijqpfWqW6lozCkRYS46AITf9iCc
- lvMLQ6XK70R8bYQ1mjg==
-X-Authority-Analysis: v=2.4 cv=cssOAF4i c=1 sm=1 tr=0 ts=6b2076eb cx=c_pps
- a=Uww141gWH0fZj/3QKPojxA==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
- a=EUspDBNiAAAA:8 a=uuYq4WzTRrhTXX7AyMUA:9 a=QEXdDO2ut3YA:10
- a=PxkB5W3o20Ba91AHUih5:22
-X-Proofpoint-ORIG-GUID: KJZT_wqEUvf1UsaAohNVIIvbYu1cAmBx
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA5MiBTYWx0ZWRfXwYRKBuMELzpj
- jWk6Eoa1Pne+4oLxIIv1Ps9GO35jvijwIHi2fV9lUBFl2MAvLZUpSi+onAjHV/JxzwNpEYhW1m3
- N+8OiHzG2pZ0xOfHIksyH3oRXPpC8VM=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-14_06,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 spamscore=0 adultscore=0 clxscore=1015 malwarescore=0
- priorityscore=1501 impostorscore=0 lowpriorityscore=0 bulkscore=0
- phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612140092
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-ID: <20261215-edac-v10-1-6cc6b1ed3f41@aspeedtech.com>
+X-B4-Tracking: v=1; b=H4sIAMihIGsC/23RzW7CMAwH8FdBOa+T7Xya095j2iFNnNHDALWo2
+ oR49wXooNJytOXfP1Z8VpOMg0xquzmrUeZhGg77WiC8bFTaxf2ndEOuDUVADhzZTnJMXRB2IED
+ ii1d19DhKGb5vOe8ftd4N0+kw/txiZ7x27wEB6R4wYwcdaGaSLJHYv8XpKJJPknav6fClrikzr
+ SSZRVKVKeTQ9461Da4p9VMyukXqKkkLS6bS58JNaVZSwyLN9U0SS65oyb4t7UMigF+krdImjSX
+ ZXEwqTemeEvFPuiojRW98zzWhLf1KPrb1VeoYi8tkdIH234anJFjOOocqQyTPAaMDq5uSVxJxk
+ Xy7SomMgH1v6J+8XC6/Hh/sam4CAAA=
+X-Change-ID: 20260625-edac-8e960e02e7f7
+To: Joel Stanley <joel@jms.id.au>, Andrew Jeffery
+	<andrew@codeconstruct.com.au>, Borislav Petkov <bp@alien8.de>, Tony Luck
+	<tony.luck@intel.com>, Billy Tsai <billy_tsai@aspeedtech.com>
+CC: <linux-arm-kernel@lists.infradead.org>, <linux-aspeed@lists.ozlabs.org>,
+	<linux-kernel@vger.kernel.org>, <linux-edac@vger.kernel.org>, Ryan Chen
+	<ryan_chen@aspeedtech.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797300685; l=5617;
+ i=ryan_chen@aspeedtech.com; s=20251126; h=from:subject:message-id;
+ bh=NiQ6T7zJ2daYQZUm+BzLKqU3xOtA81c55HFn6trVh8s=;
+ b=i/WLQ3OPwYjWeKPotmkyRC5s01dBeTS/Za1pfNlsb8XqPkelR76YRtN689/yl5UVltXo/qjAu
+ PUyIqgCjqx/Cj5+bHYZwI27m+zci/vb92SwJiitBC5bIJnCE7NqcMUt
+X-Developer-Key: i=ryan_chen@aspeedtech.com; a=ed25519;
+ pk=Xe73xY6tcnkuRjjbVAB/oU30KdB3FvG4nuJuILj7ZVc=
 
-On Mon, Dec 14, 2026 at 11:07:21AM -0800, Borislav Petkov wrote:
-> On Fri, Dec 04, 2026 at 02:04:46PM -0800, Borislav Petkov wrote:
-> > Sounds overengineered and not really necessary. Lemme take a stab at
-> > simplifying it.
-> 
-> Ok, first question:
-> 
-> both background and demand scrubbing are initiated from userspace, AFAICT,
-> either manually or with tools writing into the respective sysfs nodes.
-> 
-> So, how about I rip out that scrubbing monitor thread and all that silly logic
-> around it and let userspace handle that? Userspace can poll the sysfs nodes,
-> it will know when demand scrubbing is done and when that is the case, it can
-> restart background scrubbing. The kernel driver is simply executing commands
-> and reports status - nothing else.
-> 
-> Any arguments against that but for keeping the ugly logic in the kernel?
+Add support for the memory controller in the Aspeed AST2700.
 
-Thanks Boris!
+Unmask only the ECC interrupts and mask everything else, rather than
+trust whatever mask was left set, since the driver doesn't handle the
+other events on that line.
 
-I think it makes sense to simplify as you propose, if something pops up
-we can address them later once we have cleaner code. 
+Signed-off-by: Ryan Chen <ryan_chen@aspeedtech.com>
+---
+This patch is based on the edac-drivers-aspeed branch of
+git://git.kernel.org/pub/scm/linux/kernel/git/ras/ras.git, which has the
+rest of v9.
 
+Claude, an AI coding assistant, was used in developing this patch. It
+drafted parts of the code and of the commit message. I reviewed every
+change and tested it on AST2700 hardware.
+---
+Changes in v10:
+- Rebase onto the edac-drivers-aspeed branch of ras.git, which has the
+  rest of v9, and send the AST2700 patch alone.
+- Link to v9: https://lore.kernel.org/r/20261211-edac-v9-0-c8fa9101bb42@aspeedtech.com
+---
+Changes in v10:
+- Read the failure address before the error counters, as reported by
+  Sashiko.
 
+Changes in v9:
+- Report errors through count_errors() and mark the AST2700 as having a
+  single address register.
+- Also clear the interrupt of every error whose counter is non-zero, so
+  that an error counted after the status was read isn't reported twice,
+  as reported by Sashiko.
+- Retest and update the log below.
+
+Tested on an AST2700 by injecting a correctable error with the memory
+controller's error injection; the failure address is above 4 GiB:
+
+  # mw 12c00000 1688a8a8; mw 12c00080 31
+  EDAC MC0: 1 CE on mc#0csrow#0channel#0 (csrow:0 channel:0 page:0x406043 offset:0x510 grain:16 syndrome:0x0)
+
+Each injected error raised one interrupt and was reported once, and
+the interrupt status and error counters read back as zero afterwards.
+---
+ drivers/edac/aspeed_edac.c | 76 ++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 76 insertions(+)
+
+diff --git a/drivers/edac/aspeed_edac.c b/drivers/edac/aspeed_edac.c
+index 9ca7d2e8cf21..4ec35bd25826 100644
+--- a/drivers/edac/aspeed_edac.c
++++ b/drivers/edac/aspeed_edac.c
+@@ -3,6 +3,7 @@
+  * Copyright 2018, 2019 Cisco Systems
+  */
+ 
++#include <linux/bitfield.h>
+ #include <linux/edac.h>
+ #include <linux/init.h>
+ #include <linux/interrupt.h>
+@@ -30,6 +31,22 @@
+ #define ASPEED_MCR_INTR_CTRL_CNT_UNREC  GENMASK(15, 12)
+ #define ASPEED_MCR_INTR_CTRL_ENABLE     (BIT(0) | BIT(1))
+ 
++#define AST2700_INT_STS			0x04
++#define AST2700_INT_CLR			0x08
++#define AST2700_INT_MASK		0x0c
++#define   AST2700_INT_ECC_RECOVERABLE	BIT(5)
++#define   AST2700_INT_ECC_UNRECOVERABLE	BIT(4)
++#define   AST2700_INT_ECC		(AST2700_INT_ECC_RECOVERABLE | \
++					 AST2700_INT_ECC_UNRECOVERABLE)
++#define   AST2700_INT_ALL		GENMASK(16, 0)
++#define AST2700_MCFG			0x10
++#define   AST2700_MCFG_ECC		BIT(6)
++#define   AST2700_MCFG_DRAM_TYPE	BIT(0) /* 0=DDR4, 1=DDR5 */
++#define AST2700_ECC_STS			0x78
++#define   AST2700_ECC_REC_CNT		GENMASK(15, 8)
++#define   AST2700_ECC_UNREC_CNT		GENMASK(7, 0)
++#define AST2700_ECC_FAIL_ADDR		0x7c
++
+ struct driver_priv;
+ 
+ struct aspeed_mc {
+@@ -211,6 +228,53 @@ static void ast2400_set_irq(struct driver_priv *priv, bool enable)
+ 			enable ? ASPEED_MCR_INTR_CTRL_ENABLE : 0);
+ }
+ 
++static irqreturn_t ast2700_irq_handler(int irq, void *arg)
++{
++	struct mem_ctl_info *mci = arg;
++	struct driver_priv *priv = mci->pvt_info;
++	u32 int_sts, ecc_sts, fail_addr, clr;
++	u8 rec_cnt, un_rec_cnt;
++	phys_addr_t addr;
++
++	int_sts = readl(priv->regs + AST2700_INT_STS);
++	if (!(int_sts & AST2700_INT_ECC))
++		return IRQ_NONE;
++
++	fail_addr = readl(priv->regs + AST2700_ECC_FAIL_ADDR);
++	ecc_sts = readl(priv->regs + AST2700_ECC_STS);
++
++	rec_cnt = FIELD_GET(AST2700_ECC_REC_CNT, ecc_sts);
++	un_rec_cnt = FIELD_GET(AST2700_ECC_UNREC_CNT, ecc_sts);
++
++	clr = int_sts & AST2700_INT_ECC;
++	if (rec_cnt)
++		clr |= AST2700_INT_ECC_RECOVERABLE;
++	if (un_rec_cnt)
++		clr |= AST2700_INT_ECC_UNRECOVERABLE;
++	writel(clr, priv->regs + AST2700_INT_CLR);
++
++	/* the register holds address bits [35:4], in units of 16 bytes */
++	addr = (phys_addr_t)fail_addr << 4;
++
++	count_errors(mci, rec_cnt, addr, un_rec_cnt, addr);
++
++	if (!rec_cnt && !un_rec_cnt)
++		dev_dbg_ratelimited(mci->pdev, "received interrupt with no ECC counters set\n");
++
++	return IRQ_HANDLED;
++}
++
++static void ast2700_set_irq(struct driver_priv *priv, bool enable)
++{
++	u32 val = AST2700_INT_ALL;
++
++	/* interrupts are enabled by clearing their mask bits */
++	if (enable)
++		val &= ~AST2700_INT_ECC;
++
++	writel(val, priv->regs + AST2700_INT_MASK);
++}
++
+ static int config_irq(void *ctx, struct platform_device *pdev)
+ {
+ 	struct mem_ctl_info *mci = ctx;
+@@ -411,10 +475,22 @@ static const struct aspeed_mc ast2600_mc = {
+ 	.set_irq = ast2400_set_irq,
+ };
+ 
++static const struct aspeed_mc ast2700_mc = {
++	.conf_reg = AST2700_MCFG,
++	.conf_ecc = AST2700_MCFG_ECC,
++	.conf_dram_type = AST2700_MCFG_DRAM_TYPE,
++	.dram_type = { MEM_DDR4, MEM_DDR5 },
++	.mtype_cap = MEM_FLAG_DDR4 | MEM_FLAG_DDR5,
++	.single_addr_reg = true,
++	.irq_handler = ast2700_irq_handler,
++	.set_irq = ast2700_set_irq,
++};
++
+ static const struct of_device_id aspeed_of_match[] = {
+ 	{ .compatible = "aspeed,ast2400-sdram-edac", .data = &ast2400_mc },
+ 	{ .compatible = "aspeed,ast2500-sdram-edac", .data = &ast2400_mc },
+ 	{ .compatible = "aspeed,ast2600-sdram-edac", .data = &ast2600_mc },
++	{ .compatible = "aspeed,ast2700-sdram-edac", .data = &ast2700_mc },
+ 	{},
+ };
+ 
+
+---
+base-commit: cbdb63e96c8100411498941bae4a6e272492d1ee
+change-id: 20260625-edac-8e960e02e7f7
+
+Best regards,
 -- 
-/ashok.raj
-ashok.raj@oss.qualcomm.com
-Qualcomm Inc
+Ryan Chen <ryan_chen@aspeedtech.com>
+
