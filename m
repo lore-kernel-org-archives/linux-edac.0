@@ -1,56 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.254.200.92
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797674481;
-	b=P8jfM343oxh4Nz2jLOlM6uDH1Z/9rc65+6bhjx6xbvpHwhprzHV52+am/cwQEuOM+jxE
-	 Rfh40Wmj/1zUNUEqfRmCctFe6kbYKLf5+/LzdCEtw3STvtjPeAXx7xGSFa4wOzji5YVJW
-	 +JaB4mc10gSG+RLjHkSrQT4/05u0s8trydJtplfdbt6f597lpUwH13CF1kHBNq+/ygVm8
-	 hgnL0GmjeQxzI023aMNSxGROjZZoEJol3e0V+n/QpksYPLyaPH4GgriMw+i6mZR6K6dbJ
-	 0McRcbB/WLicsLkDKvRGVhq34kK4d/V7tyk7Oy971FrsIIf47hCO+pmUFBTb9T38B5g==
+	t=1797764924;
+	b=DZBOX6nYlMey5D1mtSx5msIFuezgWzv1Rdj1XmqBDQGBupYV/UuPLnhvv+cxB4uCAXnN
+	 I9Q6bmpvfM/NbAvmUmtvnX9dX4IWYPI1f3YGBfYB5osTG2RlbX3JE0tdgix1m0qf8oUge
+	 7964InVyOWzOjtbafjiMUvLkML+ZelTV1LCjKHMT9NDa6IWFNxK7IzO6vAW03ZnoRS6EX
+	 gCrVAIJXy9TcYX7VFu4qabakn+F7Kl6+ab5HDwEUfUih+WzbUFfrn3XawUPRZ9mJyMfFG
+	 aLqyiOrRthPBHKyd5OGHMCIdAeF/ckJLU156gc+7vOXGiaF5LeagBUE0SdvK1otXiTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797674481;
-	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
-	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-RECHKSPAM;
-	bh=f3e9AWnBPgM7hmMILVMQ2+oCQ36L6MMMmets3GbjGVM=;
-	b=W+HxOLS68q3gyRuvjB5or69bqBuo1QrhQjoVnNvo5i3q97MD2ogajL/kns8aLI1qw7WT
-	 whFaRj8+42y8L5jR3zMrPL7kfAk3AvJ7zyNnHv2Ee7fDXW/4Y9/0NYIo0v7PTStYjoS6N
-	 yOQfd4B84Q279zvSuntUFApacqNDgZqQHqYmIi6Tml8GjQFuK4Qh1tMtaPiSZ/LrU5H7R
-	 rK3+o9uy4XSmw+bJPkLPp6Te11bMujeksrO1JW5oMq5YQ3KLtQWn8xWe1qyjZgNNR37SQ
-	 csimjrBz9in/QQHNBH6gsExOiGTsEyj75+2VQtktc1XGTsXUhtGuv/wLrS8uuOp7WAA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797764924;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Z7uYwWKKIkZgS7aFQ2aD7MBvXJ6jK8sTNrade975JiI=;
+	b=44A58VG3xS52few6ORpVDsZOYA9m7Q3k5hr3MQ/lXNUwMFkVjJ6q9AkMW17b1ZYZdpqs
+	 p8nbfJ/sHeiEHFuzcXoNW7s1jxA1YXMZzzR7KbH9rT1gRvSnqoWrrU2TGc+ohOGfjI+s8
+	 02Lam2ZA8wEBVVxBhhX1mHHCSGr37YSLXkp2FA0SsoEqEGCPzmB5uyxU3tijzTiQw7G80
+	 syNCItmlZdDivzBzimE7qWG3vJaN3awD7zgzkIjcQSBDeC2fDKj/Dt8t8d1x8JD/+GT2B
+	 nuYuw4/xIjii9jMroT5xV+1lqIB6/GCp3CDVIGG5K+FtjwIZI2BlteWqXNg2dxSxa0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=airkyi.com;
-	spf=pass smtp.mailfrom=airkyi.com;
-	dkim=pass header.d=airkyi.com header.i=@airkyi.com header.a=rsa-sha256 header.s=altu2504 header.b=pXS7ImRn;
-	arc=none smtp.remote-ip=54.254.200.92
-Received: from smtpbgsg1.qq.com (smtpbgsg1.qq.com [54.254.200.92])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0WZ9e1Gt;
+	arc=none smtp.remote-ip=209.85.214.175
+Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A05D606A32F
-	for <linux-edac@vger.kernel.org>; Sat, 19 Dec 2026 10:01:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A05D606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=airkyi.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=airkyi.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DE1F606A32F
+	for <linux-edac@vger.kernel.org>; Sun, 20 Dec 2026 11:08:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DE1F606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=airkyi.com header.i=@airkyi.com header.a=rsa-sha256 header.s=altu2504 header.b=pXS7ImRn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=airkyi.com;
-	s=altu2504; t=1797674442;
-	bh=f3e9AWnBPgM7hmMILVMQ2+oCQ36L6MMMmets3GbjGVM=;
-	h=Message-ID:Date:MIME-Version:Subject:To:From;
-	b=pXS7ImRn9FvSR6ClHpWOdJ50wpKD3wAMeFqa6ILQZIaKtVcawO9COwSwFf35gLHCd
-	 WoqSHDLAGAoZ7kXX0DOz0idMyZzFvLD5L8pVqQZiZ//MOd6Cdvp1Z5ARu0jK7gWwIK
-	 fHRabXRNlOGJOhKBovgZ/1T5XNdzmD5aMclUhvHc=
-X-QQ-mid: esmtpsz16t1797674440t85194e72
-X-QQ-Originating-IP: DSYO+L7xn+gQF6RNsuv5jQKkz2wvH9iz0yb3vPiuheg=
-Received: from [172.16.12.90] ( [58.22.7.114])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Sat, 19 Dec 2026 17:59:26 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 17016281428553446580
-Message-ID: <B0D5822E361B17D4+0a609c9f-87ed-4c4c-bdce-e5a46ace75a2@airkyi.com>
-Date: Sat, 19 Dec 2026 17:59:25 +0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0WZ9e1Gt
+Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f554371927so9492375ad.1
+        for <linux-edac@vger.kernel.org>; Sun, 20 Dec 2026 03:08:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797764924; x=1798369724; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Z7uYwWKKIkZgS7aFQ2aD7MBvXJ6jK8sTNrade975JiI=;
+        b=0WZ9e1GtgnNaqrgBvu2LIkCpXI6x51c/L11rrmsEa2mWbP2tID9L8nL2TK8To8TD4D
+         rxb9JdL2ofDuA8SazVzHYfmOgdAFLq/xfutAzJyemZoof4rmFBKC6ecukD3zijTqaT/G
+         QECxsXOV1bzvC1lKYP1656Nf+dAuYdcW8BveWorpBOiBWZ+epNccygR6Ai7o9YbnBHUj
+         6pzlflF1SLHtqFpG2rVlTwvjkoIBprQ3QvKCmW433nQ0vgxITj13zzmTD6aWq7HuHKRy
+         9UTD/qgrI0j9SWPnEqds2gtvEyBN5lLc5ppcIr/HUxkZHErZ0j/JXs3mpz4/EPRWp+2X
+         E9/Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797764924; x=1798369724;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Z7uYwWKKIkZgS7aFQ2aD7MBvXJ6jK8sTNrade975JiI=;
+        b=bmrWru5IhmUodAFLs2u+dTk8B6zzaROIDQ4MSC36zi+R67jJCWbGYY9mjSmwHIiPXk
+         wjBsD3voC84g5xnyIhLw8QOpcCRuuMv4VRhlciOp9TjRJ8SOrICEU4/xMSG6kWxss/UI
+         upET/69Ruey4Kw+XrssPIsyGnAYHbk5THazaNHpWzCOrNNQvjRj+XABaWmEEM5fswS6l
+         xxCCMd9mrC8Gft9QYMBBIh0efpnChb3SinqgKe1Qk181GkcBj0QfmpQ02GLC1iBKNTOP
+         iU5j6kp7kP4BJySWxq107Wo7Asj+AM7YjQ5KEtOR0OR1weAX2zWaOssSejN9FhRoLNol
+         RiKw==
+X-Forwarded-Encrypted: i=1; AL+hErHQEaHb5DvvLtVoWoUYfCoZ5R3QuZl0FnSe7NYgmraqPMh3cvzcA6V6Am1szK28ieeW4HkT7b5AryJB@vger.kernel.org
+X-Gm-Message-State: AB4q+uGsCgBW6zDhRmFyp39bFgyu3NSR5rIciDfXRB0zss/QtVL8RGHi
+	W8xLBmjQkepHqgfK13KbW0DRZSusE/HsyLv3zdkIuy6x0Kn/e65iFBUh
+X-Gm-Gg: AZFdTZcV4PxrxKGYfLcbMm1brRz925t66G9AUM8QhtnptApo6kc9/ezyBGW1gbTKr+K
+	Q1WNCG4KWZwUEJopEdzXUzVuYFCptyhvcVH3I6h3N+Tf9XEfBT8K5RhGKrxgUQ8fSuGUncRC0MO
+	aH1SgJg4uJE418rbmQ84yEQ65+vSwzucAjipjQEtIg+JOTVD8e7hR7YnBJiRaT/Lg3ENDf2Yueg
+	G/hkG6aNoQilw/RyGi5ozq21nnr1KolUYZ7qANAkMyQC/3sAIeQT26CCMxfyiskbOaAtawFERS4
+	FG2p2Kwvnk3aeyyQH8iiZWxNQXCYbEFA7TOV1ixlx4m1LEpG3s1DBmzkNgVTYfkL5Jiu3UcUnZp
+	w/Mk2MVGwcS9QMoxvhddx6pW0fwUM1z25G3MXyY3yRxMjlFUWD4SpK4k7bcFixNu4nBjk1JT7Uw
+	LzEPVxLy0lFgB50MsCI/M/4m6Xbm7NZK8T5Dv0FSH1H2yAePdq2kckDHfbrourporo9LHiLoKCU
+	Xcn/+t83nLdqSBD4UDqt10yQRuYv9CxHYRqBShDsbE0cUv+OJzn6+wvznGA8iUTix/bJc32B3Va
+	/pgVSu3DZwoIwZOYUBqHV95ongD1eTl828PDcFegc59TxKxhp8Y33Trvh/gr
+X-Received: by 2002:a17:903:1a07:b0:2f1:73dc:f36d with SMTP id d9443c01a7336-2f580875433mr30982305ad.10.1797764923684;
+        Sun, 20 Dec 2026 03:08:43 -0800 (PST)
+Received: from localhost ([47.82.67.49])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f59b4b341esm20569605ad.1.2026.12.20.03.08.37
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 03:08:43 -0800 (PST)
+From: Guangshuo Li <lgs201920130244@gmail.com>
+To: bp@alien8.de,
+	tony.luck@intel.com
+Cc: stevewong@hust.edu.cn,
+	shyckless@gmail.com,
+	linux-edac@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	dinghao.liu@sdu.edu.cn,
+	guoshanqing@sdu.edu.cn
+Subject: [PATCH v2] EDAC/device: Fix double free on sysfs registration failure
+Date: Sun, 20 Dec 2026 19:08:33 +0800
+Message-ID: <20261220110833.48631-1-lgs201920130244@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-edac@vger.kernel.org
 List-Id: <linux-edac.vger.kernel.org>
 List-Post: <mailto:linux-edac@vger.kernel.org>
@@ -60,76 +99,111 @@ List-Unsubscribe: <mailto:linux-edac+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-edac+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: EDAC support for Arrow Lake-HX (8086:7d1c) - working out-of-tree
- driver, test hardware available
-To: Emba Consulting <hello@emba.au>, "Zhuo, Qiuxu" <qiuxu.zhuo@intel.com>,
- "linux-edac@vger.kernel.org" <linux-edac@vger.kernel.org>,
- "Luck, Tony" <tony.luck@intel.com>
-References: <SY9PR01MB108527BA385DE411FE1B69FB0A9FD2@SY9PR01MB10852.ausprd01.prod.outlook.com>
- <CY8PR11MB71345DC82A8AFE8146DFCE2D89FA2@CY8PR11MB7134.namprd11.prod.outlook.com>
- <SY9PR01MB10852E9F6484A7DDBF3E8D898A9FA2@SY9PR01MB10852.ausprd01.prod.outlook.com>
-Content-Language: en-US
-From: Chaoyi Chen <kernel@airkyi.com>
-In-Reply-To: <SY9PR01MB10852E9F6484A7DDBF3E8D898A9FA2@SY9PR01MB10852.ausprd01.prod.outlook.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-QQ-SENDSIZE: 520
-Feedback-ID: esmtpsz:airkyi.com:qybglogicsvrgz:qybglogicsvrgz6b-0
-X-QQ-XMAILINFO: MLQK/Qc97rZTKkeKdscXFCo10KCNAfwzq3kFx82s81isDxuG0i8vfxnN
-	s6y3JwNR/kOQXYvibo+7PBZfeY1t21XTCzZaW2bLF1BN3Nnoim6kyfpNFXGCKoS23paXWUU
-	uc2EMiQMrJkarrHODJifawLW8GaZcM6ji2Kc+f0ulyWOKAWuQkIDDv0aiis0DMJCnFVLiV4
-	o6l3ABHJzlYmEe7kekcwVR+tzn80wkENa3bP7jNLOWwkg2jxrnU1C6bbfuVLDnnL7uHv3gI
-	p73WDcLomuYpNaE0NF01sQ50CDbya97hcJRlmPZVEd6NmI6Pb6n69LXldugY5sOuMQg4xdw
-	81lglSDvYaSfdUkA7x0fZuvdgoKvvPKezKy6Pj1sFidCruXqSlAaauNknHCaVE/5UfyJatt
-	VG/k933iF3sRCQvKzC/+lBAQ9nW7OrgaRva0INfoTAqOZhXISdGfG68SG634KQJsiNHx7qU
-	N8tDAQSrzF6haoAdivrebJVcZFCICBLXLGktbDj8iWZquwzbxp8nGhOEZ61zPspR3L/qVUO
-	cE+cvH4lSqSAbvS5qlSnG5Q5e+sWOqiHWs9IYQt8Hxmlfk/y9v1UBy6OKrlow7fjBwHlu6M
-	ANAHshhBiCMl6/UQnoAeLPEu/cuTje91cJ1qqrquai+Lp05SihLGhLj8ocveCBQ2dI8Stui
-	9tzEN5O7Wx+2+u5W98EBNqpPALRyDXOWddiWVHrTPrdL11pl800osJr3WkP5UkZTsGL+Dzj
-	+BcbpsA8gQ5BwaNL35neqaCAGcQ770E4KP1rPu4TSsQ83byfvB59K12Ss3AhDSu7BLgq4D7
-	11AYvaqMpxQKWANemoEsiUqpwrMNt/7xdNJDH+q7YBivYHE9W0CWHreq1lXPiFXAk80Zyae
-	7h0uAm2mi8rNKdGI1txjXRA7GxpPU7ZV8yg1IkNHeQaMOxPfdBnhy+1fp6r0UlvCd4wKwxb
-	v4zM1Np4lnikjrnS7+wCNHpnb/nbgfrz7MsBL865Yzh3UGJgo2wRHdol9lvJORAVcBfg=
-X-QQ-XMRINFO: NyFYKkN4Ny6FuXrnB5Ye7Aabb3ujjtK+gg==
-X-QQ-RECHKSPAM: 0
+Content-Transfer-Encoding: 8bit
 
-Hi Qiuxu,
+edac_device_alloc_ctl_info() allocates dev_ctl and passes it to
+edac_device_register_sysfs_main_kobj() to initialize and register its
+embedded kobject.
 
-On 7/13/2026 11:52 AM, Emba Consulting wrote:
->> What does your BIOS tell you about the ECC type: In-Band ECC or
->> Out-of-Band ECC?
-> 
-> Out-of-Band. The populated DIMMs are physical 80-bit modules and the
-> BIOS reports ECC present (SMBIOS; consistent with out-of-band):
-> 
->   dmidecode type 16: Error Correction Type: Single-bit ECC
->   dmidecode type 17: Total Width: 80 bits / Data Width: 64 bits
->                      (both DIMMs: SK hynix HMCG88AGBAA095N,
->                       32 GiB DDR5-5600 ECC SODIMM, 2Rx8)
-> 
-> Register-level behaviour is consistent with the out-of-band /
-> ie31200-style design: on this die the rpl_s_cfg-family registers are
-> implemented and decode correctly against the physical population -
-> ECCERRLOG0/1 at MCHBAR+0xE048/0xE848 read as zero (no CE/UE observed
-> yet), MAD_DIMM_CH0/CH1 at 0xD80C/0xD810 decode to 16 GiB / 2-rank per
-> DDR5 subchannel (one 32 GiB 2Rx8 DIMM per controller), and the CAPID0
-> ECC bit reads ECC-capable. igen6_edac (in-band) has no 7d1c ID and
-> correctly never binds on this system.
-> 
-> Given that, would you take a patch adding 7d1c to ie31200_edac? The
-> open question from my first mail is whether rpl_s_cfg can be reused
-> as-is: its error-status clear is wrmsr_safe(0x791), while the public
-> EDC register documentation for this family (doc 835538) describes
-> clearing via PCI ERRSTS - if 0x791 isn't valid on this die it would
-> need a dedicated cfg. Happy to build and test either variant on this
-> machine and report back.
-> 
-> Thanks.
+When kobject_init_and_add() fails, kobject_init() has already
+initialized edac_dev->kobj with ktype_device_ctrl, so the error path's
+kobject_put(&edac_dev->kobj) invokes edac_device_ctrl_master_release().
+That release callback drops the module reference and calls
+__edac_device_free_ctl_info(edac_dev), freeing the sub-arrays and
+edac_dev itself. However:
 
-Just checking in on this. Are there any updates? Thank you.
+  1. edac_device_register_sysfs_main_kobj() then dereferences the freed
+     edac_dev to call module_put(edac_dev->owner) a second time; and
+  2. edac_device_alloc_ctl_info() still holds its non-NULL local
+     dev_ctl pointer (passed by value) and jumps to the free label,
+     calling __edac_device_free_ctl_info(dev_ctl) a second time on the
+     already-freed object.
 
+Have edac_device_register_sysfs_main_kobj() release edac_dev on all
+failure paths (returning immediately after kobject_put() once the
+kobject has been initialized, and freeing edac_dev directly on earlier
+failures while flattening the bus_get_dev_root() check), and return NULL
+directly from edac_device_alloc_ctl_info() when sysfs registration
+fails.
+
+Fixes: 17ed808ad243 ("EDAC: Fix reference count leaks")
+Reviewed-by: Suyuan Wang <stevewong@hust.edu.cn>
+Tested-by: Suyuan Wang <stevewong@hust.edu.cn>
+Cc: stable@vger.kernel.org
+Signed-off-by: Guangshuo Li <lgs201920130244@gmail.com>
+---
+Changes in v2:
+  - Clarify in the commit message why __edac_device_free_ctl_info()'s
+    if (ci) check does not prevent the double free (dev_ctl is passed by
+    value and remains non-NULL in edac_device_alloc_ctl_info()), and
+    note the UAF/double module_put(edac_dev->owner) in err_kobj_reg.
+  - Collect Reviewed-by and Tested-by from Suyuan Wang's KASAN
+    reproduction.
+  - Rebase onto v7.4-rc7 and compile-test with W=1 (CONFIG_EDAC=y).
+  - Link to v1: https://lore.kernel.org/linux-edac/20260714121113.1488956-1-lgs201920130244@gmail.com/
+
+ drivers/edac/edac_device.c       |  2 +-
+ drivers/edac/edac_device_sysfs.c | 20 +++++++++++++-------
+ 2 files changed, 14 insertions(+), 8 deletions(-)
+
+diff --git a/drivers/edac/edac_device.c b/drivers/edac/edac_device.c
+index 638be1f47c59..522fc99e174e 100644
+--- a/drivers/edac/edac_device.c
++++ b/drivers/edac/edac_device.c
+@@ -133,7 +133,7 @@ edac_device_alloc_ctl_info(unsigned pvt_sz, char *dev_name, unsigned nr_instance
+ 	 */
+ 	err = edac_device_register_sysfs_main_kobj(dev_ctl);
+ 	if (err)
+-		goto free;
++		return NULL;
+ 
+ 	/* at this point, the root kobj is valid, and in order to
+ 	 * 'free' the object, then the function:
+diff --git a/drivers/edac/edac_device_sysfs.c b/drivers/edac/edac_device_sysfs.c
+index 6359007701ba..37a82fe3c78b 100644
+--- a/drivers/edac/edac_device_sysfs.c
++++ b/drivers/edac/edac_device_sysfs.c
+@@ -252,15 +252,17 @@ int edac_device_register_sysfs_main_kobj(struct edac_device_ctl_info *edac_dev)
+ 	edac_dev->owner = THIS_MODULE;
+ 
+ 	if (!try_module_get(edac_dev->owner))
+-		goto err_out;
++		goto free_ctl_info;
+ 
+ 	/* register */
+ 	dev_root = bus_get_dev_root(edac_subsys);
+-	if (dev_root) {
+-		err = kobject_init_and_add(&edac_dev->kobj, &ktype_device_ctrl,
+-					   &dev_root->kobj, "%s", edac_dev->name);
+-		put_device(dev_root);
+-	}
++	if (!dev_root)
++		goto module_put;
++
++	err = kobject_init_and_add(&edac_dev->kobj, &ktype_device_ctrl,
++				   &dev_root->kobj, "%s", edac_dev->name);
++	put_device(dev_root);
++
+ 	if (err) {
+ 		edac_dbg(1, "Failed to register '.../edac/%s'\n",
+ 			 edac_dev->name);
+@@ -279,9 +281,13 @@ int edac_device_register_sysfs_main_kobj(struct edac_device_ctl_info *edac_dev)
+ 	/* Error exit stack */
+ err_kobj_reg:
+ 	kobject_put(&edac_dev->kobj);
++	return err;
++
++module_put:
+ 	module_put(edac_dev->owner);
+ 
+-err_out:
++free_ctl_info:
++	__edac_device_free_ctl_info(edac_dev);
+ 	return err;
+ }
+ 
+
+base-commit: d89e1d186ec9271bf78e62771779e9fc03bf0fc3
 -- 
-Best, 
-Chaoyi
+2.43.0
 
