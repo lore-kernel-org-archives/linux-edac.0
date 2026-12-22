@@ -1,69 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=206.189.79.184
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797924968;
-	b=xYV8MzdefBQTOe1DARCaFGNy5FKfqUIF2jKATyWSSwnnklNajjPDZOVs0eupqpD66BTE
-	 Gt6ZeMOFukoGsIozMuOFczxSLa0rhNHYNBTiMekB1rwt7kJW3okr9VFD4CIYP9D0qMU8/
-	 WBx1qQLhZ5C2MNhJ1oaMAhVFNjpRQ1rrOs3tKJu3LrxP8DNdBSlZxbZ9uBFbOsp6MLVOK
-	 S/6hlZ60EErH70hsbZML81GWyJpNWrDiiNGXSbSFYM/KerjUzpLze3bhoO54uXjmyXK0A
-	 O9yIQVvteP2tKe27dJAfbE89kBJ/phIWaaLpvlph/p4zAtWl7xXYoz7evfK26K/TkGQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797924968;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Message-ID:
-	 Date:X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=Xoba0IDFVw5Jy3+HUG460N6M+ENsjtn6h8Qz1Zay9NY=;
-	b=aeBRfgd7edLL1nNZywyoS7l2/u9Z8P2H9LRsvZy8PcDPmCWJIEbq8SSYr52vAMGJ83Eg
-	 IDlQqGrnhaKC1OZTL/fyuwCTWwet3WBel4o0aQQ2ox9vOWmdggteL1WsRrrxEYvRdpoFr
-	 aYte0gN8Rn+Uo4pcC8RwGlcMoQKPcSEjEn2ItltQnNj8Pzntt6Z1O5hpfEwJ/9bGAX5wg
-	 eDuWfFAJS+ww0xzP7IpKOxUkDNtWrjtrtMT0/3wq3gtU/klrRvJucwAN+4/5TaWUrz128
-	 z7uYhzmZNqc8tyuatv7bfJkn57jGZEaaSoHPs5WGXUHIDBUBdDlHylINm7sHAn6aQBw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=206.189.79.184
-Received: from zg8tmja2lje4os43os4xodqa.icoremail.net (zg8tmja2lje4os43os4xodqa.icoremail.net [206.189.79.184])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id CD974606A31A;
-	Tue, 22 Dec 2026 07:36:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD974606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
-	Message-ID:Date; bh=Xoba0IDFVw5Jy3+HUG460N6M+ENsjtn6h8Qz1Zay9NY=;
-	b=VDStpCp011fbE6gxgXn8yGTdkSQ17BIWgoyul1GYNyR1Cy5GgAIG0xOikvGBrS
-	Qve18LFmJpxEng3l83BP1wTJZqTzWCC+GnDWCRyusKNYr+B6D148Bxh1jUaLq7UK
-	Gqj6seBEil+3wPhLAawcCtJaFLurUfQtRJoeTEH/Blv+0=
-Received: from [127.0.0.1] (unknown [113.200.174.23])
-	by hzbj-edu-front-2.icoremail.net (Coremail) with UTF8SMTPA id BLQMCkB2viFVKCprhvkaAA--.52249S2;
-	Tue, 22 Dec 2026 15:35:49 +0800 (CST)
-From: Shuo Qin <23159100078@stu.xidian.edu.cn>
-To: Borislav Petkov <bp@alien8.de>,
-    Tony Luck <tony.luck@intel.com>
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=139.219.17.117
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797942327;
+	b=t1uWCPDWlXYtjpw53+loHonFD6ZoiyvyYbgeiIYb6ATe6HWfaugGxzhGhF80Q+V8YjUM
+	 xF4nJfsRUwyk9GSWOhRpF2j7X5+3UUywDDC/d2FZkoMnCmGZAMsYYU86VXcBwoX3dEX6W
+	 /VeTMgiurWwuKAVgV9IkwcWOFxw0ytOKXPtPW1XdGftWE2t1CKgcn4xRRo6jPn/ImzLiC
+	 hlmOpEWL0SEL1BErWFz/d+7Z74I4VytJ8aYc6zhjQcw2iCFxdCF0rRMsPlSpiJW0i2Tt2
+	 FP8X63i4drJ6kcE3EnbcGR7pKjlhD+EyN+neofAG4wXZaiXOYE/kpQAKsDBZV+R/o3A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797942327;
+	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-Id:
+	 X-Mailer:In-Reply-To:References:Content-Transfer-Encoding:
+	 Content-Type:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=pdE+ZmNnjPH7kP9MC2d8nhAG1c38VIqQVvHUV+h6Kmw=;
+	b=i41ueAZ+8DSvqoq3DCus5FPJir3JWDs9s5HYlPZEbKJJ8a+dfsOJBy5f/CJLSF8wZ4QP
+	 HsTEL0C9aUGQxSbMAjTSpz3mf7hqFijHzH8DCDO4m2Vl6ZpTKa/t03qwYylrppiHpK4BB
+	 2rfrHFtBv7MXChZvkeabv7Gg8JLbXr4wY5k6RIp3ujKuwZuqydaXKQJT78ZsGHY4JNH3a
+	 Y5bdaPWPRNMV4z0d9QnhaCRYpQNkFMl0TsrcWrj5hgyIfyQuIRHkV+BEePgwSO1w4tZ1f
+	 tZGSWgH2dkpufv2Q3s1uuSXLrdB2gEcinYTyMX1ij/A2RG4CcXMvaVmP5yPYCIs2S7Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=starfivetech.com;
+	spf=pass smtp.mailfrom=starfivetech.com;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=139.219.17.117
+Received: from CHN02-BJS-obe.outbound.protection.partner.outlook.cn (mail-bjschn02on2117.outbound.protection.partner.outlook.cn [139.219.17.117])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65C7C606A31A;
+	Tue, 22 Dec 2026 12:25:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65C7C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=starfivetech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=starfivetech.com
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
+ b=m7CoisN6hEysDkhpX5JoLW/r6LgzCC8jvMG+j0gZah4G88TJMIhRDB4tTpm76jX93AbC88wL/ryAn+wvtpp4KGey9VDODNw3jY48akN/oKtsSgSDeUncJhvzVnjcggMadTHGcM15H2BqWv1omL5KId13JOrtgeVjUTmwbjjL4rhAXYlsqZpPKu372wcXINJSzbC4eqKYtCF9j7n8sFOyOtV8Ws848HqQeay+pH277X3NmbuB/73k8kmYj3mc2w9AxS08qRrD3827Wq7qZ3NBoldI8oG1AA8fKcCRGeQjUMhX9vIiSRgvM9j2uixCr2ZKkW3HXuLzn33dQZ3MEouYYA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector9901;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=pdE+ZmNnjPH7kP9MC2d8nhAG1c38VIqQVvHUV+h6Kmw=;
+ b=c+eG4unpZn9qxfPtIzakL7XPXCOjPBkaUr60/MoogZb1vNjV52EBURVqo6bduhXWDzrUuA5EP+6NGmvonYW0L01NYoH+u9neNmwK580Fl58r65A85kK6PFeAI7/HqSKcC40pfN/7kxvPxtEUMqCAcEmQAlCAUhbrKVeZlXVqVfRV1dCK1Ron8JU8O0AHQ7+upRdQJpdHuDesEkee8TNFzzCd9qcf79/F8l+A3ej8pKwIvOnGqsK1VBzsMR5X14Z98Gy/stvlu6Ukaok6drXpr8imIlBunlOOL892SvKGLr9a6IyQJckHvrLqc/AIfvvNq4437WTy5XQ8PGO3h7cYvQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=starfivetech.com; dmarc=pass action=none
+ header.from=starfivetech.com; dkim=pass header.d=starfivetech.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=starfivetech.com;
+Received: from BJSPR01MB0756.CHNPR01.prod.partner.outlook.cn
+ (2406:e500:c211:1f::11) by BJSPR01MB0482.CHNPR01.prod.partner.outlook.cn
+ (2406:e500:c211:f::19) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.11; Tue, 22 Dec
+ 2026 12:25:16 +0000
+Received: from BJSPR01MB0756.CHNPR01.prod.partner.outlook.cn
+ ([fe80::d75f:eae6:f1d7:efe9]) by
+ BJSPR01MB0756.CHNPR01.prod.partner.outlook.cn ([fe80::d75f:eae6:f1d7:efe9%4])
+ with mapi id 15.21.0688.018; Tue, 22 Dec 2026 12:25:16 +0000
+From: "lianfeng.ouyang" <lianfeng.ouyang@starfivetech.com>
+To: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Borislav Petkov <bp@alien8.de>,
+	Tony Luck <tony.luck@intel.com>,
+	Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>,
+	Alexandre Ghiti <alex@ghiti.fr>
 Cc: linux-edac@vger.kernel.org,
-    stable@vger.kernel.org,
-    Bin Yu <byu@xidian.edu.cn>,
-    XinCheng Wang <26031212453@stu.xidian.edu.cn>,
-    linux-kernel@vger.kernel.org
-Subject: [PATCH] EDAC/x38: Keep the MMIO mapping in private data
-Message-ID: <179792493703.12556.8004515287966239268@stu.xidian.edu.cn>
-Date: Tue, 22 Dec 2026 15:35:37 +0800
-X-CM-TRANSID:BLQMCkB2viFVKCprhvkaAA--.52249S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxurWxuw4xuF15Kw4UtF4rGrg_yoW5Kr15pa
-	9xG3WYkayFyr17K3Z7Ar4jvF1ay3y2g3yIka9Fy3yIvwnIyryqqF95tFy2yFyrC3yvgF4S
-	y3W5t34UC3ZFkrUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9m14x267AKxVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
-	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
-	1l84ACjcxK6xIIjxv20xvE14v26r1I6r4UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j
-	6F4UM28EF7xvwVC2z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gr
-	1j6F4UJwAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40E
-	FcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr
-	0_Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcVAKI48JM4x0x7Aq67IIx4CEVc8vx2IE
-	rcIFxwCY1x0262kKe7AKxVWUAVWUtwCY02Avz4vE14v_GF4l42xK82IYc2Ij64vIr41l4I
-	8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AK
-	xVWUGVWUWwC2zVAF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcV
-	AFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAvwI8I
-	cIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r
-	1j6r4UYxBIdaVFxhVjvjDU0xZFpf9x0JUD9NsUUUUU=
-X-CM-SenderInfo: ystrkmqrqqiluy6v33wo0lvxldqovvfxof0/1tbiAQUPCWspPAI9sgACsz
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-riscv@lists.infradead.org,
+	Lianfeng Ouyang <lianfeng.ouyang@starfivetech.com>
+Subject: [PATCH v3 1/2] dt-bindings: edac: Add RISC-V RERI error bank
+Date: Tue, 22 Dec 2026 20:25:06 +0800
+Message-Id: <20261222122507.3572-2-lianfeng.ouyang@starfivetech.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261222122507.3572-1-lianfeng.ouyang@starfivetech.com>
+References: <20261222122507.3572-1-lianfeng.ouyang@starfivetech.com>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: NT0PR01CA0026.CHNPR01.prod.partner.outlook.cn
+ (2406:e500:c510:c::21) To BJSPR01MB0756.CHNPR01.prod.partner.outlook.cn
+ (2406:e500:c211:1f::11)
 X-Mailing-List: linux-edac@vger.kernel.org
 List-Id: <linux-edac.vger.kernel.org>
 List-Post: <mailto:linux-edac@vger.kernel.org>
@@ -72,110 +96,205 @@ List-Subscribe: <mailto:linux-edac+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-edac+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-edac+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BJSPR01MB0756:EE_|BJSPR01MB0482:EE_
+X-MS-Office365-Filtering-Correlation-Id: c6526dab-f26f-42dd-8118-08df6026a27d
+X-MS-Exchange-SenderADCheck: 1
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|366016|23010399003|52116014|376014|7416014|18002099003|22082099003|38350700014|10067099003|261026121527099003|261028144727099003|261102123227099003|261021121427099003|261009223027099003|261022105027099003|261026140227099003|56012099006|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	OBpa91F8qnw6PwLp3ofiIroZ6qfa3Eo0Wpz0Bgie+4GPmM/jpdlq/CvA6m3AbaCUnKWYXb0GHwv5hgrOhIxgqtZ7fGt2qDKsuvWwpz0LCNaZ7wjk4xMg/Z02HsxcBi8pbmBLUx9mblBeCoux2Nn0xmC4aASdFGH3BXKN0iv2GBX1c9+6zWyWiVmsQbYYsvic5lG3uZCByIo31mhiSbMD2tegven8WznATAd3aXPUo/hAk927oHtMet3LHtmT5nYGJHlFd5cW//S8Y7Z4Ypfmw2KRs6cDjbWUmhgzUdaQ4scr5dSR9TP07MpmRiVxL4qpzSKusUwwGKh1zS+flJYOTHcN+fpBTOcHl+EUwmE+jZw7FsBfBCJMn7Wv2I1W7ltVZmcsbsVMeTCRdiOpZ4hvHWJ41aV4aIT5v0ThvVhmfTYBVZaWhgnFYSbqj2U6NerbAJURXMGjNnO/RlrFlAm4s0n61Kmq2O/u+FxntP5HN9T01JPkqzCPMHARlJJeH8UVyc8qTCd7WP9Nx+8p/+Q4H/DFf/kPnMeqpfrvKH0+y+t3oO2no9YX5fsxVlx9h+XE
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BJSPR01MB0756.CHNPR01.prod.partner.outlook.cn;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(52116014)(376014)(7416014)(18002099003)(22082099003)(38350700014)(10067099003)(261026121527099003)(261028144727099003)(261102123227099003)(261021121427099003)(261009223027099003)(261022105027099003)(261026140227099003)(56012099006)(3023799007);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?dKYz4TuUJQ2ElVq48vf/OVWT/t/Cy0kolFm99qncN4VyLCUcoA3CokSnaDGZ?=
+ =?us-ascii?Q?Xin98hvVgdux3TyoMgBlCta3Z8QibBXY/JQM/dpaMJAGkX2tLH/ONcdYuwyD?=
+ =?us-ascii?Q?bV78Ib9gxARX/j7HxRzqVldS1MyGfB2MMbcIooYlLPZBSsseA18t3eqi4hWA?=
+ =?us-ascii?Q?A8LwFF/G4BXXdBa2QO+hBW/9u8On6F5+/L+b+jPpGHXk8Sl8oxzj/3C6x+Kr?=
+ =?us-ascii?Q?m8NVwxhE8dVfgvJviA7w8YpvAOv62K7xTdTGdYIFAiO9UI5cV4+aV7Mw0IV9?=
+ =?us-ascii?Q?KTn5P3jM9ZlZHmeboWCEKca21lTNlcYocbzLps7J3SJyJpl8beKsSCIm8FMQ?=
+ =?us-ascii?Q?XvvSf9wo0l/JeF9InaIb7JtJnojwutyY5RoGr+wjUyKyU+x/bSMP17A/gBnl?=
+ =?us-ascii?Q?XRsCZMjo/wIYHpaxYDlttyCNS7rKJCKrof4CuhOa76MPwcsWjE5sBNjgjMRP?=
+ =?us-ascii?Q?i52slWvWn3/++94b3pcvhZJo5o5+eRxaX+mg68njBJ8J9OlRcTewoS6md3X8?=
+ =?us-ascii?Q?/55GETO1/JTsQjanu5uuCSV02GHZQJm4JJugexE6F20sO1s764oaAXX3I10j?=
+ =?us-ascii?Q?apQqSBn3NJoBb81jzvzMz/bFVw2m/z8BQIjK/+an/un53+kPHjNCddYmjx8l?=
+ =?us-ascii?Q?DljuKzghjouA8D7h7kkN3Ager6kDLCwVCp+i/aCDSea2chEHLd9PEL85R752?=
+ =?us-ascii?Q?M3naHO/aebwNuaDygI0zPEqPkLHl6UT5wi1RDd2LbZz2lnvjsfbU0Ck39Goy?=
+ =?us-ascii?Q?C+62Z6s0S+NL+sAstiq7RL7FjE0sca6lQqqQYTBBicj3lFIqUdJMeUKsrPCz?=
+ =?us-ascii?Q?dNHBYwtfw5QChMRVRKA4IOFsBoq0gUBuNKfQn8Y/Qn2UVzqbBtNEldWHzb2k?=
+ =?us-ascii?Q?jSsQv3YeVZCwBiwyD8xFTJeZAbQ+6tPh6kG1oiccWKbals/L47Hwi8IMf+82?=
+ =?us-ascii?Q?/4Ko52yzIJGJKoxzSv7YcnHm/TKTcgHYQmETFaBRPvipy1Ha2xX8dFq+Pjkk?=
+ =?us-ascii?Q?VB64kfMxszLS3u7lK+q5qfTIOOK/0lg5c8JdrJvedxJPlubD/3YzMRVwe7xT?=
+ =?us-ascii?Q?uItQVpUqoTR/3u4cNhTxHs1/JkJtEhYTLSBNA2jv2klWRl3EPtkv2QXldB9r?=
+ =?us-ascii?Q?KWkN1g+6+i5ImMzoPQbNQPNnP9dKu9hzzkVGkLoTtnw1H5isj0sACYTdqOqz?=
+ =?us-ascii?Q?cM2evn3wGi46vbAUm41JLCCK90dfOLuJnjH7RDeJ0+f0BWvw6wSezB8YRuVM?=
+ =?us-ascii?Q?1KQguCJG9fifPNP/uGdx2Bxe8/ZaiudZeVFUBQmAt2CGNXyKPeADZpmxO5Hf?=
+ =?us-ascii?Q?Nq3yqFrDJ5VBVawsMudW3V2FMjYaUDaO7Onf1YcfSwv54B8ujMv1rYwL9s85?=
+ =?us-ascii?Q?P/eTacRKYs0eh8mAWMkvyM0sfXIfpp/QrWeJNw2iIZBk2d1P2nZb+H3yGLFL?=
+ =?us-ascii?Q?aZgZwgDYtveV0ofIlGOZ6ZFgkdXQXMdqM1Oz21A3yNjBmQytpB2ZseuXx0Mz?=
+ =?us-ascii?Q?GpluaifoLvM0hYyhE4mO8n5oFZoeq8st8YbnQsckDWYkynH7qOnDJtoxNDfw?=
+ =?us-ascii?Q?2gWB0mSZOaJjoUnlT7gLeGeuyHeV2Kn602FH0NpE9Bsm74WuH1BQIV5c0+T/?=
+ =?us-ascii?Q?HkaNm6yig2c0u/gJREv8dwSPgfXuY9YbXpCIoiCyDwUOFvEyzpz7z5e1vZ9w?=
+ =?us-ascii?Q?LrwoVOWUspBfwiJulARxAn+NfnUI07uoMUzWLYGF+7pFdyGp6zmz0FJWMX7i?=
+ =?us-ascii?Q?acaAZk0fe2xDEQ3MD0kZFKLERTv7GgL19QJmLZz4Aa3VU1YzDbVS?=
+X-OriginatorOrg: starfivetech.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: c6526dab-f26f-42dd-8118-08df6026a27d
+X-MS-Exchange-CrossTenant-AuthSource: BJSPR01MB0756.CHNPR01.prod.partner.outlook.cn
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 12:25:16.1972
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 06fe3fa3-1221-43d3-861b-5a4ee687a85c
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: rfJmW8qq92orfLLAQNWTlxqJZNp8aZvLJHRMmseT+Ju79odLn/lMnbFWAZHHG/lF+4zRpBn39xTWsR2M2om2Z8y6FujQ3IDkETkzoflEY+8JXinNDak4Iy8XsqNsDoqx
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BJSPR01MB0482
 
-The X38 driver stores the MCHBAR mapping directly in mci->pvt_info.
-The EDAC core releases that field with kfree(), so normal removal
-passes an I/O mapping to the slab allocator after iounmap(). The
-edac_mc_add_mc() failure path has the same invalid free.
+From: Lianfeng Ouyang <lianfeng.ouyang@starfivetech.com>
 
-Allocate private data through edac_mc_alloc() and store the mapping
-in a member instead. The driver continues to unmap the register
-window, while the EDAC core frees only the private allocation. This
-also preserves the existing probe failure cleanup.
+Add a binding for the error banks that implement the RISC-V RAS
+Error-record Register Interface (RERI). An error bank logs the errors
+detected by a hardware component in its error records, and can signal
+them with a high-priority and a low-priority RAS signal. Each error
+source of the component is wired to one error record of the bank.
 
-Fixes: 0bbb265f7089 ("EDAC/mc: Get rid of silly one-shot struct allocation in edac_mc_alloc()")
-Cc: stable@vger.kernel.org
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Shuo Qin <23159100078@stu.xidian.edu.cn>
+The RERI registers do not tell which error source a record belongs to.
+Describe the component with the standard "label" property and the error
+sources with "riscv,record-names", one name per record, so that an error
+can be attributed to the hardware that reported it.
+
+The first user is the StarFive JHB100 SoC, which collects the SRAM ECC
+and datapath parity errors of its partitions in RERI error banks. Its
+error banks are clocked and reset by the Peripheral-1 clock and reset
+generator. They do not record errors while the clock is gated or the
+reset is asserted, and asserting the reset clears the error records.
+
+RERI does not specify how the RAS signals are wired, so only require the
+interrupts for the JHB100, which wires both signals of its error banks
+to interrupt controllers.
+
+Signed-off-by: Lianfeng Ouyang <lianfeng.ouyang@starfivetech.com>
 ---
-Built the patched x38_edac.o and edac_mc.o with W=1 using GCC 11.4
-in x86_64 modular and i386 built-in configurations on Linux v7.4.
-DEBUG_SPINLOCK and PROVE_LOCKING were enabled. Hardware testing and
-runtime validation on an X38 controller are still needed.
+Changes in v3:
+- Only require interrupts and interrupt-names for the JHB100, RERI does
+  not specify how the RAS signals are wired, and use edac as the node
+  name in the example (Drew)
 
-The pvt_info ownership issue was also discussed in October 2023.
-https://lists.openwall.net/linux-kernel/2023/10/09/267
+Changes in v2:
+- Make it a common binding for RERI error banks: rename it to
+  riscv,reri.yaml, add the "riscv,reri" fallback compatible and rename
+  "starfive,record-names" to "riscv,record-names" (Drew)
+- Add the clocks and resets properties, required for the JHB100
+  (Sashiko)
+---
+ .../devicetree/bindings/edac/riscv,reri.yaml  | 97 +++++++++++++++++++
+ 1 file changed, 97 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/edac/riscv,reri.yaml
 
- drivers/edac/x38_edac.c | 18 +++++++++++++-----
- 1 file changed, 13 insertions(+), 5 deletions(-)
-
-diff --git a/drivers/edac/x38_edac.c b/drivers/edac/x38_edac.c
-index 2b55daca33..2400334c7d 100644
---- a/drivers/edac/x38_edac.c
-+++ b/drivers/edac/x38_edac.c
-@@ -95,6 +95,10 @@
- 
- #define X38_CAPID0 0xe0	/* see P.94 of spec for details */
- 
-+struct x38_priv {
-+	void __iomem *window;
-+};
+diff --git a/Documentation/devicetree/bindings/edac/riscv,reri.yaml b/Documentation/devicetree/bindings/edac/riscv,reri.yaml
+new file mode 100644
+index 000000000000..3cace74a04a3
+--- /dev/null
++++ b/Documentation/devicetree/bindings/edac/riscv,reri.yaml
+@@ -0,0 +1,97 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/edac/riscv,reri.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
 +
- static int x38_channel_num;
- 
- static int how_many_channel(struct pci_dev *pdev)
-@@ -165,7 +169,8 @@ static void x38_get_and_clear_error_info(struct mem_ctl_info *mci,
- 				 struct x38_error_info *info)
- {
- 	struct pci_dev *pdev;
--	void __iomem *window = mci->pvt_info;
-+	struct x38_priv *priv = mci->pvt_info;
-+	void __iomem *window = priv->window;
- 
- 	pdev = to_pci_dev(mci->pdev);
- 
-@@ -319,6 +324,7 @@ static int x38_probe1(struct pci_dev *pdev, int dev_idx)
- 	int rc;
- 	int i, j;
- 	struct mem_ctl_info *mci = NULL;
-+	struct x38_priv *priv;
- 	struct edac_mc_layer layers[2];
- 	u16 drbs[X38_CHANNELS][X38_RANKS_PER_CHANNEL];
- 	bool stacked;
-@@ -334,7 +340,6 @@ static int x38_probe1(struct pci_dev *pdev, int dev_idx)
- 
- 	how_many_channel(pdev);
- 
--	/* FIXME: unconventional pvt_info usage */
- 	layers[0].type = EDAC_MC_LAYER_CHIP_SELECT;
- 	layers[0].size = X38_RANKS;
- 	layers[0].is_virt_csrow = true;
-@@ -344,7 +349,7 @@ static int x38_probe1(struct pci_dev *pdev, int dev_idx)
- 
- 
- 	rc = -ENOMEM;
--	mci = edac_mc_alloc(0, ARRAY_SIZE(layers), layers, 0);
-+	mci = edac_mc_alloc(0, ARRAY_SIZE(layers), layers, sizeof(*priv));
- 	if (!mci)
- 		goto unmap;
- 
-@@ -361,7 +366,8 @@ static int x38_probe1(struct pci_dev *pdev, int dev_idx)
- 	mci->dev_name = pci_name(pdev);
- 	mci->edac_check = x38_check;
- 	mci->ctl_page_to_phys = NULL;
--	mci->pvt_info = window;
-+	priv = mci->pvt_info;
-+	priv->window = window;
- 
- 	stacked = x38_is_stacked(pdev, drbs);
- 
-@@ -432,6 +438,7 @@ static int x38_init_one(struct pci_dev *pdev, const struct pci_device_id *ent)
- static void x38_remove_one(struct pci_dev *pdev)
- {
- 	struct mem_ctl_info *mci;
-+	struct x38_priv *priv;
- 
- 	edac_dbg(0, "\n");
- 
-@@ -439,7 +446,8 @@ static void x38_remove_one(struct pci_dev *pdev)
- 	if (!mci)
- 		return;
- 
--	iounmap(mci->pvt_info);
-+	priv = mci->pvt_info;
-+	iounmap(priv->window);
- 
- 	edac_mc_free(mci);
- }
++title: RISC-V RAS Error-record Register Interface (RERI) Error Bank
++
++maintainers:
++  - Lianfeng Ouyang <lianfeng.ouyang@starfivetech.com>
++
++description: |
++  An error bank that implements the RISC-V RAS Error-record Register
++  Interface (RERI) logs the errors detected by a hardware component in its
++  error records. Each error source of the component is wired to one error
++  record of the bank. The bank can signal the errors with a high-priority and
++  a low-priority RAS signal, how the signals are wired is implementation
++  specific.
++
++  Visit https://github.com/riscv-non-isa/riscv-ras-eri for more details.
++
++properties:
++  compatible:
++    items:
++      - enum:
++          - starfive,jhb100-reri
++      - const: riscv,reri
++
++  reg:
++    maxItems: 1
++
++  clocks:
++    maxItems: 1
++
++  resets:
++    maxItems: 1
++
++  interrupts:
++    items:
++      - description: High-priority RAS signal
++      - description: Low-priority RAS signal
++
++  interrupt-names:
++    items:
++      - const: hp
++      - const: lp
++
++  label:
++    description: Name of the hardware component the error bank belongs to.
++
++  riscv,record-names:
++    $ref: /schemas/types.yaml#/definitions/string-array
++    minItems: 1
++    maxItems: 63
++    description:
++      Names of the error sources that are wired to the error records, one
++      for each error record the bank implements, starting with record 0.
++
++required:
++  - compatible
++  - reg
++  - label
++  - riscv,record-names
++
++allOf:
++  - if:
++      properties:
++        compatible:
++          contains:
++            const: starfive,jhb100-reri
++    then:
++      required:
++        - clocks
++        - resets
++        - interrupts
++        - interrupt-names
++
++additionalProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/clock/starfive,jhb100-crg.h>
++    #include <dt-bindings/reset/starfive,jhb100-crg.h>
++
++    edac@130e0000 {
++        compatible = "starfive,jhb100-reri", "riscv,reri";
++        reg = <0x130e0000 0x1000>;
++        clocks = <&per1crg JHB100_PER1CLK_MAIN_ICG_EN_RAS>;
++        resets = <&per1crg JHB100_PER1RST_MAIN_RSTN_PERIPH1_RAS>;
++        interrupts-extended = <&plic 79>, <&intc 0>;
++        interrupt-names = "hp", "lp";
++        label = "DDRSS";
++        riscv,record-names = "Port 0 Read SRAM ECC",
++                             "Port 1 Read SRAM ECC",
++                             "Port 2 Read SRAM ECC",
++                             "Port 3 Read SRAM ECC";
++    };
+-- 
+2.43.0
 
