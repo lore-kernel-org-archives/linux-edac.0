@@ -1,64 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=206.189.79.184
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797883025;
-	b=n7AmMNT1+mIhmW3B4JwCjlqTZBPQaG0Kik+kQC+WMjVbiNFoxvnZAckPP+KVUw6mGJyq
-	 Xp3PKlEdJzqBJIQ6axCguF7MADPkMYZya72ykxlk8dFMzDzZriBAK6g7qAFoH1ZBoOyYN
-	 ts59pWnNspolRFpH/+qOgOM9giwzrAOND38QjIvPyUsFR59fpipHeVicsStZD5FDlH5LQ
-	 Jpa5AD9S4fN3JrEdokbtBvSxbkSmmcmf3ZcKFM682HBgJ88UnJIz4Jjm6XkY80kl+wHVW
-	 NftNGpc7WygNtH8tnoLLUNPckTmfCpRcdA4K6AOYNPc46QaKHGuxPqA5154PSRWQbBA==
+	t=1797924968;
+	b=xYV8MzdefBQTOe1DARCaFGNy5FKfqUIF2jKATyWSSwnnklNajjPDZOVs0eupqpD66BTE
+	 Gt6ZeMOFukoGsIozMuOFczxSLa0rhNHYNBTiMekB1rwt7kJW3okr9VFD4CIYP9D0qMU8/
+	 WBx1qQLhZ5C2MNhJ1oaMAhVFNjpRQ1rrOs3tKJu3LrxP8DNdBSlZxbZ9uBFbOsp6MLVOK
+	 S/6hlZ60EErH70hsbZML81GWyJpNWrDiiNGXSbSFYM/KerjUzpLze3bhoO54uXjmyXK0A
+	 O9yIQVvteP2tKe27dJAfbE89kBJ/phIWaaLpvlph/p4zAtWl7xXYoz7evfK26K/TkGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797883025;
-	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
-	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
-	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
-	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
-	bh=/YiW+mD5/Zx2WICwXguR6k1FXDi0WLkWoZxEmE3PVqA=;
-	b=c7FYrd72vN+AawPCyv1WrOI1wd/c4AW6w3rnbiwprGCdzIX7CfAqzS1uJz8XqiiVaa70
-	 zsW+ViPeXdbY8AnUiBOQE5yfaqR4Eh/T5WKfTy8WuJdYX9iEpY8399afMC9bhBKgwxU3W
-	 pLFwiE+em2tJ6+r4E/B6DofNPr+C/WRXgNgcCGx2tFe3zR9ScyqhcqG7wsSQDuiWpHkbj
-	 IJItvrpfW+PFpcYSR1w+YqiMs5i3YbJKl7SaDJa6+ylTcp/bfOoHgQk1Q25DCXYy2wuaD
-	 j+mjHQWJULuA/Lqxa8WpexkwJqU4CAo5SX2sPV6e2ScqlhFp7sJ+E6nK0HG9GxxkXtg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797924968;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Message-ID:
+	 Date:X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=Xoba0IDFVw5Jy3+HUG460N6M+ENsjtn6h8Qz1Zay9NY=;
+	b=aeBRfgd7edLL1nNZywyoS7l2/u9Z8P2H9LRsvZy8PcDPmCWJIEbq8SSYr52vAMGJ83Eg
+	 IDlQqGrnhaKC1OZTL/fyuwCTWwet3WBel4o0aQQ2ox9vOWmdggteL1WsRrrxEYvRdpoFr
+	 aYte0gN8Rn+Uo4pcC8RwGlcMoQKPcSEjEn2ItltQnNj8Pzntt6Z1O5hpfEwJ/9bGAX5wg
+	 eDuWfFAJS+ww0xzP7IpKOxUkDNtWrjtrtMT0/3wq3gtU/klrRvJucwAN+4/5TaWUrz128
+	 z7uYhzmZNqc8tyuatv7bfJkn57jGZEaaSoHPs5WGXUHIDBUBdDlHylINm7sHAn6aQBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UPaagU3j;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E6F2606A31A;
-	Mon, 21 Dec 2026 19:57:05 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UPaagU3j
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B4BC1F000D9;
-	Mon, 21 Dec 2026 19:57:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797883025;
-	bh=/YiW+mD5/Zx2WICwXguR6k1FXDi0WLkWoZxEmE3PVqA=;
-	h=Subject:From:In-Reply-To:References:Date:To:Cc;
-	b=UPaagU3jCMxy3n46eTU8MkNx6x4Y4eDjBeeXztQYJVuTY8JAtj8vdUd37qnKB8dpn
-	 0XuNBt4FzkVrIzkUx5VixchHEY3znDphUnVATyNZW1J6eK12EGnzN3fKAr9+xFV7Qf
-	 A9X7WjF6H1jJ29/tRI47PVFkGyy9eMWZgkQaCrPH85xHNyP85ChLXFKNpl/p6f+SHn
-	 umg9/pUYRFGra2ZHHyeMnCU63NF4hyNY7ZyLAnboWJhBgCzyvdzo8uesT/bqIXC6p+
-	 z2IxeO8GSs4eqrxEHBiiCX8D4d0pGu8QVlYwk/T8BKpyjfnJ7mqq/C2IuWBnGr7d5g
-	 N/qMJgGN6SFrw==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 32DEF3808236;
-	Mon, 21 Dec 2026 19:57:05 +0000 (UTC)
-Subject: Re: [GIT PULL] EDAC updates for v7.5-rc1
-From: pr-tracker-bot@kernel.org
-In-Reply-To: <20261219032002.GAayX34hh9u4uAZUVj@fat_crate.local>
-References: <20261219032002.GAayX34hh9u4uAZUVj@fat_crate.local>
-X-PR-Tracked-List-Id: <linux-edac.vger.kernel.org>
-X-PR-Tracked-Message-Id: <20261219032002.GAayX34hh9u4uAZUVj@fat_crate.local>
-X-PR-Tracked-Remote: ssh://git@gitolite.kernel.org/pub/scm/linux/kernel/git/ras/ras.git tags/edac_updates_for_v7.5_rc1
-X-PR-Tracked-Commit-Id: 411645b950c2b4477cef07946332083a157c1285
-X-PR-Merge-Tree: torvalds/linux.git
-X-PR-Merge-Refname: refs/heads/master
-X-PR-Merge-Commit-Id: fdda443509d617e793d6f98247b764e1e84e6969
-Message-Id: <179788302393.369345.6920979507808136560.pr-tracker-bot@kernel.org>
-Date: Mon, 21 Dec 2026 19:57:03 +0000
-To: Borislav Petkov <bp@alien8.de>
-Cc: Linus Torvalds <torvalds@linux-foundation.org>, linux-edac <linux-edac@vger.kernel.org>, lkml <linux-kernel@vger.kernel.org>
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=206.189.79.184
+Received: from zg8tmja2lje4os43os4xodqa.icoremail.net (zg8tmja2lje4os43os4xodqa.icoremail.net [206.189.79.184])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id CD974606A31A;
+	Tue, 22 Dec 2026 07:36:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD974606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
+	Message-ID:Date; bh=Xoba0IDFVw5Jy3+HUG460N6M+ENsjtn6h8Qz1Zay9NY=;
+	b=VDStpCp011fbE6gxgXn8yGTdkSQ17BIWgoyul1GYNyR1Cy5GgAIG0xOikvGBrS
+	Qve18LFmJpxEng3l83BP1wTJZqTzWCC+GnDWCRyusKNYr+B6D148Bxh1jUaLq7UK
+	Gqj6seBEil+3wPhLAawcCtJaFLurUfQtRJoeTEH/Blv+0=
+Received: from [127.0.0.1] (unknown [113.200.174.23])
+	by hzbj-edu-front-2.icoremail.net (Coremail) with UTF8SMTPA id BLQMCkB2viFVKCprhvkaAA--.52249S2;
+	Tue, 22 Dec 2026 15:35:49 +0800 (CST)
+From: Shuo Qin <23159100078@stu.xidian.edu.cn>
+To: Borislav Petkov <bp@alien8.de>,
+    Tony Luck <tony.luck@intel.com>
+Cc: linux-edac@vger.kernel.org,
+    stable@vger.kernel.org,
+    Bin Yu <byu@xidian.edu.cn>,
+    XinCheng Wang <26031212453@stu.xidian.edu.cn>,
+    linux-kernel@vger.kernel.org
+Subject: [PATCH] EDAC/x38: Keep the MMIO mapping in private data
+Message-ID: <179792493703.12556.8004515287966239268@stu.xidian.edu.cn>
+Date: Tue, 22 Dec 2026 15:35:37 +0800
+X-CM-TRANSID:BLQMCkB2viFVKCprhvkaAA--.52249S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxurWxuw4xuF15Kw4UtF4rGrg_yoW5Kr15pa
+	9xG3WYkayFyr17K3Z7Ar4jvF1ay3y2g3yIka9Fy3yIvwnIyryqqF95tFy2yFyrC3yvgF4S
+	y3W5t34UC3ZFkrUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9m14x267AKxVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
+	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
+	1l84ACjcxK6xIIjxv20xvE14v26r1I6r4UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j
+	6F4UM28EF7xvwVC2z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gr
+	1j6F4UJwAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40E
+	FcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr
+	0_Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcVAKI48JM4x0x7Aq67IIx4CEVc8vx2IE
+	rcIFxwCY1x0262kKe7AKxVWUAVWUtwCY02Avz4vE14v_GF4l42xK82IYc2Ij64vIr41l4I
+	8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AK
+	xVWUGVWUWwC2zVAF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcV
+	AFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAvwI8I
+	cIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r
+	1j6r4UYxBIdaVFxhVjvjDU0xZFpf9x0JUD9NsUUUUU=
+X-CM-SenderInfo: ystrkmqrqqiluy6v33wo0lvxldqovvfxof0/1tbiAQUPCWspPAI9sgACsz
 X-Mailing-List: linux-edac@vger.kernel.org
 List-Id: <linux-edac.vger.kernel.org>
 List-Post: <mailto:linux-edac@vger.kernel.org>
@@ -68,15 +73,109 @@ List-Unsubscribe: <mailto:linux-edac+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-edac+owner@vger.kernel.org>
 Precedence: list
 
-The pull request you sent on Fri, 18 Dec 2026 19:20:02 -0800:
+The X38 driver stores the MCHBAR mapping directly in mci->pvt_info.
+The EDAC core releases that field with kfree(), so normal removal
+passes an I/O mapping to the slab allocator after iounmap(). The
+edac_mc_add_mc() failure path has the same invalid free.
 
-> ssh://git@gitolite.kernel.org/pub/scm/linux/kernel/git/ras/ras.git tags/edac_updates_for_v7.5_rc1
+Allocate private data through edac_mc_alloc() and store the mapping
+in a member instead. The driver continues to unmap the register
+window, while the EDAC core frees only the private allocation. This
+also preserves the existing probe failure cleanup.
 
-has been merged into torvalds/linux.git:
-https://git.kernel.org/torvalds/c/fdda443509d617e793d6f98247b764e1e84e6969
+Fixes: 0bbb265f7089 ("EDAC/mc: Get rid of silly one-shot struct allocation in edac_mc_alloc()")
+Cc: stable@vger.kernel.org
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Shuo Qin <23159100078@stu.xidian.edu.cn>
+---
+Built the patched x38_edac.o and edac_mc.o with W=1 using GCC 11.4
+in x86_64 modular and i386 built-in configurations on Linux v7.4.
+DEBUG_SPINLOCK and PROVE_LOCKING were enabled. Hardware testing and
+runtime validation on an X38 controller are still needed.
 
-Thank you!
+The pvt_info ownership issue was also discussed in October 2023.
+https://lists.openwall.net/linux-kernel/2023/10/09/267
 
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/prtracker.html
+ drivers/edac/x38_edac.c | 18 +++++++++++++-----
+ 1 file changed, 13 insertions(+), 5 deletions(-)
+
+diff --git a/drivers/edac/x38_edac.c b/drivers/edac/x38_edac.c
+index 2b55daca33..2400334c7d 100644
+--- a/drivers/edac/x38_edac.c
++++ b/drivers/edac/x38_edac.c
+@@ -95,6 +95,10 @@
+ 
+ #define X38_CAPID0 0xe0	/* see P.94 of spec for details */
+ 
++struct x38_priv {
++	void __iomem *window;
++};
++
+ static int x38_channel_num;
+ 
+ static int how_many_channel(struct pci_dev *pdev)
+@@ -165,7 +169,8 @@ static void x38_get_and_clear_error_info(struct mem_ctl_info *mci,
+ 				 struct x38_error_info *info)
+ {
+ 	struct pci_dev *pdev;
+-	void __iomem *window = mci->pvt_info;
++	struct x38_priv *priv = mci->pvt_info;
++	void __iomem *window = priv->window;
+ 
+ 	pdev = to_pci_dev(mci->pdev);
+ 
+@@ -319,6 +324,7 @@ static int x38_probe1(struct pci_dev *pdev, int dev_idx)
+ 	int rc;
+ 	int i, j;
+ 	struct mem_ctl_info *mci = NULL;
++	struct x38_priv *priv;
+ 	struct edac_mc_layer layers[2];
+ 	u16 drbs[X38_CHANNELS][X38_RANKS_PER_CHANNEL];
+ 	bool stacked;
+@@ -334,7 +340,6 @@ static int x38_probe1(struct pci_dev *pdev, int dev_idx)
+ 
+ 	how_many_channel(pdev);
+ 
+-	/* FIXME: unconventional pvt_info usage */
+ 	layers[0].type = EDAC_MC_LAYER_CHIP_SELECT;
+ 	layers[0].size = X38_RANKS;
+ 	layers[0].is_virt_csrow = true;
+@@ -344,7 +349,7 @@ static int x38_probe1(struct pci_dev *pdev, int dev_idx)
+ 
+ 
+ 	rc = -ENOMEM;
+-	mci = edac_mc_alloc(0, ARRAY_SIZE(layers), layers, 0);
++	mci = edac_mc_alloc(0, ARRAY_SIZE(layers), layers, sizeof(*priv));
+ 	if (!mci)
+ 		goto unmap;
+ 
+@@ -361,7 +366,8 @@ static int x38_probe1(struct pci_dev *pdev, int dev_idx)
+ 	mci->dev_name = pci_name(pdev);
+ 	mci->edac_check = x38_check;
+ 	mci->ctl_page_to_phys = NULL;
+-	mci->pvt_info = window;
++	priv = mci->pvt_info;
++	priv->window = window;
+ 
+ 	stacked = x38_is_stacked(pdev, drbs);
+ 
+@@ -432,6 +438,7 @@ static int x38_init_one(struct pci_dev *pdev, const struct pci_device_id *ent)
+ static void x38_remove_one(struct pci_dev *pdev)
+ {
+ 	struct mem_ctl_info *mci;
++	struct x38_priv *priv;
+ 
+ 	edac_dbg(0, "\n");
+ 
+@@ -439,7 +446,8 @@ static void x38_remove_one(struct pci_dev *pdev)
+ 	if (!mci)
+ 		return;
+ 
+-	iounmap(mci->pvt_info);
++	priv = mci->pvt_info;
++	iounmap(priv->window);
+ 
+ 	edac_mc_free(mci);
+ }
+
