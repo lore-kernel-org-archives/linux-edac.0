@@ -1,39 +1,39 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.98
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798009106;
-	b=tTLNIkugyzszAas46pC2XuRLi3nCJlxGHAJJuc8lQdQwa2wDrMo9S/mIyRtQ7Lh0YQ10
-	 yFejtOI0mSHkRRcOLlWluxOoy9EKAUPK6UJbxoCR0j8QoNWJYzvbVmWmns7HsjTvHb894
-	 QAZMel6EDIoe8t22o8NpsS5HaW27K9h0UDJUhvTJ4WYv9cV0GKOCCXHsxHs7DoE2X5aal
-	 uzHC++q9gR9eLb1yQv3+JWt/GCdE/Uq/28ZGNbiiStUOSrYuJspuKmcpPuI+r57S5x4bN
-	 C0dhDCOsI2rbd8jjWzVt53224WEFOy4/a40NJXGyFNuEtjardObJcyVpgAnvhQwcnJg==
+	t=1798009107;
+	b=HpLr7AT/wyiBoFgs5i0/rQY7eB5a892jR8vxXamz8YQa2TfxHNJZzsKxs472QG/Hlbyi
+	 uQDbmFbb08G+nj5bF5D77ZSELAjfBIviL0twppKuEEVcvxe/MHMn6IHJRCr8mfPdJx9/T
+	 K7JWvJW2ELoRzjVCSeiV0MPcLUpRN5svBrUEapFL+AFOAlVanxQCoEaqizJZRIyf9aGm1
+	 btFIW2HAlCjZRIOPBwAxikPZfvFL4vFao/uIYe6l1UixUGJTp0c+f1AM9m+Fy33R1/Z4Q
+	 sctvET8LL3Tjh2+oH/f5BuvOPqMmDoI1hhICYM1euy5vg38Mg86IQ8nrJTkKxCDlWaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798009106;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798009107;
 	h=DMARC-Filter:X-Alimail-AntiSpam:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=QcpPwN3U/Q//znO5VeGZSSNHtSNd6xY3MD0SivDBijU=;
-	b=HdX3vu9uxTudxFe8WFIkFZ5baDDIR0gTlNMRfvKJijKVPoKQ92lNdSvAhsByuPYKXB4O
-	 gN0bwGSL7BLOuYyg+eHXo20qkGOsnPp+vNjimALB7E3tVjrubReZQanonU069seGt5HU2
-	 rLLw5D93+Ea00tEpR7+KEERielY2xKV9hRZRGXTzx4FOzlhC5hmbH+UfLKO1WXw6NYQZr
-	 Hn5ZiVwu65Jsot4mGwBh7sop0uxebwOUHEH3GbduH+8W7yNdxWUha6cwj0o3C/BqTFw1a
-	 i8n5g07Yy+RdGMLXxZ539UV1vusuMHlbTo6w9EQ8s5T/Hy59y2iboXV1SSHWsVQhWHg==
+	bh=XSSYrFStnTFIE6g5lXfJeAdBBol8WtbeT2EiYWoMtlY=;
+	b=4SWPNotR6GRp/wUp0GIKdumYETlrgofU4o07bQI1Km9DuvWEC1z4jPeJTeCE93QliGlm
+	 WSJZpwGveEPJ3Y659k1UQoCp4lTqjpTiEqqydT7wNyzfA9GG8sNzFzxzICQxdATRaIB6T
+	 5+ocvDz9Au0w6kmXh6kFNzHfc9BynK0AKma4gIoGripPooCyUHBTX2R5p6jeYib9jXGeJ
+	 BK+nyKWCaVKp9symLsaGR4MHt6HecVSaxipHdSda+BpwSNUOfC0QUOgu3bwDSGilwK8nx
+	 tKR3Z4odGfDNQijTtsXjA+CnF3qQxqOruZl+26qdJ+/ja43fDzMzd6c5OHIl822Pe4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=open-hieco.net;
 	spf=pass smtp.mailfrom=open-hieco.net;
-	arc=none smtp.remote-ip=115.124.28.98
-Received: from out28-98.mail.aliyun.com (out28-98.mail.aliyun.com [115.124.28.98])
+	arc=none smtp.remote-ip=115.124.28.173
+Received: from out28-173.mail.aliyun.com (out28-173.mail.aliyun.com [115.124.28.173])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4DED60A2606;
-	Wed, 23 Dec 2026 06:58:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4DED60A2606
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63550606A684;
+	Wed, 23 Dec 2026 06:58:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63550606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=open-hieco.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=open-hieco.net
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.409682|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.00323995-0.00153095-0.995229;FP=2849780470243755067|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037071049;MF=wanglin@open-hieco.net;NM=1;PH=DS;RN=21;RT=21;SR=0;TI=SMTPD_---.kU9uOzY_1798009094;
-Received: from localhost.localdomain(mailfrom:wanglin@open-hieco.net fp:SMTPD_---.kU9uOzY_1798009094 cluster:ay29)
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.2321715|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.0222462-0.182102-0.795652;FP=3290154595661729665|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033068002237;MF=wanglin@open-hieco.net;NM=1;PH=DS;RN=21;RT=21;SR=0;TI=SMTPD_---.kU9uP40_1798009100;
+Received: from localhost.localdomain(mailfrom:wanglin@open-hieco.net fp:SMTPD_---.kU9uP40_1798009100 cluster:ay29)
           by smtp.aliyun-inc.com;
-          Wed, 23 Dec 2026 14:58:15 +0800
+          Wed, 23 Dec 2026 14:58:21 +0800
 From: Lin Wang <wanglin@open-hieco.net>
 To: Borislav Petkov <bp@alien8.de>,
 	Yazen Ghannam <yazen.ghannam@amd.com>,
@@ -56,9 +56,9 @@ Cc: Pu Wen <puwen@hygon.cn>,
 	linux1394@lists.linux.dev,
 	linux-edac@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 03/11] ACPI: Preserve existing policies on Hygon
-Date: Wed, 23 Dec 2026 14:57:52 +0800
-Message-ID: <20261223065800.470334-4-wanglin@open-hieco.net>
+Subject: [PATCH 08/11] RAS/AMD/ATL: Match AMD CPUs only
+Date: Wed, 23 Dec 2026 14:57:57 +0800
+Message-ID: <20261223065800.470334-9-wanglin@open-hieco.net>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261223065800.470334-1-wanglin@open-hieco.net>
 References: <20261223065800.470334-1-wanglin@open-hieco.net>
@@ -73,61 +73,48 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Hygon, ACPI uses the Zen flag to select C3 bus-master handling and
-the PS/2 IRQ override policy. It also uses the flag to force storage D3
-when the FADT advertises low-power S0 idle.
+ATL matches CPUs with either X86_FEATURE_SMCA or X86_FEATURE_ZEN.
+Clearing the Zen flag on Hygon would still leave the SMCA match.
 
-Match Hygon explicitly so these policies no longer depend on Hygon
-setting the Zen flag.
+Restrict both entries to AMD CPUs. ATL depends on the AMD northbridge
+cache, which will no longer be initialized on Hygon.
+
+Older Hygon systems with an AMD-compatible DF layout lose UMC address
+translation through ATL.
 
 Signed-off-by: Lin Wang <wanglin@open-hieco.net>
+Reviewed-by: Yazen Ghannam <yazen.ghannam@amd.com>
 ---
- arch/x86/kernel/acpi/cstate.c | 3 ++-
- drivers/acpi/resource.c       | 2 +-
- drivers/acpi/x86/utils.c      | 3 ++-
- 3 files changed, 5 insertions(+), 3 deletions(-)
+ drivers/ras/amd/atl/core.c | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
-diff --git a/arch/x86/kernel/acpi/cstate.c b/arch/x86/kernel/acpi/cstate.c
-index 0281703da5e2..99d8ac5c31f3 100644
---- a/arch/x86/kernel/acpi/cstate.c
-+++ b/arch/x86/kernel/acpi/cstate.c
-@@ -89,7 +89,8 @@ void acpi_processor_power_init_bm_check(struct acpi_processor_flags *flags,
- 		 */
- 		flags->bm_control = 0;
- 	}
--	if (cpu_feature_enabled(X86_FEATURE_ZEN)) {
-+	if (cpu_feature_enabled(X86_FEATURE_ZEN) ||
-+	    cpu_feature_enabled(X86_FEATURE_HYGON)) {
- 		/*
- 		 * For all AMD Zen or newer CPUs that support C3, caches
- 		 * should not be flushed by software while entering C3
-diff --git a/drivers/acpi/resource.c b/drivers/acpi/resource.c
-index 2df99406a420..f6a61b003719 100644
---- a/drivers/acpi/resource.c
-+++ b/drivers/acpi/resource.c
-@@ -770,7 +770,7 @@ static bool acpi_dev_irq_override(u32 gsi, u8 triggering, u8 polarity,
- 	 * this override breaks active low IRQs on AMD Ryzen 6000 and
- 	 * newer systems. Skip it.
- 	 */
--	if (boot_cpu_has(X86_FEATURE_ZEN))
-+	if (boot_cpu_has(X86_FEATURE_ZEN) || boot_cpu_has(X86_FEATURE_HYGON))
- 		return false;
- #endif
- 
-diff --git a/drivers/acpi/x86/utils.c b/drivers/acpi/x86/utils.c
-index b6ef5dfb662a..56350ae0cf11 100644
---- a/drivers/acpi/x86/utils.c
-+++ b/drivers/acpi/x86/utils.c
-@@ -247,7 +247,8 @@ bool acpi_device_override_status(struct acpi_device *adev, unsigned long long *s
-  */
- bool force_storage_d3(void)
- {
--	if (!cpu_feature_enabled(X86_FEATURE_ZEN))
-+	if (!cpu_feature_enabled(X86_FEATURE_ZEN) &&
-+	    !cpu_feature_enabled(X86_FEATURE_HYGON))
- 		return false;
- 	return acpi_gbl_FADT.flags & ACPI_FADT_LOW_POWER_S0;
+diff --git a/drivers/ras/amd/atl/core.c b/drivers/ras/amd/atl/core.c
+index d77dacdd4f56..e116c9d61030 100644
+--- a/drivers/ras/amd/atl/core.c
++++ b/drivers/ras/amd/atl/core.c
+@@ -176,18 +176,17 @@ static void check_for_legacy_df_access(void)
  }
+ 
+ /*
+- * This library provides functionality for AMD-based systems with a Data Fabric.
++ * This library provides functionality for AMD systems with a Data Fabric.
+  * The set of systems with a Data Fabric is equivalent to the set of Zen-based systems
+  * and the set of systems with the Scalable MCA feature at this time. However, these
+  * are technically independent things.
+  *
+  * It's possible to match on the PCI IDs of the Data Fabric devices, but this will be
+- * an ever expanding list. Instead, match on the SMCA and Zen features to cover all
+- * relevant systems.
++ * an ever expanding list. Instead, match AMD CPUs with either SMCA or Zen.
+  */
+ static const struct x86_cpu_id amd_atl_cpuids[] = {
+-	X86_MATCH_FEATURE(X86_FEATURE_SMCA, NULL),
+-	X86_MATCH_FEATURE(X86_FEATURE_ZEN, NULL),
++	X86_MATCH_VENDOR_FEATURE(AMD, X86_FEATURE_SMCA, NULL),
++	X86_MATCH_VENDOR_FEATURE(AMD, X86_FEATURE_ZEN, NULL),
+ 	{ }
+ };
+ 
 -- 
 2.43.0
 
