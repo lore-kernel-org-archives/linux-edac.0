@@ -1,39 +1,39 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.219
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798009112;
-	b=opnJ3pyAtwHk0DAXuc8aTdzR++qv+S3nYxJejCeKkWuOv61kwXD/Nr7qdfWBpJxqk1LT
-	 WUwCp0kXZItD3doNxduqtAFFTRmw/EkqnrRu9Yyi53f0pUEdNbv6IssvG64/SUgnF2Hup
-	 TyHSPFiv4i5MxDtBn6l8VAWxQ8iCfHQYveA7VUwP8hmvUfAVQY2NBuHQpIn5ubw07XyQD
-	 NFGVbiIh5dkuiuFKugFropJhZlLUZn96CGodP5jIWJZRodtfQuYOrIpJDOdqCRZhiqbUc
-	 1hIPST242hExoAAnTU3TurkOQr2TmtTYJiuW/BjocQesyaEXpZd049TiqVbqbrF6Maw==
+	t=1798009116;
+	b=r1/CaHa5Gw9jC4ak1O0hHW8Q3kW90ShHJ2AYSLAcuHWUGvFySvD06qD0lzc9Sf5jkO1c
+	 ak5xv2WybYNdY0oU1oO5ZeZeufv34q3vQxqG9PZDyaHv7133IsFAhC/QXWNlWCXrrWVjA
+	 koOwuG2XMqr8c5uPrx4IidokQjNTJB2I0sbHE97QJk4qvJNkaLT0WCmYNeoNslq1PCfV+
+	 W8S5E/E13M3pcxzXPAOCxjN5UO30GkEvqJ7r6U+IKdhN1gsGQgkMX2Nqy3xtEOTwUSTR4
+	 Yc0rHLtsQ1u6aeSZ/2XXOskw3RWTAcKWgGO+ItipLrGC+3tLyA0W0TCcVPrL9hQxjXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798009112;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798009116;
 	h=DMARC-Filter:X-Alimail-AntiSpam:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=f+mx8bCIIkcG0TaaywfHwz0xKvZCYwA4aurG1cFzJcs=;
-	b=ZfgzVaxDOXhwUuNHfvy05Q8arrN/lxmZEzcIcYhZNd181xZSvdQPkTu/ohd6u/7Okf8Z
-	 hRFXhLZXchL2MzGb2P8Or2nYoyVZAf9bpcpb75PBijeBwjf7QKEFooNT/L0Tob4+guSiy
-	 tSfcyh3Wnl/gYijz7UqhTlHRlLJ937bQs0sHw6HDdSj3G9PYMFxso0KrT8HyH9oL/bFW8
-	 FUMkjwh2/GlRNzMs0OOtsddXaRlFIeQFoVz2E2y0BVp/FqT3VIUZddY3QgMgSTtx/9MmD
-	 b8c3ZPSx9ymLt8s1Yd8shjqmaxQ/AiR8L1+ejlEL3O/jp0mGm4lgLKutoSTOmr9hGhA==
+	bh=0cfpKDg8+vBi7WdSakTpIJDTFzc9bQL3xBYLmZgtLKE=;
+	b=Co4Kc5+UhcGGYhdGbgjKO7lhgYGZgY9lCP4aoyUfa6MFVb1sINGYyYU5yvlYiqKUC2jw
+	 eBOcMWPOBiPGDZex1BLBuE2BsyaCShuZBYzeid4TJowZdD8CdsgEVFBP4raDnojPldK05
+	 rpeKcVlrWBilgQPd72g2YP0mLoRV9y/TgKIwDlToWhO92mv73aB+4rNowMof27zlHvdKX
+	 Vw5a4PR2rniOW/BVuLbLUlt1ta83hoLHbOEbRQb3dBRianrF9NbxUrzhQ3WdBzJ1fH0ic
+	 /M9eXgQyuwZvoQT9/yy5cz4hkeT0dtZjAgF83hh1Io2rkDIQ3RK8JBCoNvHFMztdTkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=open-hieco.net;
 	spf=pass smtp.mailfrom=open-hieco.net;
-	arc=none smtp.remote-ip=115.124.28.50
-Received: from out28-50.mail.aliyun.com (out28-50.mail.aliyun.com [115.124.28.50])
+	arc=none smtp.remote-ip=115.124.28.219
+Received: from out28-219.mail.aliyun.com (out28-219.mail.aliyun.com [115.124.28.219])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E4EA606A333;
-	Wed, 23 Dec 2026 06:58:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E4EA606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D08260A263D;
+	Wed, 23 Dec 2026 06:58:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D08260A263D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=open-hieco.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=open-hieco.net
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.1624288|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.0178137-0.055241-0.926945;FP=3447617373796386515|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033045038069;MF=wanglin@open-hieco.net;NM=1;PH=DS;RN=21;RT=21;SR=0;TI=SMTPD_---.kU9uP2g_1798009099;
-Received: from localhost.localdomain(mailfrom:wanglin@open-hieco.net fp:SMTPD_---.kU9uP2g_1798009099 cluster:ay29)
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.2349804|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.0123915-0.00104607-0.986562;FP=7046805533467951310|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037033194;MF=wanglin@open-hieco.net;NM=1;PH=DS;RN=21;RT=21;SR=0;TI=SMTPD_---.kU9uP7X_1798009104;
+Received: from localhost.localdomain(mailfrom:wanglin@open-hieco.net fp:SMTPD_---.kU9uP7X_1798009104 cluster:ay29)
           by smtp.aliyun-inc.com;
-          Wed, 23 Dec 2026 14:58:20 +0800
+          Wed, 23 Dec 2026 14:58:25 +0800
 From: Lin Wang <wanglin@open-hieco.net>
 To: Borislav Petkov <bp@alien8.de>,
 	Yazen Ghannam <yazen.ghannam@amd.com>,
@@ -56,9 +56,9 @@ Cc: Pu Wen <puwen@hygon.cn>,
 	linux1394@lists.linux.dev,
 	linux-edac@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 07/11] EDAC/amd64: Stop matching Hygon CPUs
-Date: Wed, 23 Dec 2026 14:57:56 +0800
-Message-ID: <20261223065800.470334-8-wanglin@open-hieco.net>
+Subject: [PATCH 11/11] x86/amd_node: Limit SMN root discovery to AMD devices
+Date: Wed, 23 Dec 2026 14:58:00 +0800
+Message-ID: <20261223065800.470334-12-wanglin@open-hieco.net>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261223065800.470334-1-wanglin@open-hieco.net>
 References: <20261223065800.470334-1-wanglin@open-hieco.net>
@@ -73,45 +73,29 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-amd64_edac depends on the AMD northbridge cache for its node count and
-DF devices. That cache cannot represent the PCI layout and node IDs of
-the Hygon models supported by the new node layer.
-
-Remove the Hygon CPU match before restricting AMD northbridge
-initialization to AMD CPUs.
-
-This also removes DRAM ECC reporting through amd64_edac on older
-Hygon systems with an AMD-compatible DF layout. Restoring that support
-will require the Hygon node interfaces.
+Hygon CPUs no longer set X86_FEATURE_ZEN, so amd_smn_init() skips
+them. There is no reason for the AMD root search to claim Hygon
+host bridges.
 
 Signed-off-by: Lin Wang <wanglin@open-hieco.net>
-Reviewed-by: Yazen Ghannam <yazen.ghannam@amd.com>
 ---
- drivers/edac/amd64_edac.c | 4 ----
- 1 file changed, 4 deletions(-)
+ arch/x86/kernel/amd_node.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/drivers/edac/amd64_edac.c b/drivers/edac/amd64_edac.c
-index 46398be43ac8..962da39615ad 100644
---- a/drivers/edac/amd64_edac.c
-+++ b/drivers/edac/amd64_edac.c
-@@ -3837,9 +3837,6 @@ static int per_family_init(struct amd64_pvt *pvt)
- 		}
- 		break;
+diff --git a/arch/x86/kernel/amd_node.c b/arch/x86/kernel/amd_node.c
+index b7926ba3610a..cb171a7e69e3 100644
+--- a/arch/x86/kernel/amd_node.c
++++ b/arch/x86/kernel/amd_node.c
+@@ -229,8 +229,7 @@ static struct pci_dev *get_next_root(struct pci_dev *root)
+ 		if (root->devfn)
+ 			continue;
  
--	case 0x18:
--		break;
--
- 	case 0x19:
- 		switch (pvt->model) {
- 		case 0x00 ... 0x0f:
-@@ -4101,7 +4098,6 @@ static const struct x86_cpu_id amd64_cpuids[] = {
- 	X86_MATCH_VENDOR_FAM(AMD,	0x15, NULL),
- 	X86_MATCH_VENDOR_FAM(AMD,	0x16, NULL),
- 	X86_MATCH_VENDOR_FAM(AMD,	0x17, NULL),
--	X86_MATCH_VENDOR_FAM(HYGON,	0x18, NULL),
- 	X86_MATCH_VENDOR_FAM(AMD,	0x19, NULL),
- 	X86_MATCH_VENDOR_FAM(AMD,	0x1A, NULL),
- 	{ }
+-		if (root->vendor != PCI_VENDOR_ID_AMD &&
+-		    root->vendor != PCI_VENDOR_ID_HYGON)
++		if (root->vendor != PCI_VENDOR_ID_AMD)
+ 			continue;
+ 
+ 		break;
 -- 
 2.43.0
 
