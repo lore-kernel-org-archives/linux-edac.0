@@ -1,39 +1,39 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.99
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798009099;
-	b=VZ8B7m4oZDwEqDgCHtXMQODMTB6BOnEMLYuphZQJMQ53nRw1u2jxklOMhT/Z1sQV/x/i
-	 tuOieIUnCxsgDukjXZtvb3a829Xmc74PIe8KKPnF/Hoyj1fmMclVS8z6Ivi/mo2lUxMlX
-	 Lt57u4gQfHMyo/Dz43VIZXHPpx9Oa11fQ+Uu5dauE+aztIMxMKfFD7G0PJLpXTAbLzhIy
-	 2JKcNwQIsARtWbK3mCyOljyRQZWi4TgLtghxgflPdM5gIcZdTbtKANlKuF53R8jwYIYYz
-	 At1K3StCHRzXSu+6EYJhEP0cV/QsU0Q5qfylqHa4U89EAqlKO8C8ei+BCdw4RZlCnDA==
+	t=1798009110;
+	b=t9PXumLvC3+U6QSzXg19Qc0aNscfTsrBNsPKO/EU2LPyk7MzC5f8A4kO4RCxzsMTLw2o
+	 tQ7WO2zcOtPn545Gt0PdDLG33GhmLKUYDIQUgjqngBML0iUnhYK0XeO/bfhuOLRfM3lcX
+	 gEvmD74zkDlp966N63zjW8TVmu7R+oW2mySEfrrf98ZUSbUqyoZfQKIrVHJc7YnDG8RZu
+	 3wxqzkhA04uKpS0oMEjElNp3dyug9pdhzIvWRyyPKCm40Z3lq+Kko/EdAIt2zVXxLy1Bp
+	 H8VO4rIw6tt9RHS1pxdqFpLwNgv+/loBaCaU9UGfBfVuIXH+QQuKhx/k9eAUjqGXcoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798009099;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798009110;
 	h=DMARC-Filter:X-Alimail-AntiSpam:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=miQvB6V1elQDBCX6U44/idnqL9ykDsmo6fBEbIXlstw=;
-	b=wI/pnReqPo7PUm6j262ssuXYbEXDWDlQzcxMni3L/9ru2B1wPHViWNu1VwQPmQReAe9+
-	 2MO7c7VF5OnJXUFWVM1CMBm9vfMCqKTyrxXBdtIBMuerW7LIIwMXikhTnxdZLqDUzhtPq
-	 aFHlzv7xa1kCGOYC0UNHJwsKGTbBSRo8wzHQw7Tzuy99Xez+kKSYRVchVL/b5PZe5Mye+
-	 YmKqmG78ZCDGgMbBkvoK+d1hRWoxofu3tW481AK21xMFQz/xPkLEbinN0q+W49V9bSiGz
-	 x3QU4FFMXv/MXauRMfQS3PCZbYYPKZyy/7d6DRRegxy4C+KhxB3EWsNU1VFP/iSrsTg==
+	bh=HNmL1vUX765tY+QfT0Kp+IKQp8xWK6fo2iQYDH1WMf4=;
+	b=TF+AIPUqTOUvJfWbINK9k0Ph5FsE85M3WR1z6vYEag3ljorbPMRY1rH3WsKE3R/QxA7w
+	 YEUuB4EmM98dUcirP/flDDJAHFx/Q7bKV9Yz09GU2WgY5nZbFFCIqEgrdi3QeOIuN3Lnp
+	 1aJnT1b19AkV1rJTAlr8myDsYrBnrgJMFHDQZQmCGJtrwS2zcvmBtilal2efgkA/w9u7G
+	 tlzcfxsVU0qOQt1i/+GcV3OkXWiRuCQinkXbymFvDdwt+gf7Ba/Rbbrs0Yz7bnppO6Bf5
+	 Vh5BmaSX8lGSJ9SNuAwg77+4tkbSAxcGPeeXQ41bbvJSzHeBLygM50Ee+nieYQYkYQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=open-hieco.net;
 	spf=pass smtp.mailfrom=open-hieco.net;
-	arc=none smtp.remote-ip=115.124.28.5
-Received: from out28-5.mail.aliyun.com (out28-5.mail.aliyun.com [115.124.28.5])
+	arc=none smtp.remote-ip=115.124.28.99
+Received: from out28-99.mail.aliyun.com (out28-99.mail.aliyun.com [115.124.28.99])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50551606A333;
-	Wed, 23 Dec 2026 06:58:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50551606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78A5B606A68D;
+	Wed, 23 Dec 2026 06:58:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78A5B606A68D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=open-hieco.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=open-hieco.net
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.2993148|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.0794142-0.00623487-0.914351;FP=7432446025348744350|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037006180;MF=wanglin@open-hieco.net;NM=1;PH=DS;RN=21;RT=21;SR=0;TI=SMTPD_---.kU9uOyN_1798009093;
-Received: from localhost.localdomain(mailfrom:wanglin@open-hieco.net fp:SMTPD_---.kU9uOyN_1798009093 cluster:ay29)
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.1358069|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_alarm|0.00721247-0.011205-0.981582;FP=4740715962830490091|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam011083006203;MF=wanglin@open-hieco.net;NM=1;PH=DS;RN=21;RT=21;SR=0;TI=SMTPD_---.kU9uP5A_1798009101;
+Received: from localhost.localdomain(mailfrom:wanglin@open-hieco.net fp:SMTPD_---.kU9uP5A_1798009101 cluster:ay29)
           by smtp.aliyun-inc.com;
-          Wed, 23 Dec 2026 14:58:14 +0800
+          Wed, 23 Dec 2026 14:58:22 +0800
 From: Lin Wang <wanglin@open-hieco.net>
 To: Borislav Petkov <bp@alien8.de>,
 	Yazen Ghannam <yazen.ghannam@amd.com>,
@@ -56,9 +56,9 @@ Cc: Pu Wen <puwen@hygon.cn>,
 	linux1394@lists.linux.dev,
 	linux-edac@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 02/11] x86/bugs: Preserve shared-core SSBD handling on Hygon
-Date: Wed, 23 Dec 2026 14:57:51 +0800
-Message-ID: <20261223065800.470334-3-wanglin@open-hieco.net>
+Subject: [PATCH 09/11] x86/amd_nb: Restrict the northbridge framework to AMD CPUs
+Date: Wed, 23 Dec 2026 14:57:58 +0800
+Message-ID: <20261223065800.470334-10-wanglin@open-hieco.net>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261223065800.470334-1-wanglin@open-hieco.net>
 References: <20261223065800.470334-1-wanglin@open-hieco.net>
@@ -73,32 +73,46 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When Hygon uses LS_CFG for SSBD, mitigation state is coordinated across
-SMT siblings. Clearing the Zen flag without preserving that handling
-would allow one sibling to clear the control while another needs it.
+Clearing X86_FEATURE_ZEN on Hygon does not prevent AMD northbridge
+initialization. It also allows early_is_amd_nb() to reach the legacy
+AMD PCI ID lookup on Hygon.
 
-Check X86_FEATURE_HYGON as well as X86_FEATURE_ZEN when selecting the
-shared-core SSBD path.
+Restrict both paths to AMD CPUs now that amd64_edac and ATL no
+longer match Hygon.
+
+Keep amd_get_mmconfig_range() available on Hygon. It reads the
+MMCONFIG MSR independently of the northbridge cache.
 
 Signed-off-by: Lin Wang <wanglin@open-hieco.net>
+Reviewed-by: Yazen Ghannam <yazen.ghannam@amd.com>
 ---
- arch/x86/kernel/process.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ arch/x86/kernel/amd_nb.c | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/arch/x86/kernel/process.c b/arch/x86/kernel/process.c
-index 85e6b076ef17..88f9f200f6a3 100644
---- a/arch/x86/kernel/process.c
-+++ b/arch/x86/kernel/process.c
-@@ -579,7 +579,8 @@ static __always_inline void amd_set_core_ssb_state(unsigned long tifn)
- 	struct ssb_state *st = this_cpu_ptr(&ssb_state);
- 	u64 msr = x86_amd_ls_cfg_base;
+diff --git a/arch/x86/kernel/amd_nb.c b/arch/x86/kernel/amd_nb.c
+index 11fc164cba21..e23230bfc44c 100644
+--- a/arch/x86/kernel/amd_nb.c
++++ b/arch/x86/kernel/amd_nb.c
+@@ -125,8 +125,7 @@ bool __init early_is_amd_nb(u32 device)
+ 	const struct pci_device_id *id;
+ 	u32 vendor = device & 0xffff;
  
--	if (!cpu_feature_enabled(X86_FEATURE_ZEN)) {
-+	if (!cpu_feature_enabled(X86_FEATURE_ZEN) &&
-+	    !cpu_feature_enabled(X86_FEATURE_HYGON)) {
- 		msr |= ssbd_tif_to_amd_ls_cfg(tifn);
- 		wrmsrq(MSR_AMD64_LS_CFG, msr);
- 		return;
+-	if (boot_cpu_data.x86_vendor != X86_VENDOR_AMD &&
+-	    boot_cpu_data.x86_vendor != X86_VENDOR_HYGON)
++	if (boot_cpu_data.x86_vendor != X86_VENDOR_AMD)
+ 		return false;
+ 
+ 	if (cpu_feature_enabled(X86_FEATURE_ZEN))
+@@ -315,8 +314,7 @@ static __init void fix_erratum_688(void)
+ 
+ static __init int init_amd_nbs(void)
+ {
+-	if (boot_cpu_data.x86_vendor != X86_VENDOR_AMD &&
+-	    boot_cpu_data.x86_vendor != X86_VENDOR_HYGON)
++	if (boot_cpu_data.x86_vendor != X86_VENDOR_AMD)
+ 		return 0;
+ 
+ 	amd_cache_northbridges();
 -- 
 2.43.0
 
