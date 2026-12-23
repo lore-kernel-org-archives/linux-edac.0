@@ -1,39 +1,39 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.98
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798009108;
-	b=JlGaxkeThTl35CzwTDrAFQFcouv9SICTnctd6gBEGz4VpS3nZkYA5Dm49KUsRcoMNWDJ
-	 M1uBws6m3ZinT78rs0gZSbY58XohEGZZuT2c9LCrMuAht6jDS7nYowKb4fmN7HZEgYfjm
-	 0mpYOzgoW7/KliKqphOxnqTK7V60hf6CCz1rLolpzV8Fu+ZxrrAK/ejT8iU1/PNU6FjuH
-	 t+b1uux8JNCnfhae/xAAdSVEgmE3H6wiywpLctvqMrdjCbPfFHkxr/zjlySDumMuTQGOy
-	 HPmWHrByioKcHxTN/KDjmUF+o5uoAIG/cZ4Qlo7+T65MOjyw6OhfUFol5QgHrS2c2EA==
+	t=1798009099;
+	b=VZ8B7m4oZDwEqDgCHtXMQODMTB6BOnEMLYuphZQJMQ53nRw1u2jxklOMhT/Z1sQV/x/i
+	 tuOieIUnCxsgDukjXZtvb3a829Xmc74PIe8KKPnF/Hoyj1fmMclVS8z6Ivi/mo2lUxMlX
+	 Lt57u4gQfHMyo/Dz43VIZXHPpx9Oa11fQ+Uu5dauE+aztIMxMKfFD7G0PJLpXTAbLzhIy
+	 2JKcNwQIsARtWbK3mCyOljyRQZWi4TgLtghxgflPdM5gIcZdTbtKANlKuF53R8jwYIYYz
+	 At1K3StCHRzXSu+6EYJhEP0cV/QsU0Q5qfylqHa4U89EAqlKO8C8ei+BCdw4RZlCnDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798009108;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798009099;
 	h=DMARC-Filter:X-Alimail-AntiSpam:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=2ygy7cb1gPLuopP6KMBPo9GHcWCZhgldAAVm5tSPqAs=;
-	b=YDOY28LwhFnJPRK51rpHLmUvJ0xSBWLUZErnwiqwxnv2jpKCWdIIldO7uRRNEhMnzHrD
-	 XMoZrVPxguQzrNiAn2l1AzKCodofRlOTDPdcuKIA2IsfLQangMWhhILdt/QtQBZPsmaOq
-	 MO7KNA/smftRcS5INQuV4+4Hi0+qO2jHcVweLz0u5pCTsYhxzEfLrlsBoag/QIMhcL4sJ
-	 zTe+uS5sJWhMpUxCDv0YxGZ8mvsy9DZMVbcRa7oHtlJRBhL9rh64xj6pAsedWzrcBap6p
-	 281FrPn3rNtqWxdBj/6xs7bD8FWUNWn7Ae6upRbs9VkXkXaxDnKFVHI9qlKAn66GSWQ==
+	bh=miQvB6V1elQDBCX6U44/idnqL9ykDsmo6fBEbIXlstw=;
+	b=wI/pnReqPo7PUm6j262ssuXYbEXDWDlQzcxMni3L/9ru2B1wPHViWNu1VwQPmQReAe9+
+	 2MO7c7VF5OnJXUFWVM1CMBm9vfMCqKTyrxXBdtIBMuerW7LIIwMXikhTnxdZLqDUzhtPq
+	 aFHlzv7xa1kCGOYC0UNHJwsKGTbBSRo8wzHQw7Tzuy99Xez+kKSYRVchVL/b5PZe5Mye+
+	 YmKqmG78ZCDGgMbBkvoK+d1hRWoxofu3tW481AK21xMFQz/xPkLEbinN0q+W49V9bSiGz
+	 x3QU4FFMXv/MXauRMfQS3PCZbYYPKZyy/7d6DRRegxy4C+KhxB3EWsNU1VFP/iSrsTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=open-hieco.net;
 	spf=pass smtp.mailfrom=open-hieco.net;
-	arc=none smtp.remote-ip=115.124.28.98
-Received: from out28-98.mail.aliyun.com (out28-98.mail.aliyun.com [115.124.28.98])
+	arc=none smtp.remote-ip=115.124.28.5
+Received: from out28-5.mail.aliyun.com (out28-5.mail.aliyun.com [115.124.28.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F43B606A69A;
-	Wed, 23 Dec 2026 06:58:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F43B606A69A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50551606A333;
+	Wed, 23 Dec 2026 06:58:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50551606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=open-hieco.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=open-hieco.net
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.1546244|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.00974713-0.0108375-0.979415;FP=2652306596636077187|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033045023102;MF=wanglin@open-hieco.net;NM=1;PH=DS;RN=21;RT=21;SR=0;TI=SMTPD_---.kU9uP.7_1798009095;
-Received: from localhost.localdomain(mailfrom:wanglin@open-hieco.net fp:SMTPD_---.kU9uP.7_1798009095 cluster:ay29)
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.2993148|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.0794142-0.00623487-0.914351;FP=7432446025348744350|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037006180;MF=wanglin@open-hieco.net;NM=1;PH=DS;RN=21;RT=21;SR=0;TI=SMTPD_---.kU9uOyN_1798009093;
+Received: from localhost.localdomain(mailfrom:wanglin@open-hieco.net fp:SMTPD_---.kU9uOyN_1798009093 cluster:ay29)
           by smtp.aliyun-inc.com;
-          Wed, 23 Dec 2026 14:58:16 +0800
+          Wed, 23 Dec 2026 14:58:14 +0800
 From: Lin Wang <wanglin@open-hieco.net>
 To: Borislav Petkov <bp@alien8.de>,
 	Yazen Ghannam <yazen.ghannam@amd.com>,
@@ -56,9 +56,9 @@ Cc: Pu Wen <puwen@hygon.cn>,
 	linux1394@lists.linux.dev,
 	linux-edac@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 04/11] Bluetooth: btusb: Preserve the wakeup workaround on Hygon
-Date: Wed, 23 Dec 2026 14:57:53 +0800
-Message-ID: <20261223065800.470334-5-wanglin@open-hieco.net>
+Subject: [PATCH 02/11] x86/bugs: Preserve shared-core SSBD handling on Hygon
+Date: Wed, 23 Dec 2026 14:57:51 +0800
+Message-ID: <20261223065800.470334-3-wanglin@open-hieco.net>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261223065800.470334-1-wanglin@open-hieco.net>
 References: <20261223065800.470334-1-wanglin@open-hieco.net>
@@ -73,55 +73,32 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Hygon, the Zen flag enables the wakeup quirk for MT7922 and
-MT7925 devices connected directly to a USB root hub. The quirk
-prevents autosuspend when remote wakeup is required.
+When Hygon uses LS_CFG for SSBD, mitigation state is coordinated across
+SMT siblings. Clearing the Zen flag without preserving that handling
+would allow one sibling to clear the control while another needs it.
 
-Match Hygon explicitly to retain this behavior when Hygon stops
-setting the Zen flag.
+Check X86_FEATURE_HYGON as well as X86_FEATURE_ZEN when selecting the
+shared-core SSBD path.
 
 Signed-off-by: Lin Wang <wanglin@open-hieco.net>
 ---
- drivers/bluetooth/btusb_main.c | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ arch/x86/kernel/process.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/bluetooth/btusb_main.c b/drivers/bluetooth/btusb_main.c
-index 3da24026a4c2..24d4f7f819f3 100644
---- a/drivers/bluetooth/btusb_main.c
-+++ b/drivers/bluetooth/btusb_main.c
-@@ -3159,10 +3159,10 @@ static int btusb_send_frame_mtk(struct hci_dev *hdev, struct sk_buff *skb)
- 	}
- }
+diff --git a/arch/x86/kernel/process.c b/arch/x86/kernel/process.c
+index 85e6b076ef17..88f9f200f6a3 100644
+--- a/arch/x86/kernel/process.c
++++ b/arch/x86/kernel/process.c
+@@ -579,7 +579,8 @@ static __always_inline void amd_set_core_ssb_state(unsigned long tifn)
+ 	struct ssb_state *st = this_cpu_ptr(&ssb_state);
+ 	u64 msr = x86_amd_ls_cfg_base;
  
--static inline bool platform_is_ryzen(void)
-+static inline bool platform_has_wakeup_quirk(void)
- {
- #ifdef CONFIG_X86
--	return boot_cpu_has(X86_FEATURE_ZEN);
-+	return boot_cpu_has(X86_FEATURE_ZEN) || boot_cpu_has(X86_FEATURE_HYGON);
- #else
- 	return false;
- #endif
-@@ -3208,8 +3208,8 @@ static int btusb_mtk_setup(struct hci_dev *hdev)
- 		 *
- 		 * Their popularity on other platforms is unclear. While there
- 		 * is still a chance that the quirk may exist on other
--		 * platforms, be cautious and only apply the quirk to direct
--		 * children of Ryzen platforms's root hubs for the time being.
-+		 * platforms, limit the quirk to devices attached directly to a
-+		 * root hub on AMD Zen or Hygon systems.
- 		 *
- 		 * In most cases the root hub is on the SoC or PCH, which needs
- 		 * the quirk. Unfortunately, this can't distinguish root hubs on
-@@ -3222,7 +3222,7 @@ static int btusb_mtk_setup(struct hci_dev *hdev)
- 		 * Theoretically, we could retrieve the root hub's PCI vendor ID
- 		 * with some hierarchy magic, but that's too intrusive...
- 		 */
--		if (platform_is_ryzen() && is_direct_child_of_root_hub(data->udev))
-+		if (platform_has_wakeup_quirk() && is_direct_child_of_root_hub(data->udev))
- 			set_bit(BTUSB_WAKEUP_BROKEN, &data->flags);
- 		break;
- 	case 0x7663:
+-	if (!cpu_feature_enabled(X86_FEATURE_ZEN)) {
++	if (!cpu_feature_enabled(X86_FEATURE_ZEN) &&
++	    !cpu_feature_enabled(X86_FEATURE_HYGON)) {
+ 		msr |= ssbd_tif_to_amd_ls_cfg(tifn);
+ 		wrmsrq(MSR_AMD64_LS_CFG, msr);
+ 		return;
 -- 
 2.43.0
 
