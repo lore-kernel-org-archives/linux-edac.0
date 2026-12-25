@@ -1,22 +1,21 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.37
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.29
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798053343;
-	b=A7Siv/r5x1CJ68ZfHt1GV1NkvmXEPDt9p9kbmBWPv1D6lG4LY3K3kVZiCjQ8zJvIRxAl
-	 EaqgKTGl5ZjjFHq1svrjVw8C6Mpimzmd6HD2flUDiGfylUCJpSSB85v+WFxkHhXFYdJRf
-	 /Re7jNQ4X0qJm+7FK+LsO3hehhBRburx3VM090jdujWOvlo1xkRAOF3WIqEtYE5H81S+d
-	 urVsd3o+mYmEC6QIOWE+IqDXBHRlED73vGt9vhljORNk9D397WzrUlaSy2PzqOSlsyMFB
-	 J7dzR6JgFYDpRzwJN+gXW122W6cScy6TcjSEpAmWcUGBGqUKcHFL3Ztf1KLQHm0teDw==
+	t=1798181635;
+	b=mTYNgXKfgmjSyseMAqF/toKaunDIfxnPMmk7ia6B/RTANjcjarWTdOHDNpu8sDg6PRaK
+	 Mjils1kNMncveTOL8/5NTmpmeMJOJJxf0GAs7Ltrh/KffBccTY1cC2HHNxczh52jh0bXz
+	 X+MtqfP3z+7vOirNnmellpjqQib516lUGCAiR3BzMnDEdRT2SWJgvW25CdgmTOA12ODLE
+	 LKjo/jr39LPeSE+20QHyLo7zMByKP0uQT5MX2jqVQTxooPFZq+zdP9usofHdLdVXbICll
+	 Q2gxoPfP0i3OVFA8OdmrJ/yOCAoJ77HDMlEWtztAUh2YXMbZGIF+K5bSVKJrb1RyUwA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798053343;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798181635;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
+	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
 	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
 	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
 	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
@@ -26,87 +25,82 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=cYozewXdPiKyvNKlODgR8J27yP6lwY6jxBiXp1TfqI8=;
-	b=obzeGNl8RkKrCp2GSo7/ALD1BgKVRtUppeleo1BPmDRIRksG6k/c9kbsa1cfzUILPZjd
-	 b1Tuvqtt/U4csNsYYdFCC6KzljjZtiHdn1aB4eQPJbL9wY0uU4h6oKLVKLIoihh+o4kFW
-	 hn3j2cVUE/d0vc9YDOVFvfbpIARpSkQliugnGKqkYFshilqbLXUYPZw8s1LKZ5y8PdItk
-	 /VovXKyzWB04c5gdGYSbwahUBYqoIfItGGg/9f5kbICiQwI6AZ6kNFAxxs6MW0XTngPnB
-	 UMl4lIOBrXUJCsy/Rymg+qWAqvY86VqSqVkZKWjXC66UXa4SQHhKeHFCx+q69QUmVQA==
+	bh=HRpRirN13zDcXQLPtsf0zVybxoEiC9bviQLmIdiZTkw=;
+	b=i5rc2dWQnZ9hLtLpeBE/ej/ybCVgReozg4yB7GG887Vk+H6KLhlV+luUt6PFH4OC82Si
+	 C4pNUGMJHvTS6nBjm21MQd3/a0ihB6dEEIx3qVdL1LqCRBwvhmOb0HUoyRpjmpNJWflIe
+	 Gs0ZeNpXI9bx7Z2RJXAiVq/a8Ch31hRlPkOIUkOyASN5tIT0s7e/Hi3Qj2FBZtJ/GsuXC
+	 jRINzEmPJZz0kq22yMrZje3zvG/UPelvFtrpFndmnjrUeO5uXtk8yD1W0MNoa0R6ZGlkg
+	 pqUv8CD/9evUzeExnLpjv+yp8nPFNIhYfqlTRksj4jzwlJPBOVuofZ+pQDvNr1KDPWg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=amd.com;
 	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=b8entxmw;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.37
-Received: from SJ2PR03CU001.outbound.protection.outlook.com (mail-westusazon11012037.outbound.protection.outlook.com [52.101.43.37])
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=2dqH+bKw;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.29
+Received: from PH0PR06CU001.outbound.protection.outlook.com (mail-westus3azon11011029.outbound.protection.outlook.com [40.107.208.29])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 494BE606A334;
-	Wed, 23 Dec 2026 19:15:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 494BE606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34D71606A31A;
+	Fri, 25 Dec 2026 06:53:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34D71606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=b8entxmw
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=2dqH+bKw
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=e97vA6s53DyUHB/ge/N19CjNrH74hHLlT3RrOa0FJ7sJFsqCocTejSyxO+PcIiHZ50osnyXdFkEN2UPnrTPBZnup7zCLhY4h0NFY9vQGAlzfG8+Y+UeNvIksg1DaLwcC7dXDOtS8XazMeoAxfF2wjZ5lJiEAOuIIBOMRSD27Zf9hYhkHZMaIK7/o+TKamgv8yx0eimYtSok6OcObifmq2yfwVwpZ782PGZsP4V4U+AA2bK6kknTJ0s5aTw8ZnFXE9mDfGW9dlJXqNlt4ydpYFaqrmPKqRsAlY9pokCykugHEjpKi4frtyxa7YB0b6OZnIqn38HiRi7Xtc1C4iYzVKA==
+ b=oN2Zh+ISrYKblow0PGRSwy105NWwvoj3TYngdn7VaF/xfZmUOTUlNghwdrJ2tWZCicmXMgNlkc5tyYt2BlrYBHySSR8Kg+0B+1hAkkI6KFBEmSGHdIIVaIxdVglBi0rBxPfSK6sh0G9/ItBkIf/QRplxkYvwZ5muuQDigFtwpJOk/Bs6wZPZoMIFljAeLzjT3o9K3uQWJwwqFqAEAYKjq80TYsNFYDv7DjpGtr6Cgso0HdBqMuwdP54Q8ufbkZTP5qaOGvX2Bxlm8BtL9QZAXmuU11/QRVaCmmnrYF4jg3aUlVmSv/wKh3K3ivcNSrBMAs708+73i1n4V0fCb5T4WA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=cYozewXdPiKyvNKlODgR8J27yP6lwY6jxBiXp1TfqI8=;
- b=AqGJbkmMP5WK0JQnZS0qpzz8tlAhZm67XGqcFj14pMAhD0qEJLyMtN0B43d0B7TC/JoLNMGOYrsd0YWrSBevvANfmD2HXzOGkqB4ahsropMwQjMmqqJHdFpCN0QyCj09y+EEj+kWdr+rq/gfqMvqyccgALHo4PWjutQejj9imFkQiM8a1EJ2wNVekIVBlGQuclrSluEuhjOTXMOkGtfi+I9IWDMfZB+WszkpUMCisWTkEBSSC8btELVoFo15u/8I9L0eICCoxaoMlIj35lWwlc5Zq7XxbRTB/tAEiTlh+QrwjnKaQ/tlokq3TwfHiUJkgK+HxKXNe16cR6pjgMTc1A==
+ bh=HRpRirN13zDcXQLPtsf0zVybxoEiC9bviQLmIdiZTkw=;
+ b=ugJ33kRNrpY9XNm2l2ZhBlRfDzy3U3Qcnn1ypYNr51CHQyzYjs8qzSD8f1r+MoAfQrgkpn+NGXh7HeO+nRXWESIssm4PUldEeFKA9DTMBtxpG+TpKE36LemsQC1n973bmktwmTcPNoim8L1Lwpa+G2jTImlbeaG1kB4gvRjy+vmVVZvdnzlyXoSu/Wl2woL0sp5FEhtJdjAJ4JSovhC/vNeezY+xOdjB/40Dsl5XF/nksEpoZKB1q2bLqgCZPxYAog7oIACCOSuGR5IECpgEMk9pZSTcI3NLGbsdvH79+WlQYQuHEKfcNOzB69DT7IZ8NlCcEOtH2XLr9f5ZcbA0wA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=alien8.de smtp.mailfrom=amd.com; dmarc=pass
- (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
- dkim=none (message not signed); arc=none (0)
+ 165.204.84.17) smtp.rcpttodomain=vger.kernel.org smtp.mailfrom=amd.com;
+ dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
+ header.from=amd.com; dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=cYozewXdPiKyvNKlODgR8J27yP6lwY6jxBiXp1TfqI8=;
- b=b8entxmw5Cx8Se8TwnC3bKjqlUusN36rmA0Q2g5uYsy6AK1A+mKiNWksi41Q3ul+2yLDNFNWGWRAJdXkxtpn5AvwDMuBBBwsOTGcBwicPSTshiI8cj04zzFu5rc9wGMMY6V9lziZLEE0Te3Qj/tk+WVLT0FEWy104dGr0N/l4z8=
-Received: from BN9P222CA0005.NAMP222.PROD.OUTLOOK.COM (2603:10b6:408:10c::10)
- by MW9PR12MB999208.namprd12.prod.outlook.com (2603:10b6:303:301::10) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.12; Wed, 23 Dec
- 2026 19:15:38 +0000
-Received: from LV8PEPF0000006C.namprd03.prod.outlook.com
- (2603:10b6:408:10c:cafe::6) by BN9P222CA0005.outlook.office365.com
- (2603:10b6:408:10c::10) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.755.12 via Frontend Transport; Wed,
- 23 Dec 2026 19:15:37 +0000
+ bh=HRpRirN13zDcXQLPtsf0zVybxoEiC9bviQLmIdiZTkw=;
+ b=2dqH+bKwEeCMZwxao9a9h2ch5nI0PUfmu880tfIhbcpKZAzqF69Vb4+JboX2M/jpGUT8L3grZQLu0SA6Hzi14Ol0WCot16AI12F/6/4RKmeDAxcIa+VYE2CvYY2fvSeqD0rdtXx2DWeVfs/tnxzJ1K8JQySUrejN0UQSgvMb4Es=
+Received: from CH01EPF000C6BBA.namprd02.prod.outlook.com
+ (2603:10b6:61f:fc00::be9) by IA1PR12MB9524.namprd12.prod.outlook.com
+ (2603:10b6:208:596::14) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Fri, 25 Dec
+ 2026 06:53:50 +0000
+Received: from CH1PEPF0005BD5E.namprd02.prod.outlook.com
+ (2603:10b6:61f:fc00::d17) by CH01EPF000C6BBA.outlook.office365.com
+ (2603:10b6:61f:fc00::be9) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.755.13 via Frontend Transport; Fri,
+ 25 Dec 2026 06:53:49 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=amd.com;
 Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
  165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
-Received: from satlexmb10.amd.com (165.204.84.17) by
- LV8PEPF0000006C.mail.protection.outlook.com (10.167.248.36) with Microsoft
+ client-ip=165.204.84.17; helo=satlexmb09.amd.com; pr=C
+Received: from satlexmb09.amd.com (165.204.84.17) by
+ CH1PEPF0005BD5E.mail.protection.outlook.com (10.167.244.247) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.755.12 via Frontend Transport; Wed, 23 Dec 2026 19:15:37 +0000
-Received: from SATLEXMB11.amd.com (10.181.35.170) by satlexmb10.amd.com
- (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 23 Dec
- 2026 13:15:25 -0600
-Received: from Satlexmb09.amd.com (10.181.42.218) by SATLEXMB11.amd.com
- (10.181.35.170) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 23 Dec
- 2026 11:15:23 -0800
-Received: from xhdrveggala50x.xilinx.com (10.180.168.240) by
- Satlexmb09.amd.com (10.181.42.218) with Microsoft SMTP Server id 15.2.2562.57
- via Frontend Transport; Wed, 23 Dec 2026 13:15:20 -0600
-From: Rama devi Veggalam <rama.devi.veggalam@amd.com>
-To: <bp@alien8.de>, <tony.luck@intel.com>, <michal.simek@amd.com>,
-	<robh@kernel.org>, <krzk+dt@kernel.org>, <conor+dt@kernel.org>
-CC: <linux-kernel@vger.kernel.org>, <linux-edac@vger.kernel.org>,
-	<devicetree@vger.kernel.org>, <james.morse@arm.com>, <mchehab@kernel.org>,
-	<rric@kernel.org>, <git@amd.com>, Rama devi Veggalam
-	<rama.devi.veggalam@amd.com>
-Subject: [PATCH v6 3/3] EDAC/xilsem: Add Xilinx XilSEM error monitoring driver
-Date: Thu, 24 Dec 2026 00:44:34 +0530
-Message-ID: <1798053274-1419621-4-git-send-email-rama.devi.veggalam@amd.com>
-X-Mailer: git-send-email 1.9.5
-In-Reply-To: <1798053274-1419621-1-git-send-email-rama.devi.veggalam@amd.com>
-References: <1798053274-1419621-1-git-send-email-rama.devi.veggalam@amd.com>
+ 15.21.755.12 via Frontend Transport; Fri, 25 Dec 2026 06:53:49 +0000
+Received: from Satlexmb09.amd.com (10.181.42.218) by satlexmb09.amd.com
+ (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Fri, 25 Dec
+ 2026 00:53:48 -0600
+Received: from xhdshubhraj40.xilinx.com (10.180.168.240) by Satlexmb09.amd.com
+ (10.181.42.218) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
+ Transport; Fri, 25 Dec 2026 00:53:45 -0600
+From: Shubhrajyoti Datta <shubhrajyoti.datta@amd.com>
+To: <linux-edac@vger.kernel.org>
+CC: <git@amd.com>, <haydenrinn@microsoft.com>, <shubhrajyoti.datta@gmail.com>,
+	<ptsm@linux.microsoft.com>, <srivatsa@csail.mit.edu>, <michal.simek@amd.com>,
+	Shubhrajyoti Datta <shubhrajyoti.datta@amd.com>, Radhey Shyam Pandey
+	<radhey.shyam.pandey@amd.com>, Borislav Petkov <bp@alien8.de>, Tony Luck
+	<tony.luck@intel.com>, <linux-kernel@vger.kernel.org>,
+	<devicetree@vger.kernel.org>
+Subject: [PATCH v6 0/7] EDAC/versalnet: Fix error handling, teardown, and robustness
+Date: Fri, 25 Dec 2026 12:23:32 +0530
+Message-ID: <20261225065339.317471-1-shubhrajyoti.datta@amd.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-edac@vger.kernel.org
 List-Id: <linux-edac.vger.kernel.org>
 List-Post: <mailto:linux-edac@vger.kernel.org>
@@ -116,1409 +110,135 @@ List-Unsubscribe: <mailto:linux-edac+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-edac+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: LV8PEPF0000006C:EE_|MW9PR12MB999208:EE_
-X-MS-Office365-Filtering-Correlation-Id: c88080a1-4f63-4e12-9c35-08df612920ab
+X-MS-TrafficTypeDiagnostic: CH1PEPF0005BD5E:EE_|IA1PR12MB9524:EE_
+X-MS-Office365-Filtering-Correlation-Id: 07d2a8d2-910f-4770-22ce-08df6253d49e
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|82310400026|36860700016|1800799024|23010399003|376014|7416014|5023799004|56012099006|11063799006|6133799003|261009223027099003|3023799007|18002099003|22082099003|261026121527099003|261021130227099003|261021121427099003|261022115727099003|261021123027099003|261028144727099003|261022075727099003|261022105027099003|261022113327099003|261102123227099003|261026140227099003|10067099003;
+	BCL:0;ARA:13230040|36860700016|82310400026|23010399003|261223233116899003|1800799024|376014|56012099006|11063799006|6133799003|3023799007|13003099007|261009223027099003|18002099003|261022113327099003|261102123227099003|261026140227099003|261021123027099003|261026121527099003|261022075727099003|261021121427099003|261022105027099003|261028144727099003|10067099003;
 X-Microsoft-Antispam-Message-Info:
-	ggqbmn/af2Cz74F3gFjmK6wwb2PN4C4/dOl97oznxVwt3IzH7UwskgNgU2XKcntVCcoqIF4fIqGvNxd2nxBnzg1ECFh5IQHSWarK9mjsOqD0xs0mVsGZhTlZSo9LaUfjqjeXM3ZWcSWo9lXIiSQW4sIicl3H48dNO0dBXRjlC3Q3Dk2gAW+ZRrMHOgtpJXKLE95i2hDSKf3pjt3/lVcBIYYA5l2NLpUKKS6orBdgJF0eSbCZNdLyabxPBss5jr5CkP67wZliOKJElB0t34/INr3mYoC17qWpzlzOyTCkcW2grMkn4Mo7vaEUkR7SPXY7InIOqFFVIGzQR/rNfGi1kk5c9Iwdt0HhZF4RBQP7U3NBfWUCnMbLzwvi+C7TvfwM9y22/GkMFxc3kABeUCcyKPDtqW1Ocd4KB0KbICczJ87oynNCefEAS2QVcVmFuVahwEAABbw+LCYhJXFiTTpsS2lO84Xqd6qn4/zr85DiCbg91YC3w51i12XJsMoUxRRHE0VQ1WMw/hYl5V08AwUyGEfo+yi8WlWP+pdNYaQtowNInrGIuY6rlUMGnOhcu4KOHJm9CGF0UyiBOPST4TV+MlllfXYbRLyKM35lFYdNfEQdEsCmN3xJdA+RM6vRSS0+wtdKl23p+4/3/1LkECvlWoQXJdEEnvEWDdOz24b/1hAm0ZGSsz/7aB6Tt2WGtlG6
+	B3Dce8ayrBZjCzFyvYiLLUfQr+6P0C3EFpt21W0We68sW4vDCEpo7zn1wnUxIYKwuMpCarBJpB4LUAabxpoHiPwlgo41K8Jc92cydv3OtpAwrmsb2fWCf+1jbLQwsBYia36wQQsk9NMTodGC2YLOrtYaP9VcJtpfYx8pI6UWSh/ZjrsePxh4vxQLuDlAsfe4C8o1Sdpxmuy53Is4E8hqWjA7LYtGeBQ2VMd9PrgXyDXPwX6Q/2xehva/sVu0mfOGYRtqX0V5QBuIM2JWzZ7P1pkpYAoe+XxwLx3JA8HwYowKXVGVI4V1xlLkOc+TH4oUnbrKYtORBiHWgNnpAGBFpShM2H2X+PcYh1kREeh2w85852zJ3HjWWUFEEdYdmi0dqMekGIDm7U7OakzbfWZxKNC17r8l1TssqDHU6iuQ7ow0RRRXFr5UQ4YEbzdI7MssHQefQEBc8wkCEO/o2zA2s37GUPM+7oS06LlW8WEaD1N9WkqOwFSx3I93wHsCimFC/MtgBssIVtrV0SE2qM4Z97vL99jGFnFL2j02MFzrjlh8LShwJ++CRK0c/s2L2UnGwZt+KDdnuZRLu/s75T7lFMh/tWIzLCtRjscXl+42XKknXGH6Ae4EV+FCa7lSUB4UyPVoNlhpqkgzHigvH4z+SA==
 X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb10.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(36860700016)(1800799024)(23010399003)(376014)(7416014)(5023799004)(56012099006)(11063799006)(6133799003)(261009223027099003)(3023799007)(18002099003)(22082099003)(261026121527099003)(261021130227099003)(261021121427099003)(261022115727099003)(261021123027099003)(261028144727099003)(261022075727099003)(261022105027099003)(261022113327099003)(261102123227099003)(261026140227099003)(10067099003);DIR:OUT;SFP:1101;
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb09.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(82310400026)(23010399003)(261223233116899003)(1800799024)(376014)(56012099006)(11063799006)(6133799003)(3023799007)(13003099007)(261009223027099003)(18002099003)(261022113327099003)(261102123227099003)(261026140227099003)(261021123027099003)(261026121527099003)(261022075727099003)(261021121427099003)(261022105027099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	1RAzkUteREegY8Ig7oKyCT73rydH0bruDAa5hAOTK+vA6jqSRFy+VYqRQ4Hgw/J+Op+yhO7Z0x0qQMh/q5z9f5OdnnKi1Jkp0T3h1Lki9v5GcXTUORuZtNW9Hb6O1W2PL+ltYN+QrnECKWBztAN4syNORVfS2fkHz5rchcHpMJ2dyO0VV4UGzUfIt9aCxYVOi+WnbMJ/g35kyXcD7BjmD6Sxeps+NjkdTGCd15N4UqM6WHAdveW1/HqU0SkNzrpzUmd8242kLQUKdOrOluEZ1Nf1sin+ZA5j/k2irimlQxESglCVKxnShhHnrnhsLcrtozni5es8FcqzaAD5D1Il7KcaJsRmWZOv/0IQRopphTDI0/MbdkUOZrCC+VO6fU2EgaFPQUPCCRmsiITURRAe30M+YFwXaPgu7FZ5NgxdJ6vZcZsTaXYcultRMyGh8B5W
+	YdnUWuGR14ebk17J1RGJEVmq115GTLTYV0RrYxJ1l9OgrJBr/jNY7bPcfU9awT4QcJyDhI81V6el+yJ6dO6WcDmGYVc1X1ZVhwlTGLUSLsck7SJ3aA/a9ppJdqQ6bD9nNUqZkjDkkdIgT6ksUqOJrTe8XLdqfzO0BsECQIdhPX1kc1+V61yzydMnpM4GtgTBZa2T7fMDO35PQGRSBpdyFDPX/TgBRzCslnnm756oAOfvXdJESP/1OTCldxn2K39+l66VOVJwiRIkimJiO7kpkyjXacQbsbhi33cL0VFOINPyFLcE7oqNltPzknJP/gNz5sTJLpbLv4cdssZ1+eKF+YqjcjhCT9tJlqtj1nUhY/E1r/BjjmOCQ7PdAcgtjrXXw2IXD7Ixk+MKOzpivqcb5pTXAST0ghn364lz9+F6MyoGoZNvUXq72oOdoasGRBqa
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 23 Dec 2026 19:15:37.9119
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 25 Dec 2026 06:53:49.8289
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: c88080a1-4f63-4e12-9c35-08df612920ab
+X-MS-Exchange-CrossTenant-Network-Message-Id: 07d2a8d2-910f-4770-22ce-08df6253d49e
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb10.amd.com]
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb09.amd.com]
 X-MS-Exchange-CrossTenant-AuthSource:
-	LV8PEPF0000006C.namprd03.prod.outlook.com
+	CH1PEPF0005BD5E.namprd02.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW9PR12MB999208
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR12MB9524
 
-Add an EDAC driver for the Xilinx Soft Error Mitigation (XilSEM) block
-on Versal and Versal NET devices. XilSEM runs in the PLM on the PMC and
-scans the Configuration RAM (CRAM) and the NoC Programming Interface
-(NPI) registers for soft errors. The driver reports correctable and
-uncorrectable errors, received through the firmware event notification
-interface, to the EDAC core, and provides sysfs attributes to control
-the scans, inject CRAM errors and read the status.
 
-Only monolithic devices, with a single Super Logic Region (SLR), are
-supported. Devices with more than one SLR (SSIT) are not, and the
-firmware interface cannot report the SLR count, so the driver does not
-check for them.
+This series addresses several correctness and robustness issues in
+the VersalNet EDAC driver, including NULL pointer dereferences,
+resource lifetime problems, shutdown handling, and probe/remove
+path cleanup.
 
-The PLM raises one event per corrected CRAM frame, which can hold up to
-four CEs, and it can merge events. The driver therefore reports the CEs
-from the CE count and reads their locations from the PLM log, which
-keeps the last seven. A bitstream reload clears the count, and the
-driver detects it when the new count is below the saved one. It cannot
-detect a reload once the count has reached the saved value, as the RTCA
-has no reload indicator.
+The main fixes are:
 
-The interfaces use sysfs, not debugfs, because they are meant for
-runtime use on production systems. A write issues a request, to the
-firmware or as a register read for the status, and a read returns the
-last request with its result. CRAM error injection verifies the error
-reporting while the system runs.
+* Robustness fixes
+  - Add bounds validation in rpmsg_cb().
 
-Signed-off-by: Rama devi Veggalam <rama.devi.veggalam@amd.com>
----
+* Probe and initialization cleanup
+  - Move platform_set_drvdata() from init_one_mc() to mc_probe().
+  - Reorder probe flow to initialize MCDI before RPMsg registration.
+  - Remove unused pdev parameters from internal initialization
+    functions.
+
+* Resource management fixes
+  - Fix error handling in init_one_mc() to avoid a potential
+    double-free by reordering device_register() and edac_mc_alloc().
+  - Replace sprintf() with init_name by dev_set_name() to avoid
+    use-after-free issues caused by deferred kobject cleanup.
+
+* Code cleanup
+  - Use a designated initializer for rpmsg_channel_info.
+
+
 Changes in v6:
-- Use the EDAC/xilsem prefix and document the single-SLR limit
-  and the CE count reset on bitstream reload.
-- Select the SoC event masks from match data and validate the
-  firmware family before mapping.
-- Follow the reverse xmas declaration style and simplify
-  comments.
-- Show the last request and result in sysfs; reject invalid scan
-  operations.
-- Skip the locations with CE log slots masked by the PLM during
-  reads.
-- Remove the "Event received" message.
-- Update the ABI dates, request/result formats, and error codes.
+Add reviewed by tag
+reorder patch to have the fixes early in series
+Patch added to use the endpoint by rpmsg framework
 
 Changes in v5:
-- Made XilSEM a separate driver, xilsem_edac, instead of an additional
-  EDAC device in versal_edac.
-- Made Kconfig depend on ZYNQMP_FIRMWARE && XLNX_EVENT_MANAGER.
-- Dropped the SLR ID from the sysfs output.
-- Removed the duplicate command enum and unused counters and fields.
-- Rejected extra values in written input, and accepted repeated spaces
-  and tabs.
-- Reported every CRAM CE since the last event, each with its own
-  location.
-- Stopped printing unused data for CRAM uncorrectable errors.
-- Moved the error event registration to the end of probe.
-- Updated the ABI: -EIO on firmware errors, corrected frame ECC
-  example.
-- Documented that only monolithic devices are supported, and why the
-  interfaces use sysfs.
+Fix the error path for the when the get_ddr_config fails
+Update the setup_mcdi instead of the probe
+Exit the loop at the first occurrence of the disabled controller
+Rename the variable dt to dtype
+Adapt to the variable change to dtype from dt
+update the return type
+Add a typecast for the len check
+Add review tag
+Update the commit message and add the reviewed by tag
+
 
 Changes in v4:
-- Registered a second, independent EDAC device for XilSEM alongside
-  the existing DDRMC device, under the same driver module.
-- Added drivers/edac/xsem_edac.h with XilSEM register/structure
-  definitions.
-- Added xsem_edac_probe()/xsem_edac_remove() and 8 xsem_* sysfs
-  attributes, with matching ABI docs in sysfs-devices-versal-edac
-  (same commit).
-- Updated Kconfig help text and MAINTAINERS for the new files/
-  maintainer.
+Remove a comment as we are not registering only one controller
+Update the commit message
+Check the received length against the RPMsg buffer (header and payload).
+Check offset + length against total.
+Treat offset 0 as the start of a new message and reset part_len, so
+one lost fragment does not cause the next valid message to be dropped.
+Check total for the CE/UE error IDs and add MC5_ERR_ID_CE/UE defines.
+Update the @dwidth kerneldoc.
+Reordered the patch
+Move the "ready" check from rpmsg_cb() to msg_is_valid(), limited to  CE/UE
+Shorten kernel-doc for @ept_lock and @rpmsg_ready
 
 Changes in v3:
-- Merged Versal XilSem edac with Versal edac
+Add reviewed by tag
+Update the commit message
+update the numctrl check
+implement get_dtype
+use sizeof outbuf
+If it is a split message then discard both the messages
+Updated th description to dtype
+Update the memory allocation in edac_mc_alloc
+Update the kfree sequence
+Squash the "EDAC/versalnet: Wait for RPMsg endpoint initialization"
 
 Changes in v2:
-- Patch created on top of dependent patch series
-"enhance zynqmp_pm_get_family_info()"
-- Fixed maximum length warning in patch description
-- Added details for eprobe_defer conditions
-- Updated copyright information
-- Removed ARCH_ZYNQMP in dependent list of XilSEM Kconfig
-- Added error code for invalid versal device type
-- Removed redundant sysfs details in function headers
-- Included MAINTAINERS to this patch
-- Added more description in commit message
-- Removed print for probe success
-- Removed function comments for xsem_edac_remove()
----
- .../ABI/testing/sysfs-devices-xilsem-edac     | 181 ++++
- MAINTAINERS                                   |  12 +
- drivers/edac/Kconfig                          |  16 +
- drivers/edac/Makefile                         |   1 +
- drivers/edac/xilsem_edac.c                    | 876 ++++++++++++++++++
- drivers/edac/xilsem_edac.h                    | 139 +++
- 6 files changed, 1225 insertions(+)
- create mode 100644 Documentation/ABI/testing/sysfs-devices-xilsem-edac
- create mode 100644 drivers/edac/xilsem_edac.c
- create mode 100644 drivers/edac/xilsem_edac.h
+Patch addition for the rpmsg drvdata race
+Adding the device tree parameter was suggested in the review in v1
+https://lore.kernel.org/all/34ffba5a-8e9a-49b9-9e36-c31d0e4369f8@amd.com/
+New patch added to bailout if the cdx_mcdi_rpc fails.
+Sashiko comment
+"This is a pre-existing issue, but are offset and length validated before
+being used as indices?"
+https://sashiko.dev/#/patchset/20260724171945.2812749-1-shubhrajyoti.datta%40amd.com
+New patch to fix shashiko review comment "this is a pre-existing
+issue, but is the per-controller width overwriting the shared
+state for all controllers?".
+Patch addition for the rpmsg endpoint race
+Add reviewed-by tag
 
-diff --git a/Documentation/ABI/testing/sysfs-devices-xilsem-edac b/Documentation/ABI/testing/sysfs-devices-xilsem-edac
-new file mode 100644
-index 000000000000..0cf69990166a
---- /dev/null
-+++ b/Documentation/ABI/testing/sysfs-devices-xilsem-edac
-@@ -0,0 +1,181 @@
-+What:		/sys/devices/system/edac/xilsem/xsem_scan_control_ops
-+Date:		December 2026
-+Contact:	rama.devi.veggalam@amd.com
-+Description:
-+		It is a read/write file.
-+		Writing to this file causes the software to initiate a
-+		request to the firmware for doing requested scan operation in
-+		Configuration RAM (CRAM) or NPI of Versal and Versal NET monolithic devices.
-+		User needs to provide the scan operation id (init, start,
-+		stop).
-+		Write format: <scan operation id>, in decimal or 0x-prefixed
-+		hex. Extra values are rejected with -EINVAL.
-+		The scan operation id values are as given below:
-+		1 - Initialize the scan
-+		2 - Start CRAM scan
-+		3 - Stop CRAM scan
-+		5 - Start NPI scan
-+		6 - Stop NPI scan
-+		7 - Inject NPI error in first descriptor
-+		Id 4 (CRAM error injection) is reserved for the separate
-+		xsem_cram_injecterr attribute below; writing 4, or any other value not
-+		listed above, returns -EINVAL.
-+
-+		When read, it shows the last operation id written and the result.
-+		The format is
-+		xsem_scan_control_ops: [<operation id>] =
-+		[header][error code][status word 1][status word 2][status word 3]
-+		where header is (0x10300 | operation Id) and the three trailing
-+		status words are additional firmware status data. Before the first
-+		write the request shows "none".
-+		Example: xsem_scan_control_ops: [3] = [0x10303][0x0][0x0][0x0][0x0]
-+		The different error codes are as given below:
-+
-+		==========  =====
-+		Error Code  Cause
-+		==========  =====
-+		0x0         Scan operation success
-+		0x1         Failure in NPI scan
-+		0x80        Calibration timeout
-+		0x2000      Internal error
-+		0x500000    CRAM initialization not yet done
-+		0x600000    Start scan failed
-+		0x700000    Stop scan failed
-+		0xF00000    Active CRC/UE error
-+		0x1000000   ECC/CRC error detected during calibration
-+		==========  =====
-+
-+		Note: Reading returns the last request and its result, shared by all
-+		users of this file. Input rejected by the driver leaves them unchanged.
-+		If the firmware call fails, the result is cleared to zeros (a valid
-+		result has a non-zero header). If the firmware reports an error, the
-+		write returns -EIO and the error code can be read back.
-+
-+What:		/sys/devices/system/edac/xilsem/xsem_cram_injecterr
-+Date:		December 2026
-+Contact:	rama.devi.veggalam@amd.com
-+Description:
-+		It is a read/write file.
-+		Writing to this file causes the software to initiate a
-+		request to the firmware for doing error injection in
-+		Configuration RAM (CRAM) of Versal and Versal NET monolithic devices.
-+		User needs to provide the location details of CRAM
-+		(frame, qword, bit number, row number) to inject the error.
-+		Write format: <frame> <qword> <bit number> <row number>,
-+		space-separated, each value in decimal or 0x-prefixed hex.
-+		Extra values are rejected with -EINVAL.
-+		The row number must be in the range 0 to 4; a larger value returns
-+		-EINVAL.
-+		When read, it shows the last location written and the result. The
-+		format is
-+		xsem_cram_injecterr: [<frame> <qword> <bit> <row>] = [header][error code]
-+		with the location values in hex.
-+		Example: xsem_cram_injecterr: [0x1234 0x2 0x5 0x1] = [0x10304][0x0]
-+		The different error codes are as given below:
-+
-+		==========  =====
-+		Error Code  Cause
-+		==========  =====
-+		0x0         Error injection success
-+		0x2000      Internal NULL pointer error
-+		0x500000    CRAM initialization not yet done
-+		0x800000    Invalid row
-+		0x900000    Invalid qword
-+		0xA00000    Invalid bit
-+		0xB00000    Invalid frame address
-+		0xC00000    Unexpected bits flipped
-+		0xD00000    Masked bit
-+		0xE00000    Invalid block type
-+		0xF00000    Active CRC/UE error in CRAM
-+		==========  =====
-+
-+		Note: Reading returns the last request and its result, shared by all
-+		users of this file. Input rejected by the driver leaves them unchanged.
-+		If the firmware call fails, the result is cleared to zeros (a valid
-+		result has a non-zero header). If the firmware reports an error, the
-+		write returns -EIO and the error code can be read back.
-+
-+What:		/sys/devices/system/edac/xilsem/xsem_cram_framecc_read
-+Date:		December 2026
-+Contact:	rama.devi.veggalam@amd.com
-+Description:
-+		It is a read/write file.
-+		Writing to this file causes the software to initiate a
-+		request to the firmware for reading frame ECC values in
-+		Configuration RAM (CRAM) of Versal and Versal NET monolithic devices.
-+		User needs to provide the location details of CRAM
-+		(frame, row number) to read the ECC values.
-+		Write format: <frame> <row number>, space-separated, each
-+		value in decimal or 0x-prefixed hex. Extra values are rejected with
-+		-EINVAL.
-+		The row number must be in the range 0 to 4; a larger value returns
-+		-EINVAL.
-+		When read, it shows the last location written and the ECC values
-+		of the requested frame, on the lines after the request line.
-+		The format is
-+		xsem_cram_framecc_read: [<frame> <row>] =
-+		followed by the header, the two ECC words and the status, with
-+		the location values in hex.
-+		Example:
-+		xsem_cram_framecc_read: [0x1234 0x1] =
-+		Read Frame ECC Cmd: [0x3030b]
-+		Frame ECC Word_0: [0x52f245]
-+		Frame ECC Word_1: [0x7c5a6b]
-+		Cmd Status: [0x0]
-+
-+		Note: Reading returns the last request and its result, shared by all
-+		users of this file. Input rejected by the driver leaves them unchanged.
-+		If the firmware call fails, the result is cleared to zeros (a valid
-+		result has a non-zero header). If the firmware reports an error, the
-+		write returns -EIO and the error code can be read back.
-+
-+What:		/sys/devices/system/edac/xilsem/xsem_read_config
-+Date:		December 2026
-+Contact:	rama.devi.veggalam@amd.com
-+Description:
-+		It is a read/write file.
-+		Writing to this file causes the software to initiate a
-+		request to the firmware for reading Xilsem configuration.
-+		Any value written triggers the read; the value is ignored.
-+		When read, it shows the CRAM and NPI scan configuration, on the
-+		lines after the request line "xsem_read_config: [read] =" ("none"
-+		before the first write), as the header, the two configuration
-+		words and the status.
-+		Example:
-+		xsem_read_config: [read] =
-+		Read Config Cmd: [0x30309]
-+		CRAM Scan Config: [0x2e]
-+		NPI Scan Config: [0x5016]
-+		Cmd Status: [0x0]
-+
-+		Note: Reading returns the last request and its result, shared by all
-+		users of this file. Input rejected by the driver leaves them unchanged.
-+		If the firmware call fails, the result is cleared to zeros (a valid
-+		result has a non-zero header). If the firmware reports an error, the
-+		write returns -EIO and the error code can be read back.
-+
-+What:		/sys/devices/system/edac/xilsem/xsem_read_status
-+Date:		December 2026
-+Contact:	rama.devi.veggalam@amd.com
-+Description:
-+		It is a read/write file.
-+		Writing to this file reads the Xilsem status registers of the
-+		requested module (no firmware call is made). User needs to
-+		provide the module id for status. The module id values are as
-+		given below:
-+		1 - CRAM scan
-+		2 - NPI scan
-+		Write format: <module id>, in decimal or 0x-prefixed hex. Any other
-+		value returns -EINVAL.
-+		When read, it shows the last module id written and the status of
-+		that module. The format is always
-+		xsem_read_status: [<module id>] = [value 0][value 1][value 2]
-+		For CRAM: value 0 is status, value 1 is CE count, value 2 is
-+		always 0 (unused for this module).
-+		Example: xsem_read_status: [1] = [0x10005][0x0][0x0]
-+		For NPI: value 0 is status, value 1 is scan count, value 2 is
-+		heartbeat count.
-+		Example: xsem_read_status: [2] = [0xA01][0x10][0x1]
-+
-+		Note: Reading returns the last request and its result, shared by all
-+		users of this file. Input rejected by the driver leaves them unchanged.
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 1656342c3780..cd6587c99577 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -30978,6 +30978,18 @@ F:	drivers/dma/xilinx/xdma.c
- F:	include/linux/dma/amd_xdma.h
- F:	include/linux/platform_data/amd_xdma.h
- 
-+XILINX XILSEM EDAC DRIVER
-+M:	Rama devi Veggalam <rama.devi.veggalam@amd.com>
-+R:	Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>
-+L:	linux-edac@vger.kernel.org
-+S:	Maintained
-+F:	Documentation/ABI/testing/sysfs-devices-xilsem-edac
-+F:	Documentation/devicetree/bindings/edac/xlnx,versal-xilsem.yaml
-+F:	drivers/edac/xilsem_edac.c
-+F:	drivers/edac/xilsem_edac.h
-+F:	drivers/firmware/xilinx/zynqmp-sem.c
-+F:	include/linux/firmware/xlnx-zynqmp-sem.h
-+
- XILINX ZYNQMP DPDMA DRIVER
- M:	Laurent Pinchart <laurent.pinchart@ideasonboard.com>
- L:	dmaengine@vger.kernel.org
-diff --git a/drivers/edac/Kconfig b/drivers/edac/Kconfig
-index 2337238a6c5f..2fa23e79d90f 100644
---- a/drivers/edac/Kconfig
-+++ b/drivers/edac/Kconfig
-@@ -568,6 +568,22 @@ config EDAC_VERSAL
- 	  Support injecting both correctable and uncorrectable errors
- 	  for debugging purposes.
- 
-+config EDAC_XILSEM
-+	tristate "Xilinx XilSEM (Soft Error Mitigation)"
-+	depends on (ZYNQMP_FIRMWARE && XLNX_EVENT_MANAGER) || COMPILE_TEST
-+	help
-+	  Support for monitoring the XilSEM (Soft Error Mitigation) soft-error
-+	  detection and correction block on Xilinx Versal and Versal NET, which covers
-+	  configuration memory in the programmable logic (PL) fabric and the
-+	  NoC Programming Interface (NPI) interconnect.
-+
-+	  Report correctable and uncorrectable CRAM and NPI errors, and
-+	  support injecting both error types, which user applications can use
-+	  to run on-demand CRAM scan tests and which also help with debugging.
-+
-+	  Only monolithic Versal and Versal NET devices are supported;
-+	  multi-SLR (SSIT) devices are not.
-+
- config EDAC_LOONGSON
- 	tristate "Loongson Memory Controller"
- 	depends on LOONGARCH && ACPI
-diff --git a/drivers/edac/Makefile b/drivers/edac/Makefile
-index 4020ea60738a..8f14990a337c 100644
---- a/drivers/edac/Makefile
-+++ b/drivers/edac/Makefile
-@@ -90,6 +90,7 @@ obj-$(CONFIG_EDAC_DMC520)		+= dmc520_edac.o
- obj-$(CONFIG_EDAC_NPCM)			+= npcm_edac.o
- obj-$(CONFIG_EDAC_ZYNQMP)		+= zynqmp_edac.o
- obj-$(CONFIG_EDAC_VERSAL)		+= versal_edac.o
-+obj-$(CONFIG_EDAC_XILSEM)		+= xilsem_edac.o
- obj-$(CONFIG_EDAC_LOONGSON)		+= loongson_edac.o
- obj-$(CONFIG_EDAC_VERSALNET)		+= versalnet_edac.o
- obj-$(CONFIG_EDAC_CORTEX_A72)		+= a72_edac.o
-diff --git a/drivers/edac/xilsem_edac.c b/drivers/edac/xilsem_edac.c
-new file mode 100644
-index 000000000000..f5af4f7c5e63
---- /dev/null
-+++ b/drivers/edac/xilsem_edac.c
-@@ -0,0 +1,876 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Xilinx XilSEM EDAC driver
-+ * Copyright (C) 2023 - 2026, Advanced Micro Devices, Inc.
-+ */
-+#include <linux/edac.h>
-+#include <linux/mutex.h>
-+#include <linux/of.h>
-+#include <linux/platform_device.h>
-+#include <linux/property.h>
-+#include <linux/slab.h>
-+#include <linux/spinlock.h>
-+#include <linux/string.h>
-+#include <linux/firmware/xlnx-zynqmp.h>
-+#include <linux/firmware/xlnx-zynqmp-sem.h>
-+#include <linux/firmware/xlnx-event-manager.h>
-+
-+#include "edac_module.h"
-+#include "xilsem_edac.h"
-+
-+#define EDAC_DEVICE	"Xilsem"
-+
-+/**
-+ * xsem_show_req - Print "<name>: [<last request>] ="
-+ * @data:	Output buffer
-+ * @name:	Attribute name
-+ * @req:	Last request written to the attribute
-+ * @hex:	Print the values in hex, else in decimal
-+ *
-+ * Return: Number of bytes written.
-+ */
-+static int xsem_show_req(char *data, const char *name, const struct xsem_req *req, bool hex)
-+{
-+	int len = scnprintf(data, PAGE_SIZE, "%s: [", name);
-+	u32 i;
-+
-+	if (!req->num)
-+		len += scnprintf(data + len, PAGE_SIZE - len, "none");
-+	for (i = 0; i < req->num; i++)
-+		len += scnprintf(data + len, PAGE_SIZE - len, hex ? "%s0x%x" : "%s%u",
-+				 i ? " " : "", req->val[i]);
-+
-+	return len + scnprintf(data + len, PAGE_SIZE - len, "] =");
-+}
-+
-+/**
-+ * xsem_scan_control_show - Shows scan control operation status
-+ * @dci:	Pointer to the edac device struct
-+ * @data:	Pointer to user data
-+ *
-+ * Shows the scan control operations status
-+ * Return: Number of bytes copied.
-+ */
-+static ssize_t xsem_scan_control_show(struct edac_device_ctl_info *dci, char *data)
-+{
-+	struct xsem_edac_priv *priv = dci->pvt_info;
-+	int ret;
-+
-+	mutex_lock(&priv->lock);
-+	ret = xsem_show_req(data, "xsem_scan_control_ops", &priv->scan_req, false);
-+	ret += scnprintf(data + ret, PAGE_SIZE - ret, " [0x%x][0x%x][0x%x][0x%x][0x%x]\n",
-+			 priv->scan_ctrl_status.hdr, priv->scan_ctrl_status.status,
-+			 priv->scan_ctrl_status.status1, priv->scan_ctrl_status.status2,
-+			 priv->scan_ctrl_status.status3);
-+	mutex_unlock(&priv->lock);
-+
-+	return ret;
-+}
-+
-+/**
-+ * xsem_store_prep - Copy a sysfs store() write into a kernel buffer
-+ * @data:	Pointer to user data
-+ * @count:	Number of bytes written
-+ *
-+ * Return: Pointer to a NUL-terminated kernel copy of data, to be freed by
-+ * the caller with kfree(), or NULL on allocation failure.
-+ */
-+static char *xsem_store_prep(const char *data, size_t count)
-+{
-+	char *kern_buff;
-+
-+	/* One extra byte for the NUL terminator */
-+	kern_buff = kzalloc(count + 1, GFP_KERNEL);
-+	if (!kern_buff)
-+		return NULL;
-+
-+	strscpy(kern_buff, data, count + 1);
-+
-+	return kern_buff;
-+}
-+
-+/**
-+ * xsem_parse_token - Parse the next space- or tab-separated token as an unsigned int
-+ * @inbuf:	Pointer to the remaining unparsed buffer, advanced past the
-+ *		consumed token
-+ * @val:	Output value
-+ *
-+ * Sequences of spaces and tabs between tokens are skipped.
-+ *
-+ * Return: 0 on success, -EINVAL if there is no token left or it is not a
-+ * valid unsigned integer.
-+ */
-+static int xsem_parse_token(char **inbuf, u32 *val)
-+{
-+	char *tok;
-+
-+	do {
-+		tok = strsep(inbuf, " \t");
-+	} while (tok && !*tok);
-+
-+	if (!tok)
-+		return -EINVAL;
-+
-+	if (kstrtouint(tok, 0, val))
-+		return -EINVAL;
-+
-+	return 0;
-+}
-+
-+/**
-+ * xsem_parse_end - Check that no unparsed input is left
-+ * @inbuf:	Remaining unparsed buffer, as left by xsem_parse_token()
-+ *
-+ * Return: 0 if only whitespace is left, -EINVAL if there are extra values.
-+ */
-+static int xsem_parse_end(char *inbuf)
-+{
-+	if (!inbuf)
-+		return 0;
-+
-+	return *skip_spaces(inbuf) ? -EINVAL : 0;
-+}
-+
-+/**
-+ * xsem_scan_control_store - Set scan control operation
-+ * @dci:	Pointer to the edac device struct
-+ * @data:	Pointer to user data
-+ * @count:	read the size bytes from buffer
-+ *
-+ * User-space interface for doing Xilsem scan operations
-+ * (initialization, start, stop)
-+ * Return: count argument if request succeeds, else error code
-+ */
-+static ssize_t xsem_scan_control_store(struct edac_device_ctl_info *dci,
-+				       const char *data, size_t count)
-+{
-+	struct xsem_edac_priv *priv = dci->pvt_info;
-+	char *kern_buff, *inbuf;
-+	u32 cmd;
-+	int ret;
-+
-+	kern_buff = xsem_store_prep(data, count);
-+	if (!kern_buff)
-+		return -ENOMEM;
-+
-+	inbuf = kern_buff;
-+
-+	/* Read Scan command */
-+	ret = xsem_parse_token(&inbuf, &cmd);
-+	if (ret)
-+		goto err;
-+
-+	ret = xsem_parse_end(inbuf);
-+	if (ret)
-+		goto err;
-+
-+	switch (cmd) {
-+	case PM_XSEM_CRAM_INIT_SCAN:
-+	case PM_XSEM_CRAM_START_SCAN:
-+	case PM_XSEM_CRAM_STOP_SCAN:
-+	case PM_XSEM_NPI_START_SCAN:
-+	case PM_XSEM_NPI_STOP_SCAN:
-+	case PM_XSEM_NPI_ERR_INJECT:
-+		break;
-+	default:
-+		ret = -EINVAL;
-+		goto err;
-+	}
-+
-+	mutex_lock(&priv->lock);
-+	priv->scan_req = (struct xsem_req){ .val = { cmd }, .num = 1 };
-+	ret = zynqmp_pm_xilsem_cntrl_ops(cmd, 0, &priv->scan_ctrl_status);
-+	mutex_unlock(&priv->lock);
-+err:
-+	kfree(kern_buff);
-+
-+	if (ret)
-+		return ret;
-+
-+	return count;
-+}
-+
-+/**
-+ * xsem_cram_injecterr_show - Shows CRAM error injection status
-+ * @dci:	Pointer to the edac device struct
-+ * @data:	Pointer to user data
-+ *
-+ * Shows CRAM error injection status
-+ * Return: Number of bytes copied.
-+ */
-+static ssize_t xsem_cram_injecterr_show(struct edac_device_ctl_info *dci, char *data)
-+{
-+	struct xsem_edac_priv *priv = dci->pvt_info;
-+	int ret;
-+
-+	mutex_lock(&priv->lock);
-+	ret = xsem_show_req(data, "xsem_cram_injecterr", &priv->inj_req, true);
-+	ret += scnprintf(data + ret, PAGE_SIZE - ret, " [0x%x][0x%x]\n",
-+			 priv->cram_errinj_status.hdr, priv->cram_errinj_status.status);
-+	mutex_unlock(&priv->lock);
-+
-+	return ret;
-+}
-+
-+/**
-+ * xsem_cram_injecterr_store - Start error injection
-+ * @dci:	Pointer to the edac device struct
-+ * @data:	Pointer to user data
-+ * @count:	read the size bytes from buffer
-+ *
-+ * User-space interface for doing CRAM error injection
-+ * Return: count argument if request succeeds, else error code
-+ */
-+static ssize_t xsem_cram_injecterr_store(struct edac_device_ctl_info *dci,
-+					 const char *data, size_t count)
-+{
-+	struct xsem_edac_priv *priv = dci->pvt_info;
-+	u32 row, frame, qword, bitloc;
-+	char *kern_buff, *inbuf;
-+	int ret;
-+
-+	kern_buff = xsem_store_prep(data, count);
-+	if (!kern_buff)
-+		return -ENOMEM;
-+
-+	inbuf = kern_buff;
-+
-+	/* Read Frame number */
-+	ret = xsem_parse_token(&inbuf, &frame);
-+	if (ret)
-+		goto err;
-+
-+	/* Read Qword number */
-+	ret = xsem_parse_token(&inbuf, &qword);
-+	if (ret)
-+		goto err;
-+
-+	/* Read Bit location */
-+	ret = xsem_parse_token(&inbuf, &bitloc);
-+	if (ret)
-+		goto err;
-+
-+	/* Read Row number */
-+	ret = xsem_parse_token(&inbuf, &row);
-+	if (ret)
-+		goto err;
-+
-+	ret = xsem_parse_end(inbuf);
-+	if (ret)
-+		goto err;
-+
-+	if (row > MAX_CFRAME_ROW_ID) {
-+		ret = -EINVAL;
-+		goto err;
-+	}
-+
-+	mutex_lock(&priv->lock);
-+	priv->inj_req = (struct xsem_req){ .val = { frame, qword, bitloc, row }, .num = 4 };
-+	ret = zynqmp_pm_xilsem_cram_err_inj(0, frame, qword, bitloc, row,
-+					    &priv->cram_errinj_status);
-+	mutex_unlock(&priv->lock);
-+err:
-+	kfree(kern_buff);
-+
-+	if (ret)
-+		return ret;
-+
-+	return count;
-+}
-+
-+/**
-+ * xsem_cram_framecc_read_show - Shows CRAM Frame ECC
-+ * @dci:	Pointer to the edac device struct
-+ * @data:	Pointer to user data
-+ *
-+ * Shows CRAM Frame ECC value
-+ * Return: Number of bytes copied.
-+ */
-+static ssize_t xsem_cram_framecc_read_show(struct edac_device_ctl_info *dci,
-+					   char *data)
-+{
-+	struct xsem_edac_priv *priv = dci->pvt_info;
-+	int offset;
-+
-+	mutex_lock(&priv->lock);
-+	offset = xsem_show_req(data, "xsem_cram_framecc_read", &priv->ecc_req, true);
-+	offset += scnprintf(data + offset, PAGE_SIZE - offset, "\n");
-+	offset += scnprintf(data + offset, PAGE_SIZE - offset,
-+			    "Read Frame ECC Cmd: [0x%x]\n", priv->cram_frame_ecc.hdr);
-+	offset += scnprintf(data + offset, PAGE_SIZE - offset,
-+			    "Frame ECC Word_0: [0x%x]\n", priv->cram_frame_ecc.ecc0);
-+	offset += scnprintf(data + offset, PAGE_SIZE - offset,
-+			    "Frame ECC Word_1: [0x%x]\n", priv->cram_frame_ecc.ecc1);
-+	offset += scnprintf(data + offset, PAGE_SIZE - offset,
-+			    "Cmd Status: [0x%x]\n", priv->cram_frame_ecc.status);
-+	mutex_unlock(&priv->lock);
-+
-+	return offset;
-+}
-+
-+/**
-+ * xsem_cram_framecc_read_store - Read CRAM Frame ECC
-+ * @dci:	Pointer to the edac device struct
-+ * @data:	Pointer to user data
-+ * @count:	read the size bytes from buffer
-+ *
-+ * User-space interface for reading CRAM frame ECC
-+ * Return: count argument if request succeeds, else error code
-+ */
-+static ssize_t xsem_cram_framecc_read_store(struct edac_device_ctl_info *dci,
-+					    const char *data, size_t count)
-+{
-+	struct xsem_edac_priv *priv = dci->pvt_info;
-+	char *kern_buff, *inbuf;
-+	u32 frameaddr, row;
-+	int ret;
-+
-+	kern_buff = xsem_store_prep(data, count);
-+	if (!kern_buff)
-+		return -ENOMEM;
-+
-+	inbuf = kern_buff;
-+
-+	/* Read Frame address */
-+	ret = xsem_parse_token(&inbuf, &frameaddr);
-+	if (ret)
-+		goto err;
-+
-+	/* Read Row number */
-+	ret = xsem_parse_token(&inbuf, &row);
-+	if (ret)
-+		goto err;
-+
-+	ret = xsem_parse_end(inbuf);
-+	if (ret)
-+		goto err;
-+
-+	if (row > MAX_CFRAME_ROW_ID) {
-+		ret = -EINVAL;
-+		goto err;
-+	}
-+
-+	mutex_lock(&priv->lock);
-+	priv->ecc_req = (struct xsem_req){ .val = { frameaddr, row }, .num = 2 };
-+	ret = zynqmp_pm_xilsem_cram_read_ecc(0, frameaddr, row, &priv->cram_frame_ecc);
-+	mutex_unlock(&priv->lock);
-+err:
-+	kfree(kern_buff);
-+
-+	if (ret)
-+		return ret;
-+
-+	return count;
-+}
-+
-+/**
-+ * xsem_read_status_show - Shows CRAM & NPI scan status
-+ * @dci:	Pointer to the edac device struct
-+ * @data:	Pointer to user data
-+ *
-+ * Shows CRAM & NPI scan status
-+ * Return: Number of bytes copied.
-+ */
-+static ssize_t xsem_read_status_show(struct edac_device_ctl_info *dci, char *data)
-+{
-+	struct xsem_edac_priv *priv = dci->pvt_info;
-+	int ret;
-+
-+	mutex_lock(&priv->lock);
-+	ret = xsem_show_req(data, "xsem_read_status", &priv->status_req, false);
-+	ret += scnprintf(data + ret, PAGE_SIZE - ret, " [0x%x][0x%x][0x%x]\n",
-+			 priv->xilsem_status[0], priv->xilsem_status[1],
-+			 priv->xilsem_status[2]);
-+	mutex_unlock(&priv->lock);
-+
-+	return ret;
-+}
-+
-+/**
-+ * xsem_read_status_store - Read CRAM & NPI scan status
-+ * @dci:	Pointer to the edac device struct
-+ * @data:	Pointer to user data
-+ * @count:	read the size bytes from buffer
-+ *
-+ * User-space interface for reading Xilsem status
-+ * Return: count argument if read succeeds, else error code
-+ */
-+static ssize_t xsem_read_status_store(struct edac_device_ctl_info *dci,
-+				      const char *data, size_t count)
-+{
-+	struct xsem_edac_priv *priv = dci->pvt_info;
-+	unsigned long flags;
-+	u32 module;
-+
-+	if (kstrtouint(data, 0, &module))
-+		return -EINVAL;
-+
-+	if (module != CRAM_MOD_ID && module != NPI_MOD_ID) {
-+		edac_printk(KERN_ERR, EDAC_DEVICE, "Invalid module %u\n", module);
-+		return -EINVAL;
-+	}
-+
-+	mutex_lock(&priv->lock);
-+	priv->status_req = (struct xsem_req){ .val = { module }, .num = 1 };
-+	/* The event callback reads the same registers from hardirq context */
-+	raw_spin_lock_irqsave(&priv->cnt_lock, flags);
-+	if (module == CRAM_MOD_ID) {
-+		priv->xilsem_status[0] = readl(priv->baseaddr + CRAM_STS_INFO_OFFSET);
-+		priv->xilsem_status[1] = readl(priv->baseaddr + CRAM_CE_COUNT_OFFSET);
-+		priv->xilsem_status[2] = 0;
-+	} else {
-+		priv->xilsem_status[0] = readl(priv->baseaddr);
-+		priv->xilsem_status[1] = readl(priv->baseaddr + NPI_SCAN_COUNT);
-+		priv->xilsem_status[2] = readl(priv->baseaddr + NPI_SCAN_HB_COUNT);
-+	}
-+	raw_spin_unlock_irqrestore(&priv->cnt_lock, flags);
-+	mutex_unlock(&priv->lock);
-+
-+	return count;
-+}
-+
-+/**
-+ * xsem_read_config_show - Shows CRAM & NPI configuration
-+ * @dci:	Pointer to the edac device struct
-+ * @data:	Pointer to user data
-+ *
-+ * Shows CRAM & NPI configuration
-+ * Return: Number of bytes copied.
-+ */
-+static ssize_t xsem_read_config_show(struct edac_device_ctl_info *dci, char *data)
-+{
-+	struct xsem_edac_priv *priv = dci->pvt_info;
-+	int offset;
-+
-+	mutex_lock(&priv->lock);
-+	offset = scnprintf(data, PAGE_SIZE, "xsem_read_config: [%s] =\n",
-+			   priv->cfg_req ? "read" : "none");
-+	offset += scnprintf(data + offset, PAGE_SIZE - offset, "Read Config Cmd: [0x%x]\n",
-+			    priv->xilsem_cfg.hdr);
-+	offset += scnprintf(data + offset, PAGE_SIZE - offset, "CRAM Scan Config: [0x%x]\n",
-+			    priv->xilsem_cfg.cram_cfg);
-+	offset += scnprintf(data + offset, PAGE_SIZE - offset, "NPI Scan Config: [0x%x]\n",
-+			    priv->xilsem_cfg.npi_cfg);
-+	offset += scnprintf(data + offset, PAGE_SIZE - offset, "Cmd Status: [0x%x]\n",
-+			    priv->xilsem_cfg.status);
-+	mutex_unlock(&priv->lock);
-+
-+	return offset;
-+}
-+
-+/**
-+ * xsem_read_config_store - Read CRAM & NPI configuration
-+ * @dci:	Pointer to the edac device struct
-+ * @data:	Pointer to user data
-+ * @count:	read the size bytes from buffer
-+ *
-+ * User-space interface for reading Xilsem configuration
-+ * Return: count argument if request succeeds, else error code
-+ */
-+static ssize_t xsem_read_config_store(struct edac_device_ctl_info *dci,
-+				      const char *data, size_t count)
-+{
-+	struct xsem_edac_priv *priv = dci->pvt_info;
-+	int ret;
-+
-+	mutex_lock(&priv->lock);
-+	priv->cfg_req = true;
-+	ret = zynqmp_pm_xilsem_read_cfg(0, &priv->xilsem_cfg);
-+	mutex_unlock(&priv->lock);
-+
-+	if (ret)
-+		return ret;
-+
-+	return count;
-+}
-+
-+/**
-+ * xsem_handle_error - Handle XilSem error types CE and UE
-+ * @dci:	Pointer to the edac device controller instance
-+ * @p:		Pointer to the xilsem error status structure
-+ *
-+ * Handles the correctable and uncorrectable error.
-+ */
-+static void xsem_handle_error(struct edac_device_ctl_info *dci, struct xsem_error_status *p)
-+{
-+	char message[XILSEM_EDAC_MSG_SIZE];
-+	struct xsem_ecc_error_info *pinf;
-+	u32 i;
-+
-+	for (i = 0; i < p->ce_located; i++) {
-+		pinf = &p->ceinfo[i];
-+		snprintf(message, XILSEM_EDAC_MSG_SIZE,
-+			 "\nXILSEM CRAM error type :%s\n"
-+			 "\nFrame_Addr: [0x%X]\t Row_num: [0x%X]\t Bit_loc: [0x%X]\t Qword: [0x%X]\n",
-+			 "CE", pinf->frame_addr, pinf->row_id,
-+			 pinf->bit_loc, pinf->qword);
-+		edac_device_handle_ce(dci, 0, 0, message);
-+	}
-+
-+	if (p->ce_unlocated) {
-+		snprintf(message, XILSEM_EDAC_MSG_SIZE,
-+			 "\nXILSEM CRAM error type :%s\n"
-+			 "\nLocation not available, log overwritten\n", "CE");
-+		edac_device_handle_ce_count(dci, p->ce_unlocated, 0, 0, message);
-+	}
-+
-+	/* CRAM and NPI UEs have separate info structs, so both are reported */
-+	if (p->cram_ue) {
-+		pinf = &p->cram_ueinfo;
-+		snprintf(message, XILSEM_EDAC_MSG_SIZE,
-+			 "\nXILSEM error type :%s\nstatus: [0x%X]",
-+			 "UE (CRAM)", pinf->status);
-+		edac_device_handle_ue(dci, 0, 0, message);
-+	}
-+
-+	if (p->npi_ue) {
-+		pinf = &p->npi_ueinfo;
-+		snprintf(message, XILSEM_EDAC_MSG_SIZE,
-+			 "\nXILSEM error type :%s\n"
-+			 "status: [0x%X]\nError_Info0: [0x%X]\n"
-+			 "Error_Info1: [0x%X]",
-+			 "UE (NPI)", pinf->status, pinf->data0, pinf->data1);
-+		edac_device_handle_ue(dci, 0, 0, message);
-+	}
-+}
-+
-+/**
-+ * xsem_read_ce_log - Read one entry of the PLM correctable error log
-+ * @priv:	Pointer to the xilsem private data
-+ * @slot:	Log slot, 0 to XILSEM_MAX_CE_LOG_CNT - 1
-+ * @info:	Output error information
-+ */
-+static void xsem_read_ce_log(struct xsem_edac_priv *priv, u32 slot,
-+			     struct xsem_ecc_error_info *info)
-+{
-+	u32 error_word_0, error_word_1;
-+
-+	error_word_0 = readl(priv->baseaddr + CRAM_CE_ADDRL0_OFFSET + (slot * 8U));
-+	error_word_1 = readl(priv->baseaddr + CRAM_CE_ADDRH0_OFFSET + (slot * 8U));
-+
-+	/* Frame is at 22:0 bits of SEM_CRAMERR_ADDRH0 reg */
-+	info->frame_addr = FIELD_GET(CRAM_ERR_FRAME_MASK, error_word_1);
-+
-+	/* row is at 26:23 bits of SEM_CRAMERR_ADDRH0 reg */
-+	info->row_id = FIELD_GET(CRAM_ERR_ROW_MASK, error_word_1);
-+
-+	/* bit is at 22:16 bits of SEM_CRAMERR_ADDRL0 reg */
-+	info->bit_loc = FIELD_GET(CRAM_ERR_BIT_MASK, error_word_0);
-+
-+	/* Qword is at 27:23 bits of SEM_CRAMERR_ADDRL0 reg */
-+	info->qword = FIELD_GET(CRAM_ERR_QWRD_MASK, error_word_0);
-+}
-+
-+/**
-+ * xsem_geterror_info - Get the current ecc error info
-+ * @dci:	Pointer to the edac device controller instance
-+ * @p:		Pointer to the Xilsem error status structure
-+ * @mask:	mask indicates the error type
-+ *
-+ * Determines there is any ecc error or not
-+ */
-+static void xsem_geterror_info(struct edac_device_ctl_info *dci, struct xsem_error_status *p,
-+			       u32 mask)
-+{
-+	u32 ce_total, ce_now, ce_unreported, lost, slot, i;
-+	struct xsem_edac_priv *priv = dci->pvt_info;
-+
-+	if (mask & priv->cram_ce_mask) {
-+		/* Read CRAM total correctable error count */
-+		ce_total = readl(priv->baseaddr + CRAM_CE_COUNT_OFFSET);
-+
-+		/*
-+		 * Report every CE since the last report. The PLM log keeps only the last
-+		 * XILSEM_MAX_CE_LOG_CNT locations. A count below the last one means a
-+		 * bitstream reload cleared the RTCA.
-+		 */
-+		if (ce_total < priv->ce_total_reported)
-+			ce_unreported = ce_total;
-+		else
-+			ce_unreported = ce_total - priv->ce_total_reported;
-+		priv->ce_total_reported = ce_total;
-+
-+		/* Locations older than the log size have been overwritten */
-+		if (ce_unreported > XILSEM_MAX_CE_LOG_CNT) {
-+			p->ce_unlocated = ce_unreported - XILSEM_MAX_CE_LOG_CNT;
-+			ce_unreported = XILSEM_MAX_CE_LOG_CNT;
-+		}
-+
-+		/* CE number n (counting from 1) is logged in slot (n - 1) % log size */
-+		for (i = 0; i < ce_unreported; i++) {
-+			slot = (ce_total - ce_unreported + i) % XILSEM_MAX_CE_LOG_CNT;
-+			xsem_read_ce_log(priv, slot, &p->ceinfo[i]);
-+		}
-+
-+		/*
-+		 * The PLM can overwrite log slots during the read. Read the count
-+		 * again and drop the locations that may be wrong.
-+		 */
-+		ce_now = readl(priv->baseaddr + CRAM_CE_COUNT_OFFSET);
-+		if (ce_now < ce_total)
-+			lost = ce_unreported;
-+		else if (ce_now - ce_total + ce_unreported > XILSEM_MAX_CE_LOG_CNT)
-+			lost = ce_now - ce_total + ce_unreported - XILSEM_MAX_CE_LOG_CNT;
-+		else
-+			lost = 0;
-+		if (lost > ce_unreported)
-+			lost = ce_unreported;
-+		for (i = lost; i < ce_unreported; i++)
-+			p->ceinfo[i - lost] = p->ceinfo[i];
-+		p->ce_located = ce_unreported - lost;
-+		p->ce_unlocated += lost;
-+	}
-+
-+	/* Normally one event bit is set; each UE source has its own info struct */
-+	if (mask & priv->cram_ue_mask) {
-+		p->cram_ue = true;
-+		p->cram_ueinfo.status = readl(priv->baseaddr + CRAM_STS_INFO_OFFSET);
-+	}
-+	if (mask & priv->npi_ue_mask) {
-+		p->npi_ue = true;
-+		p->npi_ueinfo.data0 = readl(priv->baseaddr + NPI_ERR0_INFO_OFFSET);
-+		p->npi_ueinfo.data1 = readl(priv->baseaddr + NPI_ERR1_INFO_OFFSET);
-+		p->npi_ueinfo.status = readl(priv->baseaddr);
-+	}
-+
-+	if (!(mask & (priv->cram_ce_mask | priv->cram_ue_mask | priv->npi_ue_mask)))
-+		edac_printk(KERN_ERR, EDAC_DEVICE, "Invalid Event received %x\n", mask);
-+}
-+
-+/**
-+ * xsem_err_callback - Handle Correctable and Uncorrectable errors.
-+ * @payload:	payload data.
-+ * @data:	controller data.
-+ *
-+ * Handles ECC correctable and uncorrectable errors.
-+ */
-+static void xsem_err_callback(const u32 *payload, void *data)
-+{
-+	struct edac_device_ctl_info *dci = (struct edac_device_ctl_info *)data;
-+	struct xsem_error_status stat;
-+	struct xsem_edac_priv *priv;
-+	unsigned long flags;
-+	u32 event;
-+
-+	priv = dci->pvt_info;
-+	memset(&stat, 0, sizeof(stat));
-+	/* Read payload to get the event type */
-+	event = payload[2];
-+
-+	/* cnt_lock serializes the register reads and the EDAC counter updates */
-+	raw_spin_lock_irqsave(&priv->cnt_lock, flags);
-+	xsem_geterror_info(dci, &stat, event);
-+	xsem_handle_error(dci, &stat);
-+	raw_spin_unlock_irqrestore(&priv->cnt_lock, flags);
-+}
-+
-+static const struct edac_dev_sysfs_attribute xsem_edac_sysfs_attributes[] = {
-+	{
-+		.attr = {
-+			.name = "xsem_scan_control_ops",
-+			.mode = (0644)
-+		},
-+		.show = xsem_scan_control_show,
-+		.store = xsem_scan_control_store},
-+	{
-+		.attr = {
-+			.name = "xsem_cram_injecterr",
-+			.mode = (0644)
-+		},
-+		.show = xsem_cram_injecterr_show,
-+		.store = xsem_cram_injecterr_store},
-+	{
-+		.attr = {
-+			.name = "xsem_cram_framecc_read",
-+			.mode = (0644)
-+		},
-+		.show = xsem_cram_framecc_read_show,
-+		.store = xsem_cram_framecc_read_store},
-+	{
-+		.attr = {
-+			.name = "xsem_read_status",
-+			.mode = (0644)
-+		},
-+		.show = xsem_read_status_show,
-+		.store = xsem_read_status_store},
-+	{
-+		.attr = {
-+			.name = "xsem_read_config",
-+			.mode = (0644)
-+		},
-+		.show = xsem_read_config_show,
-+		.store = xsem_read_config_store},
-+	{
-+		.attr = {.name = NULL}
-+	}
-+};
-+
-+/**
-+ * struct xsem_soc_data - Per SoC XilSEM event constants, selected by the compatible
-+ * @family_code:	Firmware family code of the SoC
-+ * @sw_event_node_id:	Error event node Id
-+ * @cram_ce_mask:	Event bit mask for CRAM correctable error
-+ * @cram_ue_mask:	Event bit mask for CRAM uncorrectable error
-+ * @npi_ue_mask:	Event bit mask for NPI uncorrectable error
-+ */
-+struct xsem_soc_data {
-+	u32 family_code;
-+	u32 sw_event_node_id;
-+	u32 cram_ce_mask;
-+	u32 cram_ue_mask;
-+	u32 npi_ue_mask;
-+};
-+
-+/**
-+ * xsem_edac_probe - Check controller and bind driver.
-+ * @pdev:	platform device.
-+ *
-+ * Probe a specific controller instance for binding with the driver.
-+ *
-+ * Return: 0 if the controller instance was successfully bound to the
-+ * driver; otherwise, < 0 on error.
-+ */
-+static int xsem_edac_probe(struct platform_device *pdev)
-+{
-+	struct edac_device_ctl_info *dci;
-+	const struct xsem_soc_data *soc;
-+	void __iomem *plmrtca_baseaddr;
-+	struct xsem_edac_priv *priv;
-+	u32 family_code;
-+	int rc;
-+
-+	soc = device_get_match_data(&pdev->dev);
-+	if (!soc)
-+		return -ENODEV;
-+
-+	/* The firmware cannot report the SLR count; only monolithic devices are supported */
-+	rc = zynqmp_pm_get_family_info(&family_code);
-+	if (rc) {
-+		/* Defer until the firmware driver is ready, unless it is not built */
-+		if (rc == -ENODEV && IS_REACHABLE(CONFIG_ZYNQMP_FIRMWARE))
-+			rc = -EPROBE_DEFER;
-+		return rc;
-+	}
-+
-+	/* The firmware family must match the compatible */
-+	if (family_code != soc->family_code) {
-+		edac_printk(KERN_ERR, EDAC_DEVICE,
-+			    "Device family code %u does not match the compatible\n", family_code);
-+		return -ENODEV;
-+	}
-+
-+	plmrtca_baseaddr = devm_platform_ioremap_resource(pdev, 0);
-+	if (IS_ERR(plmrtca_baseaddr))
-+		return PTR_ERR(plmrtca_baseaddr);
-+
-+	dci = edac_device_alloc_ctl_info(sizeof(*priv), XILSEM_EDAC_STRNG,
-+					 1, XILSEM_EDAC_STRNG, 1, 0,
-+					 edac_device_alloc_index());
-+	if (!dci) {
-+		edac_printk(KERN_ERR, EDAC_DEVICE, "Unable to allocate EDAC device\n");
-+		return -ENOMEM;
-+	}
-+
-+	priv = dci->pvt_info;
-+	platform_set_drvdata(pdev, dci);
-+	dci->dev = &pdev->dev;
-+	priv->baseaddr = plmrtca_baseaddr;
-+	dci->mod_name = "xilsem_edac";
-+	dci->ctl_name = XILSEM_EDAC_STRNG;
-+	dci->dev_name = dev_name(&pdev->dev);
-+
-+	mutex_init(&priv->lock);
-+	raw_spin_lock_init(&priv->cnt_lock);
-+
-+	priv->sw_event_node_id = soc->sw_event_node_id;
-+	priv->cram_ce_mask = soc->cram_ce_mask;
-+	priv->cram_ue_mask = soc->cram_ue_mask;
-+	priv->npi_ue_mask = soc->npi_ue_mask;
-+
-+	/* Report only CEs that happen from now on */
-+	priv->ce_total_reported = readl(priv->baseaddr + CRAM_CE_COUNT_OFFSET);
-+
-+	/* Publish the sysfs attributes only after the event constants are set */
-+	dci->sysfs_attributes = xsem_edac_sysfs_attributes;
-+	rc = edac_device_add_device(dci);
-+	if (rc) {
-+		/* edac_device_add_device() returns a bare 1 on failure, not a negative errno */
-+		rc = -ENODEV;
-+		goto free_dev_ctl;
-+	}
-+
-+	/* Register the event last, so nothing can fail once the callback is live */
-+	rc = xlnx_register_event(PM_NOTIFY_CB, priv->sw_event_node_id,
-+				 priv->cram_ce_mask | priv->cram_ue_mask | priv->npi_ue_mask,
-+				 false, xsem_err_callback, dci);
-+	if (rc) {
-+		/* -EACCES: the event manager is not probed yet */
-+		if (rc == -EACCES)
-+			rc = -EPROBE_DEFER;
-+		goto del_dev;
-+	}
-+
-+	return 0;
-+
-+del_dev:
-+	edac_device_del_device(&pdev->dev);
-+free_dev_ctl:
-+	edac_device_free_ctl_info(dci);
-+
-+	return rc;
-+}
-+
-+/**
-+ * xsem_edac_remove - Unbind driver from controller.
-+ * @pdev:	Platform device.
-+ */
-+static void xsem_edac_remove(struct platform_device *pdev)
-+{
-+	struct edac_device_ctl_info *dci = platform_get_drvdata(pdev);
-+	struct xsem_edac_priv *priv = dci->pvt_info;
-+
-+	/* On failure the callback is already gone */
-+	xlnx_unregister_event(PM_NOTIFY_CB, priv->sw_event_node_id,
-+			      priv->cram_ce_mask | priv->cram_ue_mask | priv->npi_ue_mask,
-+			      xsem_err_callback, dci);
-+	edac_device_del_device(&pdev->dev);
-+	edac_device_free_ctl_info(dci);
-+}
-+
-+static const struct xsem_soc_data xsem_versal_data = {
-+	.family_code = PM_VERSAL_FAMILY_CODE,
-+	.sw_event_node_id = VERSAL_EVENT_ERROR_SW_ERR,
-+	.cram_ce_mask = XPM_VERSAL_EVENT_ERROR_MASK_XSEM_CRAM_CE,
-+	.cram_ue_mask = XPM_VERSAL_EVENT_ERROR_MASK_XSEM_CRAM_UE,
-+	.npi_ue_mask = XPM_VERSAL_EVENT_ERROR_MASK_XSEM_NPI_UE,
-+};
-+
-+static const struct xsem_soc_data xsem_versal_net_data = {
-+	.family_code = PM_VERSAL_NET_FAMILY_CODE,
-+	.sw_event_node_id = VERSAL_NET_EVENT_ERROR_SW_ERR,
-+	.cram_ce_mask = XPM_VERSAL_NET_EVENT_ERROR_MASK_XSEM_CRAM_CE,
-+	.cram_ue_mask = XPM_VERSAL_NET_EVENT_ERROR_MASK_XSEM_CRAM_UE,
-+	.npi_ue_mask = XPM_VERSAL_NET_EVENT_ERROR_MASK_XSEM_NPI_UE,
-+};
-+
-+static const struct of_device_id xsem_edac_match[] = {
-+	{ .compatible = "xlnx,versal-xilsem", .data = &xsem_versal_data },
-+	{ .compatible = "xlnx,versal-net-xilsem", .data = &xsem_versal_net_data },
-+	{ /* end of table */ }
-+};
-+MODULE_DEVICE_TABLE(of, xsem_edac_match);
-+
-+static struct platform_driver xilinx_xilsem_edac_driver = {
-+	.driver = {
-+		.name = "xilsem-edac",
-+		.of_match_table = xsem_edac_match,
-+	},
-+	.probe = xsem_edac_probe,
-+	.remove = xsem_edac_remove,
-+};
-+
-+module_platform_driver(xilinx_xilsem_edac_driver);
-+
-+MODULE_AUTHOR("Advanced Micro Devices, Inc.");
-+MODULE_DESCRIPTION("Xilinx XilSEM EDAC driver");
-+MODULE_LICENSE("GPL");
-diff --git a/drivers/edac/xilsem_edac.h b/drivers/edac/xilsem_edac.h
-new file mode 100644
-index 000000000000..cdd28e26bc56
---- /dev/null
-+++ b/drivers/edac/xilsem_edac.h
-@@ -0,0 +1,139 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+/*
-+ * Xilinx XilSEM EDAC definitions
-+ * Copyright (C) 2023 - 2026, Advanced Micro Devices, Inc.
-+ */
-+#ifndef _XILSEM_EDAC_H
-+#define _XILSEM_EDAC_H
-+
-+#include <linux/bitfield.h>
-+#include <linux/firmware/xlnx-zynqmp-sem.h>
-+#include <linux/io.h>
-+#include <linux/mutex.h>
-+#include <linux/spinlock.h>
-+#include <linux/types.h>
-+
-+#define XILSEM_EDAC_MSG_SIZE	256
-+#define XILSEM_EDAC_STRNG	"xilsem"
-+
-+/* XilSem CE Error log count */
-+#define XILSEM_MAX_CE_LOG_CNT	7
-+
-+/* Maximum CFRAME row number */
-+#define MAX_CFRAME_ROW_ID	4
-+
-+/* XilSem_CRAM scan error info registers */
-+#define CRAM_STS_INFO_OFFSET	0x34
-+#define CRAM_CE_ADDRL0_OFFSET	0x38
-+#define CRAM_CE_ADDRH0_OFFSET	0x3C
-+#define CRAM_CE_COUNT_OFFSET	0x70
-+
-+/* XilSem_NPI_Scan uncorrectable error info registers */
-+#define NPI_SCAN_COUNT			0x24
-+#define NPI_SCAN_HB_COUNT		0x28
-+#define NPI_ERR0_INFO_OFFSET	0x2C
-+#define NPI_ERR1_INFO_OFFSET	0x30
-+
-+/* XilSem bit masks for extracting error details */
-+#define CRAM_ERR_ROW_MASK	GENMASK(26, 23)
-+#define CRAM_ERR_BIT_MASK	GENMASK(22, 16)
-+#define CRAM_ERR_QWRD_MASK	GENMASK(27, 23)
-+#define CRAM_ERR_FRAME_MASK	GENMASK(22, 0)
-+
-+/* XilSem Module IDs */
-+#define CRAM_MOD_ID			0x1
-+#define NPI_MOD_ID			0x2
-+
-+/**
-+ * struct xsem_ecc_error_info - ECC error log information
-+ * @status:	CRAM/NPI scan error status
-+ * @data0:	Checksum of the error descriptor (NPI UE only)
-+ * @data1:	Index of the error descriptor (NPI UE only)
-+ * @frame_addr:	Frame location at which error occurred
-+ * @row_id:	Row number
-+ * @bit_loc:	Bit position in the Qword
-+ * @qword:	Qword location in the frame
-+ */
-+struct xsem_ecc_error_info {
-+	u32 status;
-+	u32 data0;
-+	u32 data1;
-+	u32 frame_addr;
-+	u8 row_id;
-+	u8 bit_loc;
-+	u8 qword;
-+};
-+
-+/**
-+ * struct xsem_error_status - ECC status information to report
-+ * @ce_located:	Number of correctable errors with a location in @ceinfo
-+ * @ce_unlocated:	CEs whose location was overwritten in the PLM log
-+ * @cram_ue:	True if a CRAM UE was seen in this callback
-+ * @npi_ue:	True if an NPI UE was seen in this callback
-+ * @ceinfo:	Correctable error log information, oldest first
-+ * @cram_ueinfo: CRAM uncorrectable error log information
-+ * @npi_ueinfo:	NPI uncorrectable error log information
-+ */
-+struct xsem_error_status {
-+	u32 ce_located;
-+	u32 ce_unlocated;
-+	bool cram_ue;
-+	bool npi_ue;
-+	struct xsem_ecc_error_info ceinfo[XILSEM_MAX_CE_LOG_CNT];
-+	struct xsem_ecc_error_info cram_ueinfo;
-+	struct xsem_ecc_error_info npi_ueinfo;
-+};
-+
-+/**
-+ * struct xsem_req - Last request written to a sysfs attribute
-+ * @val:	Request values
-+ * @num:	Number of values in @val, 0 if no request was written yet
-+ */
-+struct xsem_req {
-+	u32 val[4];
-+	u8 num;
-+};
-+
-+/**
-+ * struct xsem_edac_priv - Xilsem private instance data
-+ * @baseaddr:	Base address of the XilSem PLM RTCA module
-+ * @cram_errinj_status:	Buffer for CRAM error injection
-+ * @scan_ctrl_status:	Buffer for scan ctrl commands
-+ * @cram_frame_ecc:	Buffer for CRAM frame ECC
-+ * @xilsem_status:	Buffer for CRAM & NPI status
-+ * @xilsem_cfg:	Buffer for CRAM & NPI configuration
-+ * @scan_req:	Last scan control operation
-+ * @inj_req:	Last CRAM error injection location
-+ * @ecc_req:	Last frame ECC read location
-+ * @status_req:	Last status module id
-+ * @cfg_req:	True once the configuration was read
-+ * @sw_event_node_id:	Error event node Id
-+ * @cram_ce_mask: Event bit mask for CRAM correctable error
-+ * @cram_ue_mask: Event bit mask for CRAM uncorrectable error
-+ * @npi_ue_mask: Event bit mask for NPI uncorrectable error
-+ * @ce_total_reported:	CRAM CE count at the last report, protected by @cnt_lock
-+ * @lock:	Serializes the sysfs show/store access to the request and result buffers
-+ * @cnt_lock:	Protects the status registers and the EDAC calls against the event callback
-+ */
-+struct xsem_edac_priv {
-+	void __iomem *baseaddr;
-+	struct xsem_cram_errinj_response cram_errinj_status;
-+	struct xsem_cntrl_ops_response scan_ctrl_status;
-+	struct xsem_cram_readecc_response cram_frame_ecc;
-+	u32 xilsem_status[3];
-+	struct xsem_read_cfg_response xilsem_cfg;
-+	struct xsem_req scan_req;
-+	struct xsem_req inj_req;
-+	struct xsem_req ecc_req;
-+	struct xsem_req status_req;
-+	bool cfg_req;
-+	u32 sw_event_node_id;
-+	u32 cram_ce_mask;
-+	u32 cram_ue_mask;
-+	u32 npi_ue_mask;
-+	u32 ce_total_reported;
-+	struct mutex lock;	/* protects the status fields above, read from sysfs show() */
-+	raw_spinlock_t cnt_lock;	/* protects CRAM/NPI status regs */
-+};
-+
-+#endif /* _XILSEM_EDAC_H */
+
+Hayden Rinn (1):
+  EDAC/versalnet: Wait for RPMsg endpoint initialization
+
+Shubhrajyoti Datta (6):
+  EDAC/versalnet: Fix NULL pointer dereference in mc_remove()
+  EDAC/versalnet: Add bounds validation in rpmsg_cb()
+  EDAC/versalnet: Fix potential NULL pointer dereference in RPMsg
+    callback
+  EDAC/versalnet: Make get_ddr_config() return errors
+  EDAC/versalnet: Make dwidth per-controller
+  EDAC/versalnet: Move platform_set_drvdata() to mc_probe()
+
+ drivers/edac/versalnet_edac.c | 283 ++++++++++++++++++++++++----------
+ 1 file changed, 203 insertions(+), 80 deletions(-)
+
 -- 
-2.43.7
+2.43.0
 
