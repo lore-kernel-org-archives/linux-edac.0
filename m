@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798507861;
-	b=n5wil28mD3xsgvWSAHCsj+GWlD3JC6yIqxmXkLRCPNmnBiAyGvuIozfeIPCjrh87UCBZ
-	 LuKyEFY7MhqU9Obsch4fUj7nAQd91H6FOvK1nD6x+UQqNNjcTEd1t6gfqg1LsJ1G94KW1
-	 f1ZG8jU7uPn+kN3R3Yj/J2qsSKLEMbw0m1VTf0174HmXFWncT9iXAtKAQjwJAbgUVc1ov
-	 UlaamD3vYUNFXsKwSqcGaxN72q24AdJ99Taff3XQqSZToG8qpl9xbEN3UDq0ZwwAqNQSY
-	 k8CGTxRJSjZEnNyd5ODUp1E9wB3aoeN+vzsY2b+bag0tFO2VMniNDFGabRfmoD0BIdA==
+	t=1798507864;
+	b=k7+Pge0J+/MTWkL0+WcY78DUUhHBZctYttlpvXuBOX5N8/3Uo9eLiNENQYvHAKCyDCAr
+	 RnhvZV8LHI9M0KmeRt98FTeV9mjdOFMq1bym1ZB88v9rVuwQ6K5UC3CBW55XcVMOL1BCb
+	 2WJaXMcz6wmraGNZQRJzZZj8Mhy0XDQltCF1EqF4ZfKH1YlQmNxskhqILphaxtbLTGp5W
+	 r8DAXBFnC4hkVU5RNRgnl1cW9WBP6mdaAr6D2NCoZWjvx3wpaCSFK8isnVmf0PQUDSB1N
+	 lYtLIYK7AW9WfrR8/M/bGXMBaCyfqJTD7y9PtARK1o9JseUEHqR3CBJ6n83iqmxNYDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798507861;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798507864;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=YfK3aCHqPMzAFMNFkTiF3+0Cz/mn144PgsKCvGTWgvI=;
-	b=b8AB24zm/wnQfo8EjrKSW9oC+Wz8cgq9qpP6WhTfkxGSEdtbThYlxMMhJfs+V+qDss8S
-	 zEl7PzwomcZKdGM8lqrzuDD2MROdl8xuxAsv3JVvVC195UqE0jXAgWIBOnndN316SqnZN
-	 +aaxmJiMP/nMvJuTwx2U72itz3dzMYcqdy7xq6HAMEkqAYV66N4kggHkPsIAWL+nhtSzg
-	 DitCwNX1q6N4ltvKMEW6OMlGCp2HjJkP56YX+yc1F3xF/agQ3c1SZGu63nANDCOt5+z7N
-	 oIL7Beu3Zb17Jsh//2+w3BzrRhwnVIsEwobTIfqFWWH3iUJKMLGlC2lr6hWn6VTUBwQ==
+	bh=q2rrj9ZGWqOnfUTKmHgcuCQ0wtdKOwVRb5P4m4qxVUo=;
+	b=2RCykKgDWRLd6+01JS1jAu+J2xCIxlk6P0K0sD4e5YfMsi4sJycseIzR49rFNpUuZmGQ
+	 u278i3Sp+uKhytyr0CG2G9Wjj/4kMaSkK9aOyOiHHvPF9ux6yByQx+cPmBqmXhMOwDdk1
+	 DbfMG4t/nXDqLBLFXq5AMoCttVHGdtxehx7j2GVXYRRuGRYQAKJ6dhGwRoTWz8tO2cE+M
+	 MPUencVj1EmG//8/ZfwnYx9WJjTFaMPEly8B+uzmhRFiK6WtRrhAvcaUSVilLJaHzwCRz
+	 6oyFwycnulWxRVE4XGdppcnk8xljCxgK1G3T6VqQYJeMusPgd+lba6nJV9buKb0Ss3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SGFT9Oc8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kbq4dZDm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 259F0606A6A8;
-	Tue, 29 Dec 2026 01:31:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4FAC606A687;
+	Tue, 29 Dec 2026 01:31:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SGFT9Oc8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBD641F008B4;
-	Tue, 29 Dec 2026 01:30:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kbq4dZDm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 39D421F000DD;
+	Tue, 29 Dec 2026 01:31:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798507861;
-	bh=YfK3aCHqPMzAFMNFkTiF3+0Cz/mn144PgsKCvGTWgvI=;
+	s=k20260515; t=1798507864;
+	bh=q2rrj9ZGWqOnfUTKmHgcuCQ0wtdKOwVRb5P4m4qxVUo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SGFT9Oc8cUl9dA/21giJEfe5ifrKu3I+gvxgQvyp883FCeSuA6cxuxPhpLdez849x
-	 6Rox3QsULUDIRwj8elYZixD6R3JaXnJYLF+6G1814ZJ4URQak5S/MEOAYzUZU0clZ6
-	 cNTCNWWk3R1AW7oDMCEdIN3lDkASTdYLRqTaAJww0p36RzJy4kdmXZqG2iInOTFCJx
-	 EXN1lCEtaBXy702XKpGb8wlSkT86p8i0c5P7+YO2HLiGDsSpSSi3+T5Q9V+SeYLcSL
-	 2uEPztPnbMurFiaqDJYTwxgSwf/Xp2ctgKt2FWsi4BBIoVp2P41braobwtrf75mRYM
-	 k0aKvg3YDW8IQ==
+	b=Kbq4dZDmbSyo2fcBLPClzPC+HEIqNqISibOcYmcYtYL58QsnI/ujbk3wMhpJKPls2
+	 a+OUmIRoVf29Dh2L04stTxOYTXI0qXbXk19OGDaWZFBAXXHPDlW2nFdt7sInfuQ2MS
+	 GtqTR6I3/tdRW4MCk8U7oGAbyOz/ow3mCf1WTp21jlheX3WmyIuKnKESQjY6bKZFGV
+	 nxattk6QZT5LHEb2r45GqGs6uIgKZZp4m5r4P/2qzMLrc5aSwK+8fBf/K1NCH5F144
+	 v3k6HdJNn7YRfth4tR9A1lHuANn7HM2B8MTVNJ32KRqeIC2ejvsWEg5SqankbzLSxU
+	 WDIX1GK2iq/1w==
 From: Pasha Tatashin <tatashin@kernel.org>
 To: akpm@linux-foundation.org,
 	artem.bityutskiy@linux.intel.com,
@@ -86,9 +86,9 @@ Cc: bsegall@google.com,
 	sheng@linux.intel.com,
 	vbabka@kernel.org,
 	vschneid@redhat.com
-Subject: [PATCH v3 11/19] KVM: x86: Inhibit deferred mwait_play_dead() WBINVD without WBINVD exit
-Date: Mon, 28 Dec 2026 20:30:11 -0500
-Message-ID: <20261229013019.4014719-12-tatashin@kernel.org>
+Subject: [PATCH v3 12/19] intel_idle, x86/smp: Defer WBINVD in mwait_play_dead() until requested
+Date: Mon, 28 Dec 2026 20:30:12 -0500
+Message-ID: <20261229013019.4014719-13-tatashin@kernel.org>
 X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
 In-Reply-To: <20261229013019.4014719-1-tatashin@kernel.org>
 References: <20261229013019.4014719-1-tatashin@kernel.org>
@@ -103,57 +103,120 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Without WBINVD exiting, KVM must flush the previous physical CPU when
-a vCPU with non-coherent DMA migrates. This runs with preemption
-disabled, so wbinvd_on_cpu() uses smp_call_function_single() and cannot
-reach a CPU parked in MWAIT. With WBINVD exiting, KVM can instead flush
-dirty offline CPUs on demand during preemptible WBINVD emulation.
+When a logical CPU goes offline via mwait_play_dead(), it executes
+WBINVD before entering the MWAIT loop. On processors with large shared
+last-level caches (such as Intel Xeon 6985P-C with 504 MB L3 per
+socket), each WBINVD flushes and invalidates the entire socket's shared
+caches and stalls the physical core (including any online SMT sibling
+on that core) for tens of milliseconds.
 
-On CPUs without WBINVD exiting, inhibit deferral while a VM has
-non-coherent DMA registered. This flushes any already-dirty offline CPUs
-and ensures that a CPU going offline flushes its caches instead of
-leaving them dirty in MWAIT.
+Simply skipping WBINVD based on the MWAIT C-state hint does not
+guarantee that an offline core flushed its private caches. MWAIT only
+takes a model-specific hint, not a required target state: hardware can
+auto-demote the request to C1 (observed on Xeon 6985P-C with default C1
+auto-demotion enabled), and the offline path can also pick states
+disabled by ACPI or module-scoped states that are not entered alone.
 
-When the VM loses its last non-coherent device, wait for an RCU grace
-period if deferral is active so in-flight vCPU loads finish before
-deferral resumes. Keep the wait per VM so re-enabling stays lockless
-without risking a global 1-to-0 ABA race.
+While a C1-parked core remains coherent for normal CPU accesses, any
+unflushed dirty lines can break callers that rely on WBINVD to reach
+DRAM or drop aliases (such as non-coherent DMA, KeyID transitions, or
+memory-type changes). On CPUs where CPUID.04H:EDX[0] is set, a WBINVD on
+another core sharing the LLC is not guaranteed to flush another core's
+private caches. Even when a core does reach C6 or shares an LLC that
+propagates WBINVD, its dirty lines only drain to the local LLC, so a
+targeted cross-socket flush (such as KVM's WBINVD emulation) can still
+miss them, as can physical unplug or suspend.
+
+Now that the MWAIT mailbox can flush offline CPUs on demand and KVM's
+non-coherent DMA paths are handled, enable deferral once intel_idle
+finishes registering on known Sandy Bridge / Silvermont and newer CPUs
+in intel_idle_ids[] (skipping the generic intel_mwait_ids[] fallback and
+opting out the four pre-Sandy-Bridge idle_cpu tables: nehalem, nhx,
+atom, and lincroft). Combined with the CONFIG_X86_64 check in
+smp_mwait_wbinvd_init(), this keeps deferral off legacy AGP and
+intel-gtt chipsets (which end at Ironlake and Pineview) as well as VMs,
+AMD, acpi_idle, and 32-bit x86, without touching drivers/char/agp/ or
+string-matching driver names in SMP code. Do this right before
+rescanning dead SMT siblings so nosmt boots also avoid flushing every
+re-offlined sibling.
+
+2-socket, 480-CPU Intel Xeon 6985P-C (N=479, mean of 10 runs):
+  Offline:  39.73 s -> 10.62 s (-73.3%)
+  Online:   66.06 s -> 66.16 s
+  Total:   105.78 s -> 76.78 s (-27.4%)
 
 Signed-off-by: Pasha Tatashin <tatashin@kernel.org>
 ---
- arch/x86/kvm/x86.c | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+ drivers/idle/intel_idle.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/arch/x86/kvm/x86.c b/arch/x86/kvm/x86.c
-index 8b07d582e7dc..411fb9c34183 100644
---- a/arch/x86/kvm/x86.c
-+++ b/arch/x86/kvm/x86.c
-@@ -10731,14 +10731,24 @@ static void kvm_noncoherent_dma_assignment_start_or_stop(struct kvm *kvm)
+diff --git a/drivers/idle/intel_idle.c b/drivers/idle/intel_idle.c
+index c23706f0a02e..e72bfe69583c 100644
+--- a/drivers/idle/intel_idle.c
++++ b/drivers/idle/intel_idle.c
+@@ -110,6 +110,8 @@ struct idle_cpu {
+ 	bool disable_promotion_to_c1e;
+ 	bool c1_demotion_supported;
+ 	bool use_acpi;
++	/* Keep pre-SNB/SLM flushing eagerly for legacy AGP/intel-gtt. */
++	bool no_defer_mwait_wbinvd;
+ };
  
- void kvm_arch_register_noncoherent_dma(struct kvm *kvm)
+ static bool c1_demotion_supported;
+@@ -1499,6 +1501,7 @@ static const struct idle_cpu idle_cpu_nehalem __initconst = {
+ 	.state_table = nehalem_cstates,
+ 	.auto_demotion_disable_flags = NHM_C1_AUTO_DEMOTE | NHM_C3_AUTO_DEMOTE,
+ 	.disable_promotion_to_c1e = true,
++	.no_defer_mwait_wbinvd = true,
+ };
+ 
+ static const struct idle_cpu idle_cpu_nhx __initconst = {
+@@ -1506,10 +1509,12 @@ static const struct idle_cpu idle_cpu_nhx __initconst = {
+ 	.auto_demotion_disable_flags = NHM_C1_AUTO_DEMOTE | NHM_C3_AUTO_DEMOTE,
+ 	.disable_promotion_to_c1e = true,
+ 	.use_acpi = true,
++	.no_defer_mwait_wbinvd = true,
+ };
+ 
+ static const struct idle_cpu idle_cpu_atom __initconst = {
+ 	.state_table = atom_cstates,
++	.no_defer_mwait_wbinvd = true,
+ };
+ 
+ static const struct idle_cpu idle_cpu_tangier __initconst = {
+@@ -1519,6 +1524,7 @@ static const struct idle_cpu idle_cpu_tangier __initconst = {
+ static const struct idle_cpu idle_cpu_lincroft __initconst = {
+ 	.state_table = atom_cstates,
+ 	.auto_demotion_disable_flags = ATM_LNC_C6_AUTO_DEMOTE,
++	.no_defer_mwait_wbinvd = true,
+ };
+ 
+ static const struct idle_cpu idle_cpu_snb __initconst = {
+@@ -2837,6 +2843,7 @@ static int __init intel_idle_init(void)
  {
-+	if (!kvm_x86_call(has_wbinvd_exit)())
-+		smp_mwait_wbinvd_disable();
- 	if (atomic_inc_return(&kvm->arch.noncoherent_dma_count) == 1)
- 		kvm_noncoherent_dma_assignment_start_or_stop(kvm);
- }
+ 	const struct x86_cpu_id *id;
+ 	unsigned int eax, ebx, ecx;
++	bool defer_wbinvd;
+ 	int retval;
  
- void kvm_arch_unregister_noncoherent_dma(struct kvm *kvm)
- {
--	if (!atomic_dec_return(&kvm->arch.noncoherent_dma_count))
-+	bool inhibit = !kvm_x86_call(has_wbinvd_exit)();
-+
-+	if (!atomic_dec_return(&kvm->arch.noncoherent_dma_count)) {
- 		kvm_noncoherent_dma_assignment_start_or_stop(kvm);
-+		/* Drain per-VM; lockless global 1->0 grace periods race ABA. */
-+		if (inhibit && smp_mwait_wbinvd_active())
-+			synchronize_rcu();
-+	}
-+	if (inhibit)
-+		smp_mwait_wbinvd_enable();
- }
+ 	/* Do not load intel_idle at all for now if idle= is passed */
+@@ -2870,6 +2877,7 @@ static int __init intel_idle_init(void)
+ 	pr_debug("MWAIT substates: 0x%x\n", mwait_substates);
  
- bool kvm_arch_has_noncoherent_dma(struct kvm *kvm)
+ 	icpu = (const struct idle_cpu *)id->driver_data;
++	defer_wbinvd = icpu && !icpu->no_defer_mwait_wbinvd;
+ 	if (icpu && ignore_native()) {
+ 		pr_debug("ignoring native CPU idle states\n");
+ 		icpu = NULL;
+@@ -2925,6 +2933,8 @@ static int __init intel_idle_init(void)
+ 	pr_debug("Local APIC timer is reliable in %s\n",
+ 		 boot_cpu_has(X86_FEATURE_ARAT) ? "all C-states" : "C1");
+ 
++	if (defer_wbinvd)
++		smp_mwait_wbinvd_init();
+ 	arch_cpu_rescan_dead_smt_siblings();
+ 
+ 	return 0;
 -- 
 2.98.0.rc2.307.g244b56dba8-goog
 
