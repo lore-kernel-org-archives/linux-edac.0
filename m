@@ -1,147 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.151
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.225
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798525467;
-	b=1fhStnuPcexFJZOv6OkM7cR0hOEGDAvQDMKZRlxGadatgI2C6pom4Z8Pzt1ioPdQg7e9
-	 YFvlZpixFVZuCNybjLU0+/wMlKYrgChbdtUjO9td3zMl5Tq4LBFxdfPRXHvhFqX/qA9VS
-	 d4iptKeC9Kvccty+hsNpFWVJIMhpX18MaJ7pn+9Zbp7hSNMeJAy3hFAIz4RpQEbiVShe0
-	 jKGiHGKbsuIlbyDh0/AlCSHgq46Fy9xMLGnv0mcDxu/PCN4Stdw4qHV6g0XWzFchyia2Z
-	 n3JJRLsnRiL3pHOnMUyf6+jj5ByuzxWgddLYghuOSUeGuAmd0nsswRdY/JFHYQy2qnQ==
+	t=1798528650;
+	b=C8JwDOlBHKf/p3Ew/BgFalZ7LTADTUDW4xu/pP4gfhLph3QvchGpeR96jITXHQuzaY4t
+	 iYyoANP8nmUOzyDHp4kxbZb3MyRKnmBR2O+UTGxMNxXpAPqzh9Ht56SHfEiWHALJvvyCE
+	 uWRwf5eaZ9eEUREujfWXw6EiXcw1NoBr3U9vnA5p2XU9+x6LXD+vOvdHhWKc8rNpF/c3p
+	 6IIxUySVO9BSUnBX8AGRmmNX4hVRpjRFUnQYb80lWuqIECTefqUjGww0YweqluNm/Ou7q
+	 Z5awV37hhsU9dOPkr7ZiATrX+fWOFELYmAthWeMGlMb3xkCT21xv4rB15aKHR5+sIQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798525467;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:Mail-Followup-To:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=E/3SB6Pnz97Hir2Z78t+afad7HhX8WvJDzc2BPya33U=;
-	b=CyuuTngr42SL9fhVZEU/tBh+ys1MnEPmNu4ZmNLFbtD3QRovHA0b0p2v+3b1Ml0F4pv3
-	 Djh8p9+OU/hSrBJosdHk7MbwPi1MfDvAMU7tqZ2fwtX8ikkz1Fsqu8+zhwh0mDtHZwvGD
-	 NQDa5K8EeZLrQP/Jpu+gcZULXRCde/Al4lXxgMxaatJGoqsUoabJ1Y2L2tN/5ohsIIDLt
-	 iQk8VDIE/rRCTp6w4U9QQp1lIktN7EinTTlMYRIYOxfv3ptdbcn6cG6SSIbsoYBpfCbgW
-	 1asdtC618/P+LTPvHWIgZ9VixBEhNJvrR6PEOU7fuALAbv5uk2WZX6HJg8ozv1LmjMw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798528650;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:Subject:To:CC:
+	 References:From:Message-ID:Date:User-Agent:MIME-Version:In-Reply-To:
+	 Content-Type:Content-Language:Content-Transfer-Encoding:
+	 X-Originating-IP:X-ClientProxiedBy;
+	bh=0/jZPbEBvyr3UOuml4BskDTy99uRy8YYMxiogUs9O2A=;
+	b=LAai5kNCxb8BZqz+Wt+1DqkeccAt3f1v7wjEJFZFuDrIEzv6XXzz8z17IZBKCv1WqZDu
+	 KDIs7/0dHDzXJ+cY6ANMz+JrGl+lVxPPpXADh/63YLhxO+2ug2064zKEhe4P750bacjRx
+	 c6Saq9CFr1T7NuSZsACZ50A/7WBUu0coGW4Pu4kSZxeroJhITqa8i4Do5ia/FSlDuNuxl
+	 dTuijmpt8L5uAgJ3Kbobc+4xAW39P5HfM4L56Z1TZMnATY8CWjQrzDc5BxhHJ3zv0fJ+P
+	 AvY1OngRnrRKn8fwWOc6/c0cSCALXpyQ2Q4fzHlb4w3dEDitUew647yQwCEoIv8VVWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=sakamocchi.jp;
-	spf=pass smtp.mailfrom=sakamocchi.jp;
-	dkim=pass header.d=sakamocchi.jp header.i=@sakamocchi.jp header.a=rsa-sha256 header.s=fm1 header.b=mElYwwqA;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=FNX3j8Tp;
-	arc=none smtp.remote-ip=103.168.172.151
-Received: from fout-a8-smtp.messagingengine.com (fout-a8-smtp.messagingengine.com [103.168.172.151])
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=AOgV24OF;
+	arc=none smtp.remote-ip=113.46.200.225
+Received: from canpmsgout10.his.huawei.com (canpmsgout10.his.huawei.com [113.46.200.225])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBE0A606A335
-	for <linux-edac@vger.kernel.org>; Tue, 29 Dec 2026 06:24:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CBE0A606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=sakamocchi.jp
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sakamocchi.jp
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24457606A31F
+	for <linux-edac@vger.kernel.org>; Tue, 29 Dec 2026 07:17:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24457606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sakamocchi.jp header.i=@sakamocchi.jp header.a=rsa-sha256 header.s=fm1 header.b=mElYwwqA;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=FNX3j8Tp
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailfout.phl.internal (Postfix) with ESMTP id E1D31EC03EF
-	for <linux-edac@vger.kernel.org>; Tue, 29 Dec 2026 01:24:24 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-02.internal (MEProxy); Tue, 29 Dec 2026 01:24:24 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=sakamocchi.jp;
-	 h=cc:cc:content-type:content-type:date:date:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to; s=fm1; t=1798525464; x=
-	1798611864; bh=E/3SB6Pnz97Hir2Z78t+afad7HhX8WvJDzc2BPya33U=; b=m
-	ElYwwqAGF9ECmgc/0PwGCAnMIBrjurt+1GVMjBMc6qjS/w8weYxFdeY6KGQ1suQG
-	HouHP+92qnaxMMnxc0aUh2z3s7U5hz1+vhQ3MmdjpRESQH4QzJzcZYIht8uKMIXn
-	CXUNhCCtJATOnFDhjC8+yxGbGWFeG4cQcWyogsvkGqwOr5orbIuHPrTnWKUihJT4
-	MXazTx6XTcmwVLQZBgyRfxGxvFIFxObAJNIP+vMW0iY0trKKCbZK6K609B5qGih1
-	T90WPaGTHqKlWSolqEwR/lgQrFFrh18qpLAZLXYMC9HMtkYERRjKdulMw7WbFOeG
-	w+X86ZRgKXFx7jhdcJwSg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1798525464; x=1798611864; bh=E/3SB6Pnz97Hir2Z78t+afad7HhX8WvJDzc
-	2BPya33U=; b=FNX3j8TpTSWYNwkjuLDJbBeW2lhfPJ/Rz/nnbOBEQlQviiScnrT
-	mvFLqIP7epuA1omtknskR3Ke+saW4y7jy1SRodNSrmFQgm8A/LrRIaZaHFnWUc0s
-	b1svl8vxQrltNBjDlXACXmoD2aPtVZpI64Wds4OfGhDnRQkHRErhuhCvbEU4vxw2
-	ArKhKhLxDbJ/tLhn/Mo+b9K83qKfvqQHfBbo0E/GZ+AK8bCqazNR3SGeMOCvZyNk
-	Ade+myVb3fBseUHjUnPR6HR51Q/50cOTkLCkfJdXO5klyTSB7ITJM1JHLhFW9npl
-	+imat+Ue9rGOXCX0w6khmqFeds3uIpm4fkQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=sakamocchi.jp a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1798525464; d=sakamocchi.jp;
-	mf=PG8tdGFrYXNoaUBzYWthbW9jY2hpLmpwPg==;
-	rt=PGxpbnV4LWVkYWNAdmdlci5rZXJuZWwub3JnPg==;
-	s=fm1:rsa-sha256:HIOrRCbxJTcadSKk8+PR+ZlTz+HV+DCAGS7LPhbXkAWewaA
-	jjuv4jjDYosVLiwiUi54fSZqOGFipBrq2RbwiXud1Onxow4Tw5K7ZZNUYxi38v0L
-	XUrajcmgT1hx5w/Z1o0U06s2u1g7mrcKCSuoFu3KmfnAjougWL7kTlMpfTk48dJd
-	973oikT68S0GAgq/4KRKPr2t40sY+a94AtAF2nLb9SN6hjEBlNccp5pNWi0L511h
-	OE6KTKu1aR1LJrOpk7PG0GOzqSVKhBCvq2z5NoMJTxzE4e4kjY5xhnLo6pI0ZDbQ
-	VQ/ROu6IeKHLKHn0OkxUATd0wGRSo6Phfky5HPg==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=13;
-	hn=cc,content-disposition,content-type,date,feedback-id,from,
-	in-reply-to,mail-followup-to,message-id,mime-version,references,
-	subject,to;
-Message-Instance: m=1; h=sha256:etnnBGrLewnwSBTwPE98it1GMNXYlO/UxJbr0X2zsCQ=:Z4bjoxnu6YbB7hDoLx8GW2oLBBgkOTy1b5i2SCxb54c=;
-X-ME-Sender: <xms:FVIza-kRb_XtHTroK5n9MtUuBnicz9ndYZsr2Hv2Nyur711UZ3x4yw>
-    <xme:FVIza2S9mvadRAyR-ZN9xqPImv6-ST6ZJ6OA8pdIsuUXo0AuuL7oTeFhmD-SLTPMR
-    OMwGb1fg5ulpBNoQ5VnEChQnGTb8ROPhYeFVuXen14SRwnvsqR4y-o>
-X-ME-Received: <xmr:FVIzayG_-Crr97ovTfrRAH0_8VgoBxVSwqW16jFUxwuR_BexcekpeEdASsLR8Vo-bAiigWvHYHWjNDl63YkqS7duJk0>
-X-ME-Proxy-Cause: dmFkZTEwT9EJziyviyGVtsMI2MOuJ1W4D705spup97BwQuJWzrv3MszC49XzvLq2jmaaWu
-    uob9RDkayMcpbfxJ8g3v7vkKgc0UAHjyGgxqK8yIkZhXKFFFyTHgwCVaO/sTKnXF6deYOB
-    NZoFZM+fL2GGIX90khsbMDLxlZ0rCjaLRRRPeFadoShtHuMe0yYA6+AiqnsgIsI8U8hvOd
-    darvBrSlpd6rYz7b4uejd3GvCUxocG2K6e+vyjg0n2L4/hhnLleU4NrRGasx5wcwBmc4+k
-    HF066d4pBfiWMKCjdVXpJvcJH/vmSF4uIZu7KwBx2v95NeqOHOyJNYIWja+DFUx8izT6gs
-    hNQoaKWruWtaf1RroXFPk7i4wiFTB2jRUPkTfCOsv8cfJp7kzKmGnYKOqxHu4w+AXHVH17
-    App24zuyPhB8kEuv1jZytiVKCf7K0XWGMqRjQV7+bkQWlWPkbUrE7YozkkyXeGZGgsY3DH
-    ugWfTpoXT9P7ZDO5rFHiGDj79cBTl18Bq2A5y27M/olTGXJZovLpkdcN0+58TeFobpjNhr
-    Nl5TuPQG3aaDlrcyOIjZhgan1S5d4Wc44ECVRi5vk2Ffk2SmOdc1nla0cMc7izuPhhqCrA
-    r7P8wLNmubuSnsXJjryicDUEjhrFAu+cZMiIYTzjAB8gln54MtFJUYYWK1lg
-X-ME-Proxy: <xmx:FVIzawheRa4qc9CSUx636hDNw7AW9taCT2fYC6pGblWDmf1YIo-kNQ>
-    <xmx:FVIzawqyGx2YTHnX1skGt5Xhkmn6pUFCpisWUwCVuDnw3oMrhw66Fg>
-    <xmx:FVIza4TRwClfLN6ZOLf7ZxurTYTsqtvtO1E-kyJkbIOQoy0P2GZfWQ>
-    <xmx:FVIza5Syxwc_69o92jKxWMd7ZfBGnMKW9prCvrtEX5KSCXvKWUeeXA>
-    <xmx:GFIzaz6cDWRhzmb5NAFG5uZG4sOUsrNBaIuqkbNfODfLsWouHbCOg5_r>
-Feedback-ID: ie8e14432:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 29 Dec 2026 01:24:17 -0500 (EST)
-Date: Tue, 29 Dec 2026 15:24:15 +0900
-From: Takashi Sakamoto <o-takashi@sakamocchi.jp>
-To: Lin Wang <wanglin@open-hieco.net>
-Cc: Borislav Petkov <bp@alien8.de>, Yazen Ghannam <yazen.ghannam@amd.com>,
-	Mario Limonciello <mario.limonciello@amd.com>,
-	Pu Wen <puwen@hygon.cn>, Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	"H. Peter Anvin" <hpa@zytor.com>, Tony Luck <tony.luck@intel.com>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Len Brown <lenb@kernel.org>, Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Mouse Zhang <zhangzihao@hieco.com.cn>, x86@kernel.org,
-	linux-acpi@vger.kernel.org, linux-bluetooth@vger.kernel.org,
-	linux1394@lists.linux.dev, linux-edac@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 05/11] firewire: ohci: Preserve the cycle-timer
- workaround on Hygon
-Message-ID: <20261229062415.GA92166@sakamocchi.jp>
-Mail-Followup-To: Takashi Sakamoto <o-takashi@sakamocchi.jp>,
-	Lin Wang <wanglin@open-hieco.net>, Borislav Petkov <bp@alien8.de>,
-	Yazen Ghannam <yazen.ghannam@amd.com>,
-	Mario Limonciello <mario.limonciello@amd.com>,
-	Pu Wen <puwen@hygon.cn>, Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	"H. Peter Anvin" <hpa@zytor.com>, Tony Luck <tony.luck@intel.com>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Len Brown <lenb@kernel.org>, Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Mouse Zhang <zhangzihao@hieco.com.cn>, x86@kernel.org,
-	linux-acpi@vger.kernel.org, linux-bluetooth@vger.kernel.org,
-	linux1394@lists.linux.dev, linux-edac@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-References: <20261223065800.470334-1-wanglin@open-hieco.net>
- <20261223065800.470334-6-wanglin@open-hieco.net>
+	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=AOgV24OF
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=0/jZPbEBvyr3UOuml4BskDTy99uRy8YYMxiogUs9O2A=;
+	b=AOgV24OFXX7u2RHPzIbLCaTwXsWrRIAfur3yOOezhbMwIpE0H372VmLKQDrtweFihLukO0BmW
+	01fpQyzQweysC+Ecyja0OXdxIKfH6RaY4lAw83XCvDEa+k64j2ogZCn/QeA+6UcGeYojlrZD2Nf
+	Vx2AJ1/PoYNFSiFT82hEzGY=
+Received: from mail.maildlp.com (unknown [172.19.163.127])
+	by canpmsgout10.his.huawei.com (SkyGuard) with ESMTPS id 4jz4HM1J2Rz1K9W0;
+	Tue, 29 Dec 2026 15:15:43 +0800 (CST)
+Received: from whupemk200014.china.huawei.com (unknown [7.152.185.79])
+	by mail.maildlp.com (Postfix) with ESMTPS id 7413340561;
+	Tue, 29 Dec 2026 15:17:23 +0800 (CST)
+Received: from [10.174.179.24] (10.174.179.24) by
+ whupemk200014.china.huawei.com (7.152.185.79) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Tue, 29 Dec 2026 15:17:22 +0800
+Subject: Re: [PATCH] ras: arm: Fix bounds check for CPER context payload
+ parsing
+To: Omkar Anand Kulkarni <omkar.kulkarni@arm.com>, <tony.luck@intel.com>,
+	<bp@alien8.de>
+CC: <linux-edac@vger.kernel.org>, <james.morse@arm.com>,
+	<mchehab+huawei@kernel.org>, <ardb@kernel.org>, <jic23@kernel.org>,
+	<rafael.j.wysocki@intel.com>, "Liuwenliang (Abbott Liu)"
+	<liuwenliang@huawei.com>
+References: <20261228152525.572163-1-omkar.kulkarni@arm.com>
+From: Hanjun Guo <guohanjun@huawei.com>
+Message-ID: <c44f180f-4aba-9e01-4f60-1cc8e5fd9106@huawei.com>
+Date: Tue, 29 Dec 2026 15:17:21 +0800
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:68.0) Gecko/20100101
+ Thunderbird/68.6.0
 X-Mailing-List: linux-edac@vger.kernel.org
 List-Id: <linux-edac.vger.kernel.org>
 List-Post: <mailto:linux-edac@vger.kernel.org>
@@ -151,76 +74,60 @@ List-Unsubscribe: <mailto:linux-edac+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-edac+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261223065800.470334-6-wanglin@open-hieco.net>
+In-Reply-To: <20261228152525.572163-1-omkar.kulkarni@arm.com>
+Content-Type: text/plain; charset="utf-8"; format=flowed
+Content-Language: en-GB
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: kwepems100002.china.huawei.com (7.221.188.206) To
+ whupemk200014.china.huawei.com (7.152.185.79)
 
-Hi,
+Hi Omkar,
 
-I have a small nitpick in the change.
-
-On Wed, Dec 23, 2026 at 02:57:54PM +0800, Lin Wang wrote:
-> Reading the cycle timer on VIA VT630x controllers behind ASMedia
-> ASM1083/1085 bridges can cause unexpected reboots on some AMD
-> Ryzen systems. The Zen flag extends this workaround to Hygon.
+On 2026/12/28 23:25, Omkar Anand Kulkarni wrote:
+> log_arm_hw_error() reports the ARM processor error section through the
+> arm_event tracepoint. The context-info portion of that section contains a
+> variable number of records, each made of a fixed struct cper_arm_ctx_info
+> header followed by ctx_info->size bytes of context payload.
 > 
-> Keep the workaround on Hygon when it stops setting the Zen flag.
+> The parser walks those records to compute ctx_len before passing ctx_err
+> and ctx_len to trace_arm_event(). Commit 87880af2d24e ("APEI/GHES: ARM
+> processor Error: don't go past allocated memory") tried to avoid reading
+> ctx_info->size when the fixed header extends beyond err->section_length,
+> because malformed firmware records can place the header at the end of the
+> mapped data and fault on the size access.
 > 
-> Signed-off-by: Lin Wang <wanglin@open-hieco.net>
+> However, the bounds check was inverted: ctx_info->size was added only when
+> the end of the fixed header was outside section_length. Valid records are
+> therefore undercounted, so not all context data is exposed to user space
+> through the tracepoint, while malformed records can still trigger the
+> unsafe size-field access.
+> 
+> Only read and account ctx_info->size when the fixed context-info header
+> fits within err->section_length.
+> 
+> Fixes: 87880af2d24e ("APEI/GHES: ARM processor Error: don't go past allocated memory")
+> Cc: Mauro Carvalho Chehab <mchehab+huawei@kernel.org>
+> Cc: James Morse <james.morse@arm.com>
+> Signed-off-by: Omkar Anand Kulkarni <omkar.kulkarni@arm.com>
 > ---
->  drivers/firewire/ohci.c | 13 ++++++++-----
->  1 file changed, 8 insertions(+), 5 deletions(-)
+>   drivers/ras/ras.c | 2 +-
+>   1 file changed, 1 insertion(+), 1 deletion(-)
 > 
-> diff --git a/drivers/firewire/ohci.c b/drivers/firewire/ohci.c
-> index 2b4452b3ac70..c6f1649797ea 100644
-> --- a/drivers/firewire/ohci.c
-> +++ b/drivers/firewire/ohci.c
-> @@ -311,12 +311,12 @@ static bool has_reboot_by_cycle_timer_read_quirk(const struct fw_ohci *ohci)
->  
->  #define PCI_DEVICE_ID_ASMEDIA_ASM108X	0x1080
->  
-> -static bool detect_vt630x_with_asm1083_on_amd_ryzen_machine(const struct pci_dev *pdev)
-> +static bool detect_vt630x_with_asm1083_quirk(const struct pci_dev *pdev)
->  {
->  	const struct pci_dev *pcie_to_pci_bridge;
->  
-> -	// Detect any type of AMD Ryzen machine.
-> -	if (!cpu_feature_enabled(X86_FEATURE_ZEN))
-> +	if (!cpu_feature_enabled(X86_FEATURE_ZEN) &&
-> +	    !cpu_feature_enabled(X86_FEATURE_HYGON))
->  		return false;
->  
->  	// Detect VIA VT6306/6307/6308.
-> @@ -337,7 +337,10 @@ static bool detect_vt630x_with_asm1083_on_amd_ryzen_machine(const struct pci_dev
->  
->  #else
->  #define has_reboot_by_cycle_timer_read_quirk(ohci) false
-> -#define detect_vt630x_with_asm1083_on_amd_ryzen_machine(pdev)	false
-> +static inline bool detect_vt630x_with_asm1083_quirk(const struct pci_dev *pdev)
+> diff --git a/drivers/ras/ras.c b/drivers/ras/ras.c
+> index 03df3db62334..2540538a16a8 100644
+> --- a/drivers/ras/ras.c
+> +++ b/drivers/ras/ras.c
+> @@ -74,7 +74,7 @@ void log_arm_hw_error(struct cper_sec_proc_arm *err, const u8 sev)
+>   	for (n = 0; n < err->context_info_num; n++) {
+>   		sz = sizeof(struct cper_arm_ctx_info);
+>   
+> -		if (sz + (long)ctx_info - (long)err >= err->section_length)
+> +		if (sz + (long)ctx_info - (long)err <= err->section_length)
+>   			sz += ctx_info->size;
 
-Within the same translation unit, the inline function specifier is
-generally unnecessary, as the compiler may inline the function at call
-sites as part of its optimization process.
+Abbott Liu already sent a patch for this fix:
 
-> +{
-> +	return false;
-> +}
->  #endif
->  
->  /* In case of multiple matches in ohci_quirks[], only the first one is used. */
-> @@ -3752,7 +3755,7 @@ static int pci_probe(struct pci_dev *dev,
->  	if (param_quirks)
->  		ohci->quirks = param_quirks;
->  
-> -	if (detect_vt630x_with_asm1083_on_amd_ryzen_machine(dev))
-> +	if (detect_vt630x_with_asm1083_quirk(dev))
->  		ohci->quirks |= QUIRK_REBOOT_BY_CYCLE_TIMER_READ;
->  
->  	/*
-> -- 
-> 2.43.0
-> 
+https://lkml.iu.edu/2610.1/08580.html
 
 Thanks
-
-Takashi Sakamoto
+Hanjun
