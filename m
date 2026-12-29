@@ -1,41 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.76
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798529044;
-	b=P/Mlnazb+B9qNwAEd3HiDtlH3WoIM2Yq4gtrMWpgJijqdGGaxmERsJSSlgb2fq/4F1CX
-	 Mudy1gT48Kv+Si2/RXBbv+ZCoDGMXEX0TvSetjMAITIsbU3p49jSWJ52kXlPYBqzmOf2n
-	 +L/RkcCbrbckiP9YLb7gENS7mocJMlLNnkfcriC1adaEEZxCvQddBadlLIVJe1Su3GIGI
-	 DQpDLl2YXgKxBnjx0u66hZqpbIE2mkYGQ9NSLTUu3OA+Fjglqd0nEMl7PmhzFolOCvelA
-	 ELX4aAlVP7HQblTSB3J6+NsY0BMTEyq+H+y+Sai3HVp8DA7baNCG1tJoXO2jpYSoHHg==
+	t=1798529428;
+	b=ZBa4+7rYq5ChDbAm0ouKatkBXcwDzkuiElHyyShF+s7nZNc/qgKdAYdvz916na/Aq2Qb
+	 ctBSHWfZLCnGeuo9zzhM5EQFTJQajFtqla1olpwNpFXFwt18ffff3/ZLP2XOVm/6hG9sr
+	 7exlY7Gpz4poYAp3YLh0q4tfcLqUWwRsps6IGaWf0+ck7QOpyTgqzycf9weA8xvOpH/Lf
+	 jVUTG5QH9KpvroT9nODMXL5RB+HKAdhdS5/rVpsXo3OmTHpIr0RXib/CePQ7/GmwofF31
+	 goXCmFaTys66eUx/bjB0FGf+oZHZz+Ye2vvYihUoZQ+86bS7yxy33EDNGGxfKFkRPcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798529044;
-	h=DMARC-Filter:X-Alimail-AntiSpam:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:References:Content-Language:Cc:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=YpD/oc59fa0Ce2khl+1/pCOPj6HWBDJH+Y/a1Nue6CU=;
-	b=fekZNn6gq17SuCapgfrZ69ctsAm8CHTJ7SAg+QfbgL3RbP1DTq9yjCuEwr/OcPi7W6Ji
-	 sJ6MzvsuM5sOnRaP2aztUjb7W6MYYqd8jWKualefXm4QB++K7p1Ddi+aVn533K63z0ram
-	 RELkLKyLqhKGDwkx30yCFJPqG+3+zyz0e0a7DxJZNIqqX8zx39RNsZ2BfhO/zXbJdgrle
-	 BPGuvTQ3M2Gv++7r9O45CHzMhuJ+9sCmweSwCZOoaYqRjiL6UY4rOnDeFSS8k1Kj+78K8
-	 7ARO4CBv65G8hg/a14SnYLl0BmhJ60IsW4B9KAp8R28mgpUPB7xpeS3IELMYDs+A5rA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798529428;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=DlFyraZxgpiV9AxBOkr0g2EqivfEGj1vW4cHWk08rF4=;
+	b=kSg37XnhIzhYiwcst9GXvCY8GnjolP5d3Fy3XZhc3mccHxVEOSduICVzkDtrRzUWvJgI
+	 ktdz+vtJynbJjqhDYuB0Sm3CMMuU7KvtnIftzOXU3IECyTvW8oIcspl2+JSy+SCpBHq4M
+	 bwyGimI6ARtEWoddJ0YCsi78wraBJ6Zhd9L6gsERvEbTorbMFsOfwJdbjkXKRRZgrkw7y
+	 1KWFzLCa60cDAQl4YhfR7MJu4rnWDsvfkIqGx4bfEmOPObDRTJ9JLzVtHzc8xQOBPl7oc
+	 K4jHq2oePkKKD+/Cm+/xGmV95H5Ale/4CRwuME51aRp5NCOf4pgxWEcVsuVGRMuT58A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=open-hieco.net;
-	spf=pass smtp.mailfrom=open-hieco.net;
-	arc=none smtp.remote-ip=115.124.28.76
-Received: from out28-76.mail.aliyun.com (out28-76.mail.aliyun.com [115.124.28.76])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KZLh9M4I;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6303C606A31F;
-	Tue, 29 Dec 2026 07:24:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6303C606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=open-hieco.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=open-hieco.net
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.1542369|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_social|0.0103647-0.00225696-0.987378;FP=1872267589488377579|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033032056217;MF=wanglin@open-hieco.net;NM=1;PH=DS;RN=21;RT=21;SR=0;TI=SMTPD_---.kYL2okP_1798529029;
-Received: from 172.18.24.170(mailfrom:wanglin@open-hieco.net fp:SMTPD_---.kYL2okP_1798529029 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Tue, 29 Dec 2026 15:23:51 +0800
-Message-ID: <65c2ec8a-2ed4-46eb-969b-427cdf772a52@open-hieco.net>
-Date: Tue, 29 Dec 2026 15:23:49 +0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17CFF606A31F;
+	Tue, 29 Dec 2026 07:30:28 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KZLh9M4I
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 145651F000D9;
+	Tue, 29 Dec 2026 07:30:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798529427;
+	bh=DlFyraZxgpiV9AxBOkr0g2EqivfEGj1vW4cHWk08rF4=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=KZLh9M4IXb2LJp/u1MVbMgQHi7meXTftA68Hg7JWSYGTT2S76CdGit8YLV1hAq0uL
+	 8e5Rlp+ILZhQE8RdBIJ09P8fWJQClbwoCgNKXXjjp+GajKnGyBOzTgonlWfudFoOVn
+	 HaPbJLPenpXF0ws+iFf9tpBgglsX0SFD0GEXTCfws38djGmSJ0VMaMRaK/MrYh3N8H
+	 nJvky6O5Dci9/nzzJCon5KfLQUVaVjWaW5XKx7JdGxTLSPMA7EM4FHTFvGsrZ6meT+
+	 PkfyULMjYAB9h1KnQlZIaXMydfTQY/z/ZF9qDV2cPeLvH7jZGR/L71Vr57qCuZCsoe
+	 sV+tlgsmaqOIw==
+Message-ID: <37154950-fecf-49e4-b0cb-962e4cf8d468@kernel.org>
+Date: Tue, 29 Dec 2026 08:30:19 +0100
 X-Mailing-List: linux-edac@vger.kernel.org
 List-Id: <linux-edac.vger.kernel.org>
 List-Post: <mailto:linux-edac@vger.kernel.org>
@@ -46,44 +52,111 @@ List-Owner: <mailto:linux-edac+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 05/11] firewire: ohci: Preserve the cycle-timer workaround
- on Hygon
-To: Takashi Sakamoto <o-takashi@sakamocchi.jp>
-References: <20261223065800.470334-1-wanglin@open-hieco.net>
- <20261223065800.470334-6-wanglin@open-hieco.net>
- <20261229062415.GA92166@sakamocchi.jp>
+Subject: Re: [PATCH v7 1/3] dt-bindings: edac: Add Xilinx XilSEM
+To: Rama devi Veggalam <rama.devi.veggalam@amd.com>, bp@alien8.de,
+ tony.luck@intel.com, michal.simek@amd.com, robh@kernel.org,
+ krzk+dt@kernel.org, conor+dt@kernel.org
+Cc: linux-kernel@vger.kernel.org, linux-edac@vger.kernel.org,
+ devicetree@vger.kernel.org, james.morse@arm.com, mchehab@kernel.org,
+ rric@kernel.org, git@amd.com
+References: <1798443135-2867654-1-git-send-email-rama.devi.veggalam@amd.com>
+ <1798443135-2867654-2-git-send-email-rama.devi.veggalam@amd.com>
+From: Krzysztof Kozlowski <krzk@kernel.org>
 Content-Language: en-US
-Cc: Borislav Petkov <bp@alien8.de>, Yazen Ghannam <yazen.ghannam@amd.com>,
- Mario Limonciello <mario.limonciello@amd.com>, Pu Wen <puwen@hygon.cn>,
- Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
- Dave Hansen <dave.hansen@linux.intel.com>, "H. Peter Anvin" <hpa@zytor.com>,
- Tony Luck <tony.luck@intel.com>, "Rafael J. Wysocki" <rafael@kernel.org>,
- Len Brown <lenb@kernel.org>, Marcel Holtmann <marcel@holtmann.org>,
- Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
- Mouse Zhang <zhangzihao@hieco.com.cn>, x86@kernel.org,
- linux-acpi@vger.kernel.org, linux-bluetooth@vger.kernel.org,
- linux1394@lists.linux.dev, linux-edac@vger.kernel.org,
- linux-kernel@vger.kernel.org
-From: Lin Wang <wanglin@open-hieco.net>
-In-Reply-To: <20261229062415.GA92166@sakamocchi.jp>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <1798443135-2867654-2-git-send-email-rama.devi.veggalam@amd.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 12/29/2026 2:24 PM, Takashi Sakamoto wrote:
->> @@ -337,7 +337,10 @@ static bool detect_vt630x_with_asm1083_on_amd_ryzen_machine(const struct pci_dev
->>   
->>   #else
->>   #define has_reboot_by_cycle_timer_read_quirk(ohci) false
->> -#define detect_vt630x_with_asm1083_on_amd_ryzen_machine(pdev)	false
->> +static inline bool detect_vt630x_with_asm1083_quirk(const struct pci_dev *pdev)
-> Within the same translation unit, the inline function specifier is
-> generally unnecessary, as the compiler may inline the function at call
-> sites as part of its optimization process.
+On 28/12/2026 08:32, Rama devi Veggalam wrote:
+> +properties:
+> +  compatible:
+> +    enum:
+> +      - xlnx,versal-xilsem
+> +      - xlnx,versal-net-xilsem
+> +
+> +  reg:
+> +    items:
+> +      - description:
+> +          XilSEM region in the PLM Run-Time Configuration Area (RTCA), which
+> +          the PLM firmware updates and Linux only reads, used to read the CRAM
+> +          and NPI scan status
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +
+> +additionalProperties: false
+> +
+> +examples:
+> +  - |
+> +    bus {
+> +        #address-cells = <2>;
+> +        #size-cells = <2>;
+> +
+> +        edac@f2014050 {
+> +            compatible = "xlnx,versal-xilsem";
+> +            reg = <0x0 0xf2014050 0x0 0xc4>;
+> +        };
+> +    };
 
-Hi Takashi,
+One example is enough, they are the same. Drop the second.
 
-Thanks for the review. I'll drop the inline specifier in v2.
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
-Thanks,
+> +  - |
+> +    bus {
+> +        #address-cells = <2>;
+> +        #size-cells = <2>;
+> +
+> +        edac@f2014050 {
+> +            compatible = "xlnx,versal-net-xilsem";
+> +            reg = <0x0 0xf2014050 0x0 0xc4>;
+> +        };
+> +    };
 
-Lin
+
+Best regards,
+Krzysztof
