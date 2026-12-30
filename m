@@ -1,49 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798618001;
-	b=xCx0Pz8WMOcqHClhUv7pQPZWMTDTfys/LqRwwp392DDv68ji0eXbA/KeI0by7PLJCC9d
-	 KFlDj2qPFsLV90U14aGMueCyGeT4Jpaprmg2ikbt4ODpM7QJyPezA2XnyL0cTYn3wU1QF
-	 4OignfUQO+BpwVjmLkRiqL+D2zHBlRGyJCMP9XIIRUNUYaJiPnAu98KXX5lmXUtHWn6km
-	 YBdOAjmJIn3A9s4FdwWuKr1NOQ2kBof2Bj/YfK7LCJk/GWiuLW6KyhlPdP7fBFXdpxFAp
-	 TnZlEADoxRSFBCj7oabfpHobcZ94d2A4SlCU05wRKG8sS0PuJR4s0dZg52Vx71FmV/A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798618001;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Spam-Status:
-	 X-Spam-Checker-Version;
-	bh=hKzdfjsF/DsRRas4ZJ/ZVBW85nyBUHBGAlif2UYcrvQ=;
-	b=oB3ZI2yU4f6su4QojB+MkDdSQwVZlbbLJKidnzmbhII74L5+BQ6YWGWrpPCVbZEta2bt
-	 6x3NHoaDLApzDkX5+VcjeQF6n+nMw+ep5Ci8CPGTK1MhfgbJqVjEZPj941dodNGoyT7Pe
-	 r0RKhPYGIqt3xf7SQlkYEj9Qo3qnqMQH2wkzXovQsUXDtovT3A5Gkte3NNu3iwEMO9UHq
-	 BKhGGJDhl947iYNMrHHjyVQaqREw9WMt1CoBwVWJbs07PTiS6Dvjq3JWmHTgjJSy0vtMr
-	 INHtvXpwlMjTG0MBP15utee/557Ve2zAZQCxTKVm1O4qE2CVS8QnaVOJ24TgAicB2Fw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=MGxawpk+;
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 26790606A31F;
-	Wed, 30 Dec 2026 08:06:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26790606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.171
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798628228;
+	b=NhtWdY7cuh+PNhgtjkA/GujHbVlSHfbxZC1sNH2Tecmpf/nLvi1aFmsZH+iLB4bXgIgu
+	 Nl9tD2YyL/y0D0SJ+oDq+GT+895bBP1UOmwkCQG6tV5hUS6nFgCBh8qmBo6FiAbyDBlkf
+	 S3kObHRpbaGDxzHXbirUqvWorHMZ1rDt1esw4NP0BwbUdhPpQvoqFI5X7FW6HsjKv1BDu
+	 lNJl263TsU4Lc914Xfjf1gax/MTPD3kc/AE83Q8rjMpU+fLivk4e6xhSKNTxmRzqeEb2o
+	 cKxteWIQdRAnBBzzFlsVRJdd+EbLc4Fz9Ou4Iu55qjPU8T65mAhRCESbHd1whQebWag==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798628228;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=ef3HZxtv3jSCxsZdzXd2bJHKUYK3yE1+mOAXYb9/oh8=;
+	b=bGlFsPPK1vESoJevjlH/lfBcCqZWikxg5/glyL1b+lj3HJDsJPTuJpzQ2IWcUpvfPgC/
+	 a8T3wzdjoPZpmOJ2SE+sMiGp/rvBde24dTB1kwPK/CwuUF0p1eilS3kosKiruNBjojQRN
+	 7eMthwl5DJF2GMQwfEcR7Kq8R0siittgQ0PDusa0lDd9MDRIzOZn9n/e5C/4ZAjbsdxUy
+	 ezvmSvCTwV6Eyo47FyzREXi+yU+EnOJ3ehmDt2PQAYFBiw4vcBtn+LhDOS5qvYfygSpCa
+	 sPrn6lRfgcSHx01FvN5t38R2IZNv7LSyzjNTmSw3STyj6TPL1caMqFn1ss2ie+2+Azw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uJnx6Xoj;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.171
+Received: from mail-yw1-f171.google.com (mail-yw1-f171.google.com [209.85.128.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38574606A31F
+	for <linux-edac@vger.kernel.org>; Wed, 30 Dec 2026 10:57:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38574606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=MGxawpk+
-Received: from [192.168.0.7] (unknown [52.172.102.187])
-	by linux.microsoft.com (Postfix) with ESMTPSA id C309F20B7167;
-	Wed, 30 Dec 2026 00:06:32 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com C309F20B7167
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1798617995;
-	bh=hKzdfjsF/DsRRas4ZJ/ZVBW85nyBUHBGAlif2UYcrvQ=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=MGxawpk+nxhGX2yYWE4OXoYaNPXR1B50OXQ1TAAyvDqDl5tttwmTXptMm5EcQliDX
-	 RUfoPOcVvdcRSK9EZMFE7B+SdROsmjArCN/dKZkJ3uobP1Lk9KfRdIt1IluT7cLg3z
-	 sS+qEGR39CUPYgnh/SzyHX7/aVEsyeyM1nhGkHG0=
-Message-ID: <876fb8b4-a494-4741-bd7f-c51216c85a5b@linux.microsoft.com>
-Date: Wed, 30 Dec 2026 13:36:34 +0530
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uJnx6Xoj
+Received: by mail-yw1-f171.google.com with SMTP id 00721157ae682-8b4f4095a7aso59354377b3.0
+        for <linux-edac@vger.kernel.org>; Wed, 30 Dec 2026 02:57:07 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798628226; cv=none;
+        d=google.com; s=arc-20260327;
+        b=iaDNjlr4Qig69gf2Nea9h09s/JE1+gOMpOUQ60ikTX+8v/s743wNp0YXxsetZKfEf/
+         E/tPj/9nkh3Ats9YkDSa5TmFLYjB3AVrd3AmGpvYbEx9k9NQqFNzdEZ+pfI2l8Jjze0Q
+         C68kixu/fMZ1U3aLDCd5l5cNqXRcBHRn67IFoC/fKbzQIEncnLD3VEIwCMM3JKQzQx2F
+         YeTQNjUfwgtjJP+NlecjG+lvpwlvZMB+2SJZaJKVxc4Ugfp4fIOaR1dB/ey7FUe/rKL+
+         Tv/luxY92lxhX0nfBt2dg0XML6zlS5FFmgYHc+QNKGCdEtcDVeYYSQfsXBQc2O2UgYUy
+         VE9g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=ef3HZxtv3jSCxsZdzXd2bJHKUYK3yE1+mOAXYb9/oh8=;
+        fh=FQRbNFz1INzfWOVKPfz9Q3eDirfZSEwy/t3gwedlQG0=;
+        b=L8sbn0LqG8LvYgN5b3zaTdskeNok59HjTV+/ghIJYVg/M4jEYCQXocoqurtcY7NZDn
+         vip1qSmGWA8UPLseqqNsG8s383kRW6qco/N0MyzaTcuPjqLyHehgNuM0UBs9j04+uBLg
+         zfJTQwG4+UT0JTMjyR5y7XxALOwoeI6rK9cJlkgmJ+vYTyVNIqPltXZ+GaM7rMNRiI7u
+         3ZUJiHPkrkgNfbZXT2uKDCXFt1TkmJUn0DsaUH9yh0X718MSnK1/XdJs3VkH+1RwKWHF
+         HyQXdCJReO0LQPtCe9m3x9DPswjCxW3x3PV9+ebRsrvkJSfcqiTffPU5yIQx57xD5deS
+         aYuQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798628226; x=1799233026; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ef3HZxtv3jSCxsZdzXd2bJHKUYK3yE1+mOAXYb9/oh8=;
+        b=uJnx6Xoj8KZzhWxv7iZtxa0LqbN/4bzTZu6ZnPpqcVIuBfD0ZT0VwR+5ta+C1xzojK
+         g3Bw0ZavB4mQ5kib05VnVUGxFL4oe5iUX8cdIAGgy29IARnpHUDjD7ZNrkFZ6pl+hs/0
+         9QN7CrNzcXNe+ef7nd4JLeeCHwFLV/L0OaFGmZ6AlygJLeqXQEzhK7GlFYjEV8Vm3BmW
+         TT1nnRDQYtdl7SSJCA7UfT32jqEg+crmZgAbXlx482w4tzKEse6hViDTb04+ahOvxk4d
+         +kY/aKtETZOCeEUUYPLrGrlwJkYHQ8xZjlNjDQMY/8ovjAKqMA5ANi0tlNeK867G8NI+
+         48bQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798628226; x=1799233026;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ef3HZxtv3jSCxsZdzXd2bJHKUYK3yE1+mOAXYb9/oh8=;
+        b=BCo2ssjAoddmi8mygo9hSAOYysPuP9UvgcUiC5UlZltH0KAj5SDGyXA966LmY/bhP7
+         BbyXJn4UW+g00IlVxcHJracYXcqbPmO1xMnRNfPVkYvMCRL04gWDfSZwLrPYqplRmF89
+         syVUXZIV0xeqGIqKq0LNxdw9g5t5RbedXzYMGeknAUCpoFD9vx0h0YQ1LLKNlPo+8Jj0
+         wnhktX9JYXMOSlJjf++EtCx9z473hoXZSzJ8dXdHz33RiUGM5eiwrXnbEOW+tC6v+MN4
+         ce+1waGJFo92k96M6SMQsyWffp8ZJ9oxAOU9cftqtHTc4SXD7uYqyVedifRntRzdCCy0
+         7B4g==
+X-Forwarded-Encrypted: i=1; AL+hErG6wBqzxyFFo04ZUzbiqpxRhBdRSTeG3s9NbfPHfKshlC3AdnYlJShIH9K0o2Y/tPHyCEwDZuwGRxSE@vger.kernel.org
+X-Gm-Message-State: AB4q+uGt4rJsp5WNv+gW1UTBscbgvgVgxG0qH4g54zW8i2xeZi5smm+8
+	k9S8bIM2lmoEDn4WHNom8dUBLUmHUqMO7IfUF1Cff1JIR3DCs3vtQ7Cd0gJWIzoVvK4z5lGIs95
+	PW+MITXAQ9YbuSmW+VxqQbBbJni0vNjg=
+X-Gm-Gg: AZFdTZcYrAVnIo9DSFaCumN59pIA8CPqvKaKzYgt0UZS7EZVkaP5pJKBl9InG5oWwPp
+	6vXUfXBBSkBABul1o/7JN4Uon3VvMd7d9u7Mcc7aP38KhP6cSIrQa0mfNf5zOo1tuSg4mUdNFHP
+	gbSQ0D9BQxLwIwv4fHaf20fZVRqzuMLZXNZ7YwzeJQxc4Hlq/U48dSmWrBqMQJdr7j9dFizkeA3
+	wsnoZGWm/lGWUq78pzzIlLOfdk972dJMswPxXgn9pq9SR1Fg3rGlnJM0A1UuGFVFCFR8rHR+rDL
+	so5tDLwLr4LiURw6Xpq7P4gxVuQFJVo9dhAy73AgTRmc3l1RSvLuWzl87HENkF6QbY8Ca9SEIzO
+	nMT9acwNnjdVxov4/bw67C8YSmClw8lKI/MT6lC23lwQDeG9YMZyYoLzv9WM=
+X-Received: by 2002:a05:690c:f13:b0:8b9:3aae:c38 with SMTP id
+ 00721157ae682-8b93aae142amr55038927b3.16.1798628226150; Wed, 30 Dec 2026
+ 02:57:06 -0800 (PST)
 X-Mailing-List: linux-edac@vger.kernel.org
 List-Id: <linux-edac.vger.kernel.org>
 List-Post: <mailto:linux-edac@vger.kernel.org>
@@ -53,397 +104,238 @@ List-Unsubscribe: <mailto:linux-edac+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-edac+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7 3/6] EDAC/versalnet: Wait for RPMsg endpoint
- initialization
-To: Shubhrajyoti Datta <shubhrajyoti.datta@amd.com>,
- linux-edac@vger.kernel.org
-Cc: git@amd.com, haydenrinn@microsoft.com, shubhrajyoti.datta@gmail.com,
- srivatsa@csail.mit.edu, michal.simek@amd.com,
- Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>,
- Borislav Petkov <bp@alien8.de>, Tony Luck <tony.luck@intel.com>,
- linux-kernel@vger.kernel.org
 References: <20261229074327.1526185-1-shubhrajyoti.datta@amd.com>
- <20261229074327.1526185-4-shubhrajyoti.datta@amd.com>
-Content-Language: en-US
-From: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
-In-Reply-To: <20261229074327.1526185-4-shubhrajyoti.datta@amd.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+ <20261229074327.1526185-2-shubhrajyoti.datta@amd.com> <20261230004507.GCazRUE8lrsYnTXgcN@fat_crate.local>
+In-Reply-To: <20261230004507.GCazRUE8lrsYnTXgcN@fat_crate.local>
+From: Shubhrajyoti Datta <shubhrajyoti.datta@gmail.com>
+Date: Wed, 30 Dec 2026 16:26:55 +0530
+X-Gm-Features: Aa3M54qxxBQjCBZK1FSv1IHfe4rzMyBVcp7LNqPDoQ_Wm7J7AM8PwbGEu-eCiMo
+Message-ID: <CAKfKVtE6_VX7hDbK5AtYz-pySBzgFwCVv23QXW85bAxSWtc9aw@mail.gmail.com>
+Subject: Re: [PATCH v7 1/6] EDAC/versalnet: Fix NULL pointer dereference in mc_remove()
+To: Borislav Petkov <bp@alien8.de>
+Cc: Shubhrajyoti Datta <shubhrajyoti.datta@amd.com>, linux-edac@vger.kernel.org, git@amd.com, 
+	haydenrinn@microsoft.com, ptsm@linux.microsoft.com, srivatsa@csail.mit.edu, 
+	michal.simek@amd.com, Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>, 
+	Tony Luck <tony.luck@intel.com>, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
+On Wed, Dec 30, 2026 at 6:15=E2=80=AFAM Borislav Petkov <bp@alien8.de> wrot=
+e:
+>
+> On Tue, Dec 29, 2026 at 01:12:42PM +0530, Shubhrajyoti Datta wrote:
+> > The number of enabled DDR controllers varies per platform, and the driv=
+er
+> > registers EDAC instances only for those that are present. Teardown assu=
+mes
+> > all of them were registered, so unbinding the driver on a platform with
+> > fewer controllers dereferences a NULL pointer.
+> > Detect the number of enabled controllers during probe and use that coun=
+t
+> > consistently for registration, teardown and error reporting.
+> > Enabled controllers are contiguous, and probe fails with -ENODEV when t=
+he
+> > platform reports none.
+> > Also remove a comment about finding and registering the first enabled
+> > device as it does not describe the current code.
+> >
+> > Fixes the below crash
+> >
+> > Call trace:
+> >   mc_remove+0x34/0xa0
+> >   platform_remove+0x28/0x68
+> >   device_remove+0x48/0x7c
+> >   device_release_driver_internal+0x1c8/0x220
+> >   device_driver_detach+0x18/0x3c
+> >   unbind_store+0xb0/0xbc
+> >   drv_attr_store+0x24/0x38
+> >   sysfs_kf_write+0x44/0x54
+> >   kernfs_fop_write_iter+0x11c/0x1e4
+> >   vfs_write+0x188/0x2c4
+> >   ksys_write+0x68/0x104
+> >   __arm64_sys_write+0x18/0x24
+> >   invoke_syscall.constprop.0+0x4c/0x114
+> >   el0_svc_common.constprop.0+0x38/0xd8
+> >   do_el0_svc+0x1c/0x28
+> >   el0_svc+0x24/0x60
+> >   el0t_64_sync_handler+0x120/0x12c
+> >   el0t_64_sync+0x174/0x178
+>
+> No need for that splat - it is clear what happens.
+>
+> > Cc: stable@vger.kernel.org
+> > Fixes: d5fe2fec6c40 ("EDAC: Add a driver for the AMD Versal NET DDR con=
+troller")
+> > Reviewed-by: Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>
+> > Signed-off-by: Shubhrajyoti Datta <shubhrajyoti.datta@amd.com>
+> > ---
+> >
+> > (no changes since v6)
+> >
+> > Changes in v6:
+> > Add reviewed by tag
+> > Reordered from 3/7
+> >
+> > Changes in v5:
+> > Exit the loop at the first occurrence of the disabled controller
+> > Rename the variable dt to dtype
+> >
+> > Changes in v4:
+> > Remove a comment as we are not registering only one controller
+> > Update the commit message
+> > Reorder to 2/7 from 6/7 as it is a standalone fix.
+> >
+> > Changes in v3:
+> > Update the commit message
+> > update the numctrl check
+> > implement get_dtype
+> >
+> > Changes in v2:
+> > Adding the device tree parameter was suggested in the review in v1
+> > https://lore.kernel.org/all/34ffba5a-8e9a-49b9-9e36-c31d0e4369f8@amd.co=
+m/
+> >
+> >  drivers/edac/versalnet_edac.c | 70 +++++++++++++++++++++++------------
+> >  1 file changed, 47 insertions(+), 23 deletions(-)
+> >
+> > diff --git a/drivers/edac/versalnet_edac.c b/drivers/edac/versalnet_eda=
+c.c
+> > index f9bcb3f978ec..9b1e1b38c032 100644
+> > --- a/drivers/edac/versalnet_edac.c
+> > +++ b/drivers/edac/versalnet_edac.c
+> > @@ -138,6 +138,7 @@ struct ecc_status {
+> >   * struct mc_priv - DDR memory controller private instance data.
+> >   * @message:         Buffer for framing the event specific info.
+> >   * @stat:            ECC status information.
+> > + * @num_ctrl:                Number of DDR memory controllers.
+> >   * @error_id:                The error id.
+> >   * @error_level:     The error level.
+> >   * @dwidth:          Width of data bus excluding ECC bits.
+> > @@ -151,6 +152,7 @@ struct ecc_status {
+> >  struct mc_priv {
+> >       char message[256];
+> >       struct ecc_status stat;
+> > +     u32 num_ctrl;
+>
+> You're adding that here but...
+>
+> >       u32 error_id;
+> >       u32 error_level;
+> >       u32 dwidth;
+>
+> ... there's:
+>
+>         struct mem_ctl_info *mci[NUM_CONTROLLERS];
+>
+> NUM_CONTROLLERS needs to go. You can't just iterate up to priv->num_ctrl
+> sometimes and sometimes up to NUM_CONTROLLERS.
+>
+> Especially the loop in setup_mcdi() which looks forgotten and probably is
+> another bug.
+later in the series
+https://lore.kernel.org/all/20261229074327.1526185-4-shubhrajyoti.datta@amd=
+.com/
 
+that loop is removed from setup_mcdi and moved to probe
+>
+> If anything, this macro should be called MAX_NUM_MCS and should be used
+> exactly once in the probe function.
+>
+> > @@ -435,7 +437,7 @@ static void handle_error(struct mc_priv  *priv, str=
+uct ecc_status *stat,
+> >       phys_addr_t pfn;
+> >       int err;
+> >
+> > -     if (WARN_ON_ONCE(ctl_num >=3D NUM_CONTROLLERS))
+> > +     if (WARN_ON_ONCE(ctl_num >=3D priv->num_ctrl))
+> >               return;
+> >
+> >       mci =3D priv->mci[ctl_num];
+> > @@ -646,7 +648,7 @@ static int rpmsg_cb(struct rpmsg_device *rpdev, voi=
+d *data,
+> >               p =3D &mc_priv->stat;
+> >               memset(p, 0, sizeof(struct ecc_status));
+> >               p->error_type =3D MC5_ERR_TYPE_CE;
+> > -             for (i =3D 0 ; i < NUM_CONTROLLERS; i++) {
+> > +             for (i =3D 0 ; i < mc_priv->num_ctrl; i++) {
+> >                       if (get_ddr_info(&mc_priv->regs[i * REGS_PER_CONT=
+ROLLER], mc_priv)) {
+> >                               adec_data =3D mc_priv->adec + ADEC_NUM * =
+i;
+> >                               handle_error(mc_priv, &mc_priv->stat, i, =
+adec_data);
+> > @@ -657,7 +659,7 @@ static int rpmsg_cb(struct rpmsg_device *rpdev, voi=
+d *data,
+> >               p =3D &mc_priv->stat;
+> >               memset(p, 0, sizeof(struct ecc_status));
+> >               p->error_type =3D MC5_ERR_TYPE_UE;
+> > -             for (i =3D 0 ; i < NUM_CONTROLLERS; i++) {
+> > +             for (i =3D 0 ; i < mc_priv->num_ctrl; i++) {
+> >                       if (get_ddr_info(&mc_priv->regs[i * REGS_PER_CONT=
+ROLLER], mc_priv)) {
+> >                               adec_data =3D mc_priv->adec + ADEC_NUM * =
+i;
+> >                               handle_error(mc_priv, &mc_priv->stat, i, =
+adec_data);
+> > @@ -775,38 +777,46 @@ static void remove_one_mc(struct mc_priv *priv, i=
+nt i)
+> >       device_unregister(dev);
+> >  }
+> >
+> > -static int init_one_mc(struct mc_priv *priv, struct platform_device *p=
+dev, int i)
+> > +static enum dev_type get_dtype(struct mc_priv *priv, int i)
+> >  {
+> > -     u32 num_chans, rank, dwidth, config;
+> > -     struct edac_mc_layer layers[2];
+> > -     struct mem_ctl_info *mci;
+> > -     struct device *dev;
+> > -     enum dev_type dt;
+> > -     int rc;
+> > +     enum dev_type dtype;
+> > +     u32 dwidth, config;
+> >
+> >       config =3D priv->adec[CONF + i * ADEC_NUM];
+> > -     num_chans =3D FIELD_GET(MC5_NUM_CHANS_MASK, config);
+> > -     rank =3D 1 << FIELD_GET(MC5_RANK_MASK, config);
+> >       dwidth =3D FIELD_GET(MC5_BUS_WIDTH_MASK, config);
+> >
+> >       switch (dwidth) {
+> >       case XDDR5_BUS_WIDTH_16:
+> > -             dt =3D DEV_X16;
+> > +             dtype =3D DEV_X16;
+> >               break;
+> >       case XDDR5_BUS_WIDTH_32:
+> > -             dt =3D DEV_X32;
+> > +             dtype =3D DEV_X32;
+> >               break;
+> >       case XDDR5_BUS_WIDTH_64:
+> > -             dt =3D DEV_X64;
+> > +             dtype =3D DEV_X64;
+> >               break;
+> >       default:
+> > -             dt =3D DEV_UNKNOWN;
+> > +             dtype =3D DEV_UNKNOWN;
+> >       }
+> >
+> > -     if (dt =3D=3D DEV_UNKNOWN)
+> > -             return 0;
+> > +     return dtype;
+> > +}
+>
+> The changes to get_dtype() need to be in a separate, pre-patch.
 
-On 29-12-2026 13:12, Shubhrajyoti Datta wrote:
-> From: Hayden Rinn <haydenrinn@microsoft.com>
-> 
-> The rpmsg endpoint can be used before rpmsg_probe() completes, and
-> can race with asynchronous rpmsg_remove() teardown (e.g. R5 crash
-> or shutdown), both leading to use of an uninitialized or freed
-> endpoint.
-> 
-> Add a completion so mc_probe() waits for the endpoint, and a
-> "ready" flag so rpmsg_cb() drops DDRMC events until mci/adec are
-> set up. Add ept_lock to serialize endpoint access
-> across mcdi_request(), rpmsg_probe(), and rpmsg_remove(), clearing
-> them on removal if the channel is down.
-> 
-> Split setup_mcdi() so that only MCDI allocation and initialization are
-> performed before RPMsg registration. Update the error paths to match
-> the new initialization order, ensuring resources are released in
-> reverse order of acquisition and wait for the endpoint before
-> issuing any MCDI request. This fixes a  kernel crash where
-> mc_probe() would send on an endpoint that rpmsg_probe()
-> had not yet created. While at it also update a print message.
-> 
-> Additionally, use rpdev->ept instead of creating a second endpoint
-> in rpmsg_probe(). The rpmsg core already manages the lifecycle of
-> rpdev->ept, making explicit endpoint creation and destruction
-> unnecessary.
-> 
-> Cc: stable@vger.kernel.org
-> Fixes: d5fe2fec6c40 ("EDAC: Add a driver for the AMD Versal NET DDR controller")
-> Signed-off-by: Hayden Rinn <haydenrinn@microsoft.com>
-> Reviewed-by: Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>
-> Co-developed-by: Shubhrajyoti Datta <shubhrajyoti.datta@amd.com>
-> Signed-off-by: Shubhrajyoti Datta <shubhrajyoti.datta@amd.com>
-> ---
-> 
-> Changes in v7:
-> Merge the removal of the endpoint to this patch
-> Use the local copy instead of re-reading
-> [Medium] EDAC/versalnet: DMA double-fetch between msg_is_valid() and
->    rpmsg_cb()
-> 
-> Changes in v6:
-> Reordered from 6/7
-> 
-> Changes in v5:
-> Update the commit message and add the reviewed by tag
-> 
-> Changes in v4:
-> Move the "ready" check from rpmsg_cb() to msg_is_valid(), limited to  CE/UE
-> Shorten kernel-doc for @ept_lock and @rpmsg_ready
-> 
-> Changes in v3:
-> Update the kfree sequence
-> Squash the "EDAC/versalnet: Wait for RPMsg endpoint initialization"
-> 
-> Changes in v2:
-> Patch addition for the rpmsg endpoint race
-> 
->   drivers/edac/versalnet_edac.c | 133 ++++++++++++++++++++++------------
->   1 file changed, 86 insertions(+), 47 deletions(-)
-> 
-> diff --git a/drivers/edac/versalnet_edac.c b/drivers/edac/versalnet_edac.c
-> index a97ad789b1ef..16d7e6081f45 100644
-> --- a/drivers/edac/versalnet_edac.c
-> +++ b/drivers/edac/versalnet_edac.c
-> @@ -5,8 +5,10 @@
->    */
->   
->   #include <linux/cdx/edac_cdx_pcol.h>
-> +#include <linux/completion.h>
->   #include <linux/edac.h>
->   #include <linux/module.h>
-> +#include <linux/mutex.h>
->   #include <linux/of_device.h>
->   #include <linux/ras.h>
->   #include <linux/remoteproc.h>
-> @@ -148,8 +150,11 @@ struct ecc_status {
->    * @regs:		The registers sent on the rpmsg.
->    * @adec:		Address decode registers.
->    * @mci:		Memory controller interface.
-> - * @ept:		rpmsg endpoint.
-> + * @ept_lock:		Protects concurrent endpoint access.
-> + * @rpmsg_ready:	Completion signaled once rpmsg_probe() has completed successfully.
->    * @mcdi:		The mcdi handle.
-> + * @dev:		Platform device backing this driver instance.
-> + * @ready:		Flag set once VersalNet edac is initialised.
->    */
->   struct mc_priv {
->   	char message[256];
-> @@ -162,8 +167,11 @@ struct mc_priv {
->   	u32 regs[REG_MAX];
->   	u32 adec[ADEC_MAX];
->   	struct mem_ctl_info *mci[NUM_CONTROLLERS];
-> -	struct rpmsg_endpoint *ept;
-> +	struct mutex ept_lock; /* Protects endpoint */
-> +	struct completion rpmsg_ready;
->   	struct cdx_mcdi *mcdi;
-> +	struct device *dev;
-> +	bool ready;
->   };
->   
->   /*
-> @@ -512,6 +520,12 @@ static void mc_init(struct mem_ctl_info *mci, struct device *dev)
->   
->   #define to_mci(k) container_of(k, struct mem_ctl_info, dev)
->   
-> +static struct rpmsg_device_id amd_rpmsg_id_table[] = {
-> +	{ .name = RPMSG_CHAN_NAME },
-> +	{ },
-> +};
-> +MODULE_DEVICE_TABLE(rpmsg, amd_rpmsg_id_table);
-> +
->   static unsigned int mcdi_rpc_timeout(struct cdx_mcdi *cdx, unsigned int cmd)
->   {
->   	return MCDI_RPC_TIMEOUT;
-> @@ -521,9 +535,23 @@ static void mcdi_request(struct cdx_mcdi *cdx,
->   			 const struct cdx_dword *hdr, size_t hdr_len,
->   			 const struct cdx_dword *sdu, size_t sdu_len)
->   {
-> +	struct mc_priv *mc_priv = (struct mc_priv *)amd_rpmsg_id_table[0].driver_data;
->   	void *send_buf;
->   	int ret;
->   
-> +	guard(mutex)(&mc_priv->ept_lock);
-> +
-> +	/*
-> +	 * The rpmsg channel can be torn down asynchronously (e.g. the R5
-> +	 * remote processor crashing or being shut down) by rpmsg_remove(),
-> +	 * which clears the endpoint under this same lock. Bail out instead
-> +	 * of sending on a destroyed endpoint.
-> +	 */
-> +	if (!cdx->ept) {
-> +		dev_err(mc_priv->dev, "Dropping rpmsg send, channel is down\n");
-> +		return;
-> +	}
-> +
->   	send_buf = kzalloc(hdr_len + sdu_len, GFP_KERNEL);
->   	if (!send_buf)
->   		return;
-> @@ -533,7 +561,7 @@ static void mcdi_request(struct cdx_mcdi *cdx,
->   
->   	ret = rpmsg_send(cdx->ept, send_buf, hdr_len + sdu_len);
->   	if (ret)
-> -		dev_err(&cdx->rpdev->dev, "Failed to send rpmsg data: %d\n", ret);
-> +		dev_err(mc_priv->dev, "Failed to send rpmsg data: %d\n", ret);
->   
->   	kfree(send_buf);
->   }
-> @@ -563,7 +591,7 @@ static void get_ddr_config(u32 index, u32 *buffer, struct cdx_mcdi *amd_mcdi)
->   static int setup_mcdi(struct mc_priv *mc_priv)
->   {
->   	struct cdx_mcdi *amd_mcdi;
-> -	int ret, i;
-> +	int ret;
->   
->   	amd_mcdi = kzalloc_obj(*amd_mcdi);
->   	if (!amd_mcdi)
-> @@ -576,12 +604,8 @@ static int setup_mcdi(struct mc_priv *mc_priv)
->   		return ret;
->   	}
->   
-> -	amd_mcdi->ept = mc_priv->ept;
->   	mc_priv->mcdi = amd_mcdi;
->   
-> -	for (i = 0; i < NUM_CONTROLLERS; i++)
-> -		get_ddr_config(i, &mc_priv->adec[ADEC_NUM * i], amd_mcdi);
-> -
->   	return 0;
->   }
->   
-> @@ -590,9 +614,12 @@ static const guid_t amd_versalnet_guid = GUID_INIT(0x82678888, 0xa556, 0x44f2,
->   						 0x8c, 0x5b, 0xec);
->   
->   static bool msg_is_valid(struct rpmsg_device *rpdev, struct mc_priv *mc_priv,
-> -			 const u32 *result, int len)
-> +			 const u32 *result, int len,
-> +			 u32 *out_total, u32 *out_length, u32 *out_offset,
-> +			 u32 *out_error_id)
->   {
->   	u32 total, length, offset, error_id, expected;
-> +	bool ready;
->   
->   	if (len < ERROR_DATA * sizeof(u32)) {
->   		dev_warn_ratelimited(&rpdev->dev,
-> @@ -620,6 +647,15 @@ static bool msg_is_valid(struct rpmsg_device *rpdev, struct mc_priv *mc_priv,
->   	}
->   
->   	if (error_id == MC5_ERR_ID_CE || error_id == MC5_ERR_ID_UE) {
-> +		/* Wait for memory controller initialization before handling CE/UE errors. */
-> +		ready = smp_load_acquire(&mc_priv->ready);
-> +		if (!ready) {
-> +			dev_warn_ratelimited(&rpdev->dev,
-> +					     "Rejecting error ID %u: memory controllers not initialized yet\n",
-> +					     error_id);
-> +			return false;
-> +		}
-> +
->   		expected = mc_priv->num_ctrl * REGS_PER_CONTROLLER;
->   		if (total < expected) {
->   			dev_warn_ratelimited(&rpdev->dev,
-> @@ -629,15 +665,20 @@ static bool msg_is_valid(struct rpmsg_device *rpdev, struct mc_priv *mc_priv,
->   		}
->   	}
->   
-> +	*out_total    = total;
-> +	*out_length   = length;
-> +	*out_offset   = offset;
-> +	*out_error_id = error_id;
-> +
->   	return true;
->   }
->   
->   static int rpmsg_cb(struct rpmsg_device *rpdev, void *data,
->   		    int len, void *priv, u32 src)
->   {
-> -	struct mc_priv *mc_priv = dev_get_drvdata(&rpdev->dev);
-> +	struct mc_priv *mc_priv = (struct mc_priv *)amd_rpmsg_id_table[0].driver_data;
-> +	u32 total, length, offset, error_id;
->   	const guid_t *sec_type = &guid_null;
-> -	u32 length, offset, error_id;
->   	u32 *result = (u32 *)data;
->   	struct ecc_status *p;
->   	int i, j, k, sec_sev;
-> @@ -655,15 +696,13 @@ static int rpmsg_cb(struct rpmsg_device *rpdev, void *data,
->   		return 0;
->   	}
->   
-> -	if (!msg_is_valid(rpdev, mc_priv, result, len)) {
-> +	if (!msg_is_valid(rpdev, mc_priv, result, len,
-> +			  &total, &length, &offset, &error_id)) {
->   		mc_priv->part_len = 0;
->   		return 0;
->   	}
->   
->   	sec_sev = result[ERROR_LEVEL];
-> -	error_id = result[ERROR_ID];
-> -	length = result[MSG_ERR_LENGTH];
-> -	offset = result[MSG_ERR_OFFSET];
->   
->   	/*
->   	 * The data can come in two stretches. Construct the regs from two
-> @@ -676,13 +715,13 @@ static int rpmsg_cb(struct rpmsg_device *rpdev, void *data,
->   		mc_priv->regs[k] = result[j];
->   	}
->   
-> -	if (result[TOTAL_ERR_LENGTH] > length) {
-> +	if (total > length) {
->   		if (!mc_priv->part_len)
->   			mc_priv->part_len = length;
->   		else
->   			mc_priv->part_len += length;
->   
-> -		if (mc_priv->part_len < result[TOTAL_ERR_LENGTH])
-> +		if (mc_priv->part_len < total)
->   			return 0;
->   		mc_priv->part_len = 0;
->   	}
-> @@ -765,46 +804,33 @@ static int rpmsg_cb(struct rpmsg_device *rpdev, void *data,
->   		 "[VERSAL_EDAC_ERR_ID: %d] Error type: %s", error_id, err_str);
->   
->   	/* Convert to bytes */
-> -	length = result[TOTAL_ERR_LENGTH] * 4;
-> +	length = total * 4;
->   	log_non_standard_event(sec_type, &amd_versalnet_guid, mc_priv->message,
->   			       sec_sev, (void *)&mc_priv->regs, length);
->   
->   	return 0;
->   }
->   
-> -static struct rpmsg_device_id amd_rpmsg_id_table[] = {
-> -	{ .name = RPMSG_CHAN_NAME },
-> -	{ },
-> -};
-> -MODULE_DEVICE_TABLE(rpmsg, amd_rpmsg_id_table);
-> -
->   static int rpmsg_probe(struct rpmsg_device *rpdev)
->   {
-> -	struct rpmsg_channel_info chinfo = {
-> -		.src	= RPMSG_ADDR_ANY,
-> -		.dst	= rpdev->dst,
-> -		.name	= RPMSG_CHAN_NAME,
-> -	};
-> -	struct mc_priv *pg;
-> -
-> -	pg = (struct mc_priv *)amd_rpmsg_id_table[0].driver_data;
-> +	struct mc_priv *pg = (struct mc_priv *)amd_rpmsg_id_table[0].driver_data;
->   
-> -	pg->ept = rpmsg_create_ept(rpdev, rpmsg_cb, NULL, chinfo);
-> -	if (!pg->ept)
-> -		return dev_err_probe(&rpdev->dev, -ENXIO, "Failed to create ept for channel %s\n",
-> -				     chinfo.name);
-> +	scoped_guard(mutex, &pg->ept_lock) {
-> +		pg->mcdi->ept = rpdev->ept;
-> +	}
->   
-> -	dev_set_drvdata(&rpdev->dev, pg);
-> +	complete_all(&pg->rpmsg_ready);
->   
->   	return 0;
->   }
->   
->   static void rpmsg_remove(struct rpmsg_device *rpdev)
->   {
-> -	struct mc_priv *mc_priv = dev_get_drvdata(&rpdev->dev);
-> +	struct mc_priv *mc_priv = (struct mc_priv *)amd_rpmsg_id_table[0].driver_data;
->   
-> -	rpmsg_destroy_ept(mc_priv->ept);
-> -	dev_set_drvdata(&rpdev->dev, NULL);
-> +	scoped_guard(mutex, &mc_priv->ept_lock) {
-> +		mc_priv->mcdi->ept = NULL;
-> +	}
->   }
->   
->   static struct rpmsg_driver amd_rpmsg_driver = {
-> @@ -981,21 +1007,31 @@ static int mc_probe(struct platform_device *pdev)
->   		goto err_alloc;
->   	}
->   
-> +	priv->dev = &pdev->dev;
-> +	mutex_init(&priv->ept_lock);
-> +	init_completion(&priv->rpmsg_ready);
->   	amd_rpmsg_id_table[0].driver_data = (kernel_ulong_t)priv;
->   
-> +	rc = setup_mcdi(priv);
-> +	if (rc)
-> +		goto err_alloc;
-> +
->   	rc = register_rpmsg_driver(&amd_rpmsg_driver);
->   	if (rc) {
->   		edac_printk(KERN_ERR, EDAC_MC, "Failed to register RPMsg driver: %d\n", rc);
-> -		goto err_alloc;
-> +		goto err_reg;
->   	}
->   
-> -	rc = setup_mcdi(priv);
-> -	if (rc)
-> -		goto err_unreg;
-> +	if (!wait_for_completion_timeout(&priv->rpmsg_ready, MCDI_RPC_TIMEOUT)) {
-> +		dev_err(&pdev->dev, "Timed out waiting for RPMsg endpoint\n");
-> +		rc = -ENODEV;
-> +		goto err_init;
-> +	}
->   
->   	priv->mcdi->r5_rproc = rp;
->   
->   	for (i = 0; i < NUM_CONTROLLERS; i++) {
-> +		get_ddr_config(i, &priv->adec[ADEC_NUM * i], priv->mcdi);
->   		dtype = get_dtype(priv, i);
->   		if (dtype == DEV_UNKNOWN)
->   			break;
-> @@ -1012,15 +1048,18 @@ static int mc_probe(struct platform_device *pdev)
->   	if (rc)
->   		goto err_init;
->   
-> +	/* Flag the driver is initialised and ready to process DDR events */
-> +	smp_store_release(&priv->ready, true);
-> +
->   	return 0;
->   
->   err_init:
-> +	unregister_rpmsg_driver(&amd_rpmsg_driver);
-> +
-> +err_reg:
->   	cdx_mcdi_finish(priv->mcdi);
->   	kfree(priv->mcdi);
->   
-> -err_unreg:
-> -	unregister_rpmsg_driver(&amd_rpmsg_driver);
-> -
->   err_alloc:
->   	rproc_shutdown(rp);
->   
+Will make it a seperate patch.
 
-Reviewed-by: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
+>
+> Also, you can save the dtype into mc_priv so that you don't have to call =
+that
+> function every time but call it only once, on probe.
+>
+> Thx.
+>
+> --
+> Regards/Gruss,
+>     Boris.
+>
+> https://people.kernel.org/tglx/notes-about-netiquette
