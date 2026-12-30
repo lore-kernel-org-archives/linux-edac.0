@@ -1,80 +1,149 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798591529;
-	b=5MZBp/IedAxmRyX9oEKql6NoHkXHFgA9TRj/A2UNAghjwKykvME86SxiNbKH9+v131Jw
-	 pKwidlo+W6gWH8kBZ/E2LG+fASNXxJVeMRl3V96tMELy9G+mjNveKJ0e45GjRj3ZCgd3W
-	 rI6MzjY8NWg1+Ki4AcBjO0nwe5m9tLevSu37kKJ7s3uDPhNMz+uJO4xQ7qFFBC10HwXr0
-	 7BWESXKOQP8KFPGOInM4EvEwhZIa26zx7SaQ5iHpYWhHaGO1oynGbq71T6ZTmdcMSTGyE
-	 eAD5XCom5ss9jY1mYigvanPAhTIsRP4Njlie0q84pyuHWwNhOKrTvF3VhIpY2oTGclw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798591529;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=f4wL8UqlON0o3hMfUc+nadZcLvvCLUmnjcFSsY2l85E=;
-	b=yxj2HbQ6DdlGPg0y6vmszRH1m6NR/Gra5tweUACUhOFJhWRObyw0htHYiguiRe5X2vIW
-	 VuN/XXJpT6igoREp2uC3AqQKB6+wP0XOk5gMg50rer4Gpapka4rvM1gvmrH5L/mrJgHtw
-	 do2HdyfOUW4knqq0mVKTktjNDRw2YYhjpevc+QjPJMKzLshZrNDkT+jTE10ODKLQ0rMqI
-	 K5S2kN/Qhq1ORXrX0jZKbBd0ubwE+LL6jZF8cEQyOFxWn2pjdFmTMJ3kTF8hjtyx9xggC
-	 C5ON+Ot63AVms4UmhaQODSL1xu3uZ7ivQs2g1Mmj57MoB/ONPxlPZEuHI3LE3unR77g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=alien8.de;
-	spf=pass smtp.mailfrom=alien8.de;
-	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=PMdKXquf;
-	arc=none smtp.remote-ip=65.109.113.108
-Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=139.219.146.134
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798610271;
+	b=zNKuRGDoqa8orRWMRChK1cePgtth7RX1xOkCFb66ycmFqMjpdX44bycjj3QyKLj6sTZd
+	 9OHmOWmxEDcSvJ4QNNR/h58Y+ziFBh4ihsI/F4PsApmEqbzzkGkf2myx4Y4rjvOj5eS31
+	 EplcwDL3V8BqXcAX1HpurHQ8f4d17IKlRFMx1Nikxua64qgVGyFjElw6pA0vx59Skrunl
+	 V4dMsE714P7UU3yIm7XGWmjcDdV+AWQs7IOsW+GYTYfVtw0vq9oPJCkAAR/XDG4NJdMCq
+	 nW8V5XZhP55w+h4i5lomMzm3GMDyBnL3RO6smX0SnzOckC6T0zJ1IWCcQzDR1fHD7jA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798610271;
+	h=DMARC-Filter:Received:Received:From:To:CC:Subject:Thread-Topic:
+	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
+	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=aAh+ZJOuU/bk+qfoPhfVk3I88vhmSe7rUqRRy3QBvDI=;
+	b=nXZbJTTF6BVHtkSoVWNxJhw9T6BBhXfuKg4pVW5XHxzxddaVZYcjL0BrBs5/4upc+QEO
+	 r841j5x8kHss9AgEklsEEX3kr+s++/LPgZUoMTwKzJVeRN+xY7NgG9E6oiB1L+OsMBJYf
+	 9GQu39lNTqcTa5GT+8mwlfH4Bbyqov+B+fIPi46ITCFXVcycAuFTyqzLTg2jFf8hxPXF4
+	 1z21Yg+fCIjNMC4qeSS7CHRhQMjL9iNXGNUnWPq1paGQHq1fJA0oWc6qeYXYqdvZDPrU/
+	 CQkZfd1+24TvfEr9V8TgQNi9SIpQDk2oZ/5vivToj5yf5FuMVK2gwddAYhf4Bilkftw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=starfivetech.com;
+	spf=pass smtp.mailfrom=starfivetech.com;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=139.219.146.134
+Received: from CHN02-SH0-obe.outbound.protection.partner.outlook.cn (mail-sh0chn02on2134.outbound.protection.partner.outlook.cn [139.219.146.134])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B861606A31F;
-	Wed, 30 Dec 2026 00:45:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B861606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=PMdKXquf
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 5D74440E04AA;
-	Wed, 30 Dec 2026 00:45:26 +0000 (UTC)
-X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
-Authentication-Results: mail.alien8.de (amavisd-new); dkim=pass (4096-bit key)
-	header.d=alien8.de
-Received: from mail.alien8.de ([127.0.0.1])
-	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
-	with ESMTP id 0F6uZ5FncnWM; Wed, 30 Dec 2026 00:45:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
-	t=1798591522; bh=f4wL8UqlON0o3hMfUc+nadZcLvvCLUmnjcFSsY2l85E=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=PMdKXquf13nxh59d/SyJPHJu+RwyUQvjjWbJz+QxvZ0iQizJTPRUJK+AYqGPwBzTU
-	 09gELocn9rGh/hudLyCORcEIBansJnlU1EVKFHAkXNrGXuvbzGMSgBMm04CFPCQORM
-	 qtLP4Q0lCQKdRLBm1kEsVfD/QncDzZSq9uiGFIwM2kHOc3CtBm+SBk0tBaA6gzWpxW
-	 6ocHIR2F0KmwqC71CYT+8Bwp/wfai2tma5LQex6k3lQRzZ3b7Q1exwmCEWoTQUQh/K
-	 bBqPxjn1EuMMfHxYhQoNkV+dstJgB+47b7CkdeVPhnG9KqQDLNEhen1G3P9cdwK7kS
-	 WMT9jtxQ3UyHY5d++StOn8x+Qlvug/wZPLWpQnRbT107nLhf/CKT9Co7EoGOxL5Y0b
-	 rs4SPQh7PDnPIP0liSd3j3g/mNfMTasfGeiIED9RBEEB9k1WYElevk2OTAwPaDjBKV
-	 DO6nlvFmHtTm9VgmQl1IWUiY8GXqU7Jy9Xk1n+pyvQqf96861dhtwNe0xXvImECCWs
-	 TqoXQ+DCo62KVpJkAo4BJguoP15LN44mEOxYZ5nhbo478O95bDMOH1yCj/Ez+Fy+nB
-	 Kg6l1xEdisMChsyfwkyp+j40hknxxCdS6yXizPfKjUUALt7gO06kc6RgXcNV1n16YN
-	 c1meFzxyMzuLVgm2Q+2IQDGg=
-Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::2b])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
-	(No client certificate requested)
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id C793040E01CD;
-	Wed, 30 Dec 2026 00:45:10 +0000 (UTC)
-Date: Tue, 29 Dec 2026 16:45:07 -0800
-From: Borislav Petkov <bp@alien8.de>
-To: Shubhrajyoti Datta <shubhrajyoti.datta@amd.com>
-Cc: linux-edac@vger.kernel.org, git@amd.com, haydenrinn@microsoft.com,
-	shubhrajyoti.datta@gmail.com, ptsm@linux.microsoft.com,
-	srivatsa@csail.mit.edu, michal.simek@amd.com,
-	Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>,
-	Tony Luck <tony.luck@intel.com>, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v7 1/6] EDAC/versalnet: Fix NULL pointer dereference in
- mc_remove()
-Message-ID: <20261230004507.GCazRUE8lrsYnTXgcN@fat_crate.local>
-References: <20261229074327.1526185-1-shubhrajyoti.datta@amd.com>
- <20261229074327.1526185-2-shubhrajyoti.datta@amd.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE72B606A31F;
+	Wed, 30 Dec 2026 05:57:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE72B606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=starfivetech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=starfivetech.com
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
+ b=jdu9EW9wJonC0owILaW6yJsxDD/lOVjKI9nbFKI/eFqjpk4bq/yaUM33Q+BLFv70w0ykWWBNLaiyV0GiqPucgeAtF+BkYd6I6AWzAnITQUoU8ARDboZzLJiYqeOpKDADjV6VtUQziCjuRpyuznyBDnzVsEVyvkKzQ5NPsAmHdn0+S8/vvmR2hGLP3ciRQn29ROXZzAMoQaXg6xQHhNdr0d6+IACrZIMHU27GK7cqaz0LqQF9s5ukd4ZUKcdC+oHo8ue4qhp7nlbp5drwtgxjCEEbkPvfG03rcutWxRMKy7GYKa7owkhJ1AMC3rGymuQxUCc1l242/W+SYHkIdt5+8Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector9901;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=aAh+ZJOuU/bk+qfoPhfVk3I88vhmSe7rUqRRy3QBvDI=;
+ b=U3xedGbHcSoydvJsel1DBBN0c6rDWX641RvNpOcqMK8FoCyqwL1DOpIl1cL8kgmjyOL3zS8hQyFEA+6H5rRGndIFMMxJVOVWHq1jZnkI/5XoSSP/t1/hgpiyMiKhLJvTmXwgiMtAEOgmE1Ven9mmOJsh/9TL8g4tQ8eK50+tV1O4XYRkDyR7sl3ftW6xPJ64xhwxF0NcAnl2mvaALacTfGbcpPeCUfg5EDJwBg3PqY8THKJnbgcrS39n4WmWscUe+IFaMLqDrsK6u4H8dQzEZ6FBBtWxGtvV0AhbT8Xpgn9L7RVOTzjCQeBHsT2nL/dzepkf9GzJP/21ujtf5v4bWQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=starfivetech.com; dmarc=pass action=none
+ header.from=starfivetech.com; dkim=pass header.d=starfivetech.com; arc=none
+Received: from BJSPR01MB0756.CHNPR01.prod.partner.outlook.cn
+ (2406:e500:c211:1f::11) by BJSPR01MB0452.CHNPR01.prod.partner.outlook.cn
+ (2406:e500:c211:e::15) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.11; Wed, 30 Dec
+ 2026 05:57:34 +0000
+Received: from BJSPR01MB0756.CHNPR01.prod.partner.outlook.cn
+ ([fe80::d75f:eae6:f1d7:efe9]) by
+ BJSPR01MB0756.CHNPR01.prod.partner.outlook.cn ([fe80::d75f:eae6:f1d7:efe9%6])
+ with mapi id 15.21.0755.011; Wed, 30 Dec 2026 05:57:34 +0000
+From: Lianfeng Ouyang <lianfeng.ouyang@starfivetech.com>
+To: Drew Fustini <fustini@kernel.org>
+CC: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Borislav Petkov <bp@alien8.de>, Tony Luck
+	<tony.luck@intel.com>, Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt
+	<palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti
+	<alex@ghiti.fr>, "linux-edac@vger.kernel.org" <linux-edac@vger.kernel.org>,
+	"devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"linux-riscv@lists.infradead.org" <linux-riscv@lists.infradead.org>
+Subject:
+ =?gb2312?B?u9i4tDogW1BBVENIIHYzIDEvMl0gZHQtYmluZGluZ3M6IGVkYWM6IEFkZCBS?=
+ =?gb2312?Q?ISC-V_RERI_error_bank?=
+Thread-Topic: [PATCH v3 1/2] dt-bindings: edac: Add RISC-V RERI error bank
+Thread-Index: AQHdkg+AoKmF3bp8Rk2tZceqdpnOa7dvzb0AgAVTWPA=
+Date: Wed, 30 Dec 2026 05:57:34 +0000
+Message-ID:
+ <BJSPR01MB0756DE4788F75997A768356E82202@BJSPR01MB0756.CHNPR01.prod.partner.outlook.cn>
+References: <20261222122507.3572-1-lianfeng.ouyang@starfivetech.com>
+ <20261222122507.3572-2-lianfeng.ouyang@starfivetech.com>
+ <azAljBndl9mbvFTk@thelio>
+In-Reply-To: <azAljBndl9mbvFTk@thelio>
+Accept-Language: en-US
+Content-Language: zh-CN
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=starfivetech.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: BJSPR01MB0756:EE_|BJSPR01MB0452:EE_
+x-ms-office365-filtering-correlation-id: f77de010-2a17-46cd-16d5-08df6639cc93
+x-ms-exchange-senderadcheck: 1
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|261223233116899003|23010399003|1800799024|366016|376014|7416014|22082099003|38070700021|18002099003|10067099003|261026140227099003|261026121527099003|261028144727099003|261022105027099003|56012099006|4143699003|3023799007;
+x-microsoft-antispam-message-info:
+ 0osAA7aKtXDzVC5gKUnTOSgouYzPZxye/H7cO1KsrDv+GU+b4ugqc6XRYxEJ0hgWG6U/bs6joG/GoIlHza44DbvnEL9e8GQILYs4HiW+EJgS/4dQDQCQnlbTpL0EYVJUpPOI5sZ+iyMcqDBaXIzXWe7Nb4t82oCBDEMvXkwOhF6OOrDkzeybKZLdPFXAqQfFgHeKwSRSkZvFimSY6AzFM4ZnFwAnGLxcSvJNUe5h3Aw9RPxKWGtYIN8c6VOYqs3o3AvjG/F0u0KvABR8RQ+sZhjzGVhVXfED+EHIlD7vc6r8g39YsLjpgDZAmV5rI2OqeK+Qkver7hqtqpZZzUqEZa9ty62q4N6vx8h0aw3BVtyzMQ/kTEXuyEhr+6DBUYtPuOg6MvDpQg2rufh6wjKFUn+kyQzV63zBT3IKY04ZFb5gK9dCHmAVChBTiQ/sU3Jei3HPqrFS4cFYc88h6IiI5b7m9iqfAjAm5cu/CIK9Y+6lnHScRvhLK+NwWud/hQ9H/Zb5LA+sKrZVJch/FL2LFisnpX5etO37rK34dz/q7DI+4cTob1IhaEqYtACPCh+F
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:zh-cn;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BJSPR01MB0756.CHNPR01.prod.partner.outlook.cn;PTR:;CAT:NONE;SFS:(13230040)(261223233116899003)(23010399003)(1800799024)(366016)(376014)(7416014)(22082099003)(38070700021)(18002099003)(10067099003)(261026140227099003)(261026121527099003)(261028144727099003)(261022105027099003)(56012099006)(4143699003)(3023799007);DIR:OUT;SFP:1102;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?gb2312?B?b1puRTVpbGhvUnBBVzR1SEZmZ1RDN2JzbFhzOHJsVy8yYVcydkFrbFltbWZ0?=
+ =?gb2312?B?N2ZmSmhxOFYyV2ljZ2JwVkw5R2VYai9lcVh1MVppNGRZSGxVT2M3NytNdDNh?=
+ =?gb2312?B?WUhIS2E5KzY1dHJyRVc5aDN5N0kyTnREOWU5VjcrNTJrVWZwMGU4bWliZzRM?=
+ =?gb2312?B?QXpwMkJIYUNobnVzT2V0YnJVSy95YWtmdS9zeGtETHFOUnZ4bDloSEpCYTRK?=
+ =?gb2312?B?WVZlUWFXWkhzd1cxSVRhWkl4L2o3NTEwM2hsVjBOQmlKSHdUclpaaFlPNUR0?=
+ =?gb2312?B?bE02VlVDR2ZwQ0xCME4wUjY4UkVSaVkyYmFGYjVGUkZ2OTVCWnAzVXVMMWVD?=
+ =?gb2312?B?YW9IWFQvWS9jQmswMmpidUxOZTNqRUw1NE54eGxvR1RKUzBwMStTL2d0Zk1a?=
+ =?gb2312?B?OWRMWGFKVmduOFgrTXo3cWJSQ2JaR01UbUljeGZFWTJWOU1SeXNncHpQWWV2?=
+ =?gb2312?B?VXRFS21BWW1TcFk2Y3k5eTRZRWhQdnA3cXppUk1RODUvd0FMRlI2UHQybysz?=
+ =?gb2312?B?dnZGdEpVVzErOVlqRXRTbWJvaEt6L0w2MFRSdXBNTk9TMjN6UDVTajNyZEhh?=
+ =?gb2312?B?Ykd5NHl6TEhudlVYRGtBZG1IZkFDUHd3Njk4bFpUeFd6cU9RM0ltWWg2UnNV?=
+ =?gb2312?B?ZTFOUzJnRnQyb0NIOVFKUkRZZHZTU0hDbDdTY1hOc3cvak5DQWFNMGdlblRM?=
+ =?gb2312?B?N24xSGVmY0RROExHSzFKNGo4YVZVQUxTUGtHY0trM3BGV0VaVHduN3hIOGgr?=
+ =?gb2312?B?UzZPWVkxTmVucjhNNmdpRTJlYTc0dU1JL1hWdXM2YzdrenlDSjIrY0VEeFpU?=
+ =?gb2312?B?TGV0cUxaS2ROSllVc1B1YWFmMFNuNlNON1VLbzdJYldJcFlFUkpscnI4Qnp2?=
+ =?gb2312?B?dWJUYmRITlJaMlh2YkZSdlY1a3VqU3NxdDA3TkswMG5mZVdoZVdFN2ZQbjNV?=
+ =?gb2312?B?bEFHV0NCVEZSejI0YjJFc2lwOEY4Smd2TmxrUzYybnA2UzJsUkR1cFNKYkNY?=
+ =?gb2312?B?VDFuazh3emw2RTgvd0VSWEVXeEtwUXFSdlhXS2RpYW5qK2NOaVIxSGlyRmlL?=
+ =?gb2312?B?T3o2Z0ZYbVZydWl2dUdLM3puTnU3Z3Y4aE92YWxMYmRYZW5rcXBEeENVaWZt?=
+ =?gb2312?B?Wkp6cTAxbkcyNGN5eGFiYm1FOWlSd0F4Lzg5SzYyZ1BVcHZvZEdRaW8weDVz?=
+ =?gb2312?B?NG14WEhyM0NPYmRGWnBLQWxFV1hpZFd4YVk3NDk1NmNwMVRLUVZ4QXFFRzlv?=
+ =?gb2312?B?TG1naVp0cnBEUGFvdlRIdWJpVkZYdjViam9Kd2owUDRHQ2NSV3c5aVZIQUs1?=
+ =?gb2312?B?UWxtQmVrWlQ0RFVXVzhIUWtKMlo1Z2QvME1mR054a3ZwVW1jY0NxY0JPZzZp?=
+ =?gb2312?B?cDhYcXVEREVGZnhtdVFGRGNURlNoQWFpQXluKzBXZlIzMC9lSVcwalpzTk9F?=
+ =?gb2312?B?UTBaL0dQU2xzeHBsUEx2aWpVeDNxa1FMUm95eG1Sd3VWQ2prM3dZeC9nbG5l?=
+ =?gb2312?B?OGdSNmE3VzVQYVBMZDQyMnpqekpkTzVBRFUzNE5FeWNTOGZRWUN0dHk4Yk1B?=
+ =?gb2312?B?bDhEQkFHaXliQlN2eGZkYllBVHNsQ3M4eEtYZGtlcTJXeFRaMEZhcG9DWWhO?=
+ =?gb2312?B?SHF0ZHp5cHdzMkdheEl2cVZTd3c0aDQ5di9ZdEc4M2EwdjZpNUhqeXVwaGFv?=
+ =?gb2312?B?b3I1TlptdUkyTC9nNE5sWHZHV2lVY1dRUmIvVzQzd1k1dm9wZ3lMQVBJbjNa?=
+ =?gb2312?B?cVp3SU9yd0V2NTRVUlp6bEkrZzQva0hSNlhGWG1QWTRGekEwNU9KYnVGVWdG?=
+ =?gb2312?B?R09UMG1tMys2bFY3U21HQW1oQm1oaU9IN0VjUDNxSFNtcC9FWnZWb1RGZDM5?=
+ =?gb2312?B?L3Z1OFFWZVJEUU5FMzBrcEpGclJpT3BXTEQvdnhDRE5mUFpPbTRKbXBDcXdU?=
+ =?gb2312?B?aUlpUG1rWVY5ZFBQTVpFaklMNmx5Y1hXNmVvYmZBbTRFQmFzL29tYnJJR3Q1?=
+ =?gb2312?B?NHlmaXdPcUNwVFNtNmVDakhpUEl5dUVHd1NpT0Z2SER2akxNNUh5SUNkRFdu?=
+ =?gb2312?B?VzNuZ0tGTlM5R0JOeHRPaTRIbC8vYkVtNGgwTkJXQUNPVEVUaDJHRHFKaEd2?=
+ =?gb2312?B?YlFqVTI3M0IzYWRpdDBKR2h0NWJLaGhSNS9FVjNzOGxBUnB4MTZwN1hnN2Jt?=
+ =?gb2312?B?ZWlxL2hOTC8reTZGdFE5YTB2UWt1QlFnYW5VYnFmU2tmaml4VlFNU25SZ05T?=
+ =?gb2312?B?WVBpdkVPWms3S1ozUDFxU21xUWViWUNNeHJxNHVHbXZYblRSQzZubW1UL2dT?=
+ =?gb2312?B?M1ZtYko2VjhJZXh5QnhPVUNaT0JjMlBMRThtaks3TmtTVVhPOVdIZlJkdHVp?=
+ =?gb2312?Q?+TpWnAr3koPBk35c=3D?=
+Content-Type: text/plain; charset="gb2312"
+Content-Transfer-Encoding: base64
 X-Mailing-List: linux-edac@vger.kernel.org
 List-Id: <linux-edac.vger.kernel.org>
 List-Post: <mailto:linux-edac@vger.kernel.org>
@@ -84,196 +153,70 @@ List-Unsubscribe: <mailto:linux-edac+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-edac+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261229074327.1526185-2-shubhrajyoti.datta@amd.com>
+X-OriginatorOrg: starfivetech.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: BJSPR01MB0756.CHNPR01.prod.partner.outlook.cn
+X-MS-Exchange-CrossTenant-Network-Message-Id: f77de010-2a17-46cd-16d5-08df6639cc93
+X-MS-Exchange-CrossTenant-originalarrivaltime: 30 Dec 2026 05:57:34.0706
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 06fe3fa3-1221-43d3-861b-5a4ee687a85c
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: ey9rwQj9pIoKY+1wqk+59xtScoZa7SavwzaPM7l0I2msq9qnybHjixKeuK73pPrh4/zzggAqhaegsputx/+jtD43EdUahyvgE2NM+c9LIJWAVLfQnqcP07WP3ZaP//kD
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BJSPR01MB0452
 
-On Tue, Dec 29, 2026 at 01:12:42PM +0530, Shubhrajyoti Datta wrote:
-> The number of enabled DDR controllers varies per platform, and the driver
-> registers EDAC instances only for those that are present. Teardown assumes
-> all of them were registered, so unbinding the driver on a platform with
-> fewer controllers dereferences a NULL pointer.
-> Detect the number of enabled controllers during probe and use that count
-> consistently for registration, teardown and error reporting.
-> Enabled controllers are contiguous, and probe fails with -ENODEV when the
-> platform reports none.
-> Also remove a comment about finding and registering the first enabled
-> device as it does not describe the current code.
-> 
-> Fixes the below crash
-> 
-> Call trace:
->   mc_remove+0x34/0xa0
->   platform_remove+0x28/0x68
->   device_remove+0x48/0x7c
->   device_release_driver_internal+0x1c8/0x220
->   device_driver_detach+0x18/0x3c
->   unbind_store+0xb0/0xbc
->   drv_attr_store+0x24/0x38
->   sysfs_kf_write+0x44/0x54
->   kernfs_fop_write_iter+0x11c/0x1e4
->   vfs_write+0x188/0x2c4
->   ksys_write+0x68/0x104
->   __arm64_sys_write+0x18/0x24
->   invoke_syscall.constprop.0+0x4c/0x114
->   el0_svc_common.constprop.0+0x38/0xd8
->   do_el0_svc+0x1c/0x28
->   el0_svc+0x24/0x60
->   el0t_64_sync_handler+0x120/0x12c
->   el0t_64_sync+0x174/0x178
-
-No need for that splat - it is clear what happens.
-
-> Cc: stable@vger.kernel.org
-> Fixes: d5fe2fec6c40 ("EDAC: Add a driver for the AMD Versal NET DDR controller")
-> Reviewed-by: Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>
-> Signed-off-by: Shubhrajyoti Datta <shubhrajyoti.datta@amd.com>
-> ---
-> 
-> (no changes since v6)
-> 
-> Changes in v6:
-> Add reviewed by tag
-> Reordered from 3/7
-> 
-> Changes in v5:
-> Exit the loop at the first occurrence of the disabled controller
-> Rename the variable dt to dtype
-> 
-> Changes in v4:
-> Remove a comment as we are not registering only one controller
-> Update the commit message
-> Reorder to 2/7 from 6/7 as it is a standalone fix.
-> 
-> Changes in v3:
-> Update the commit message
-> update the numctrl check
-> implement get_dtype
-> 
-> Changes in v2:
-> Adding the device tree parameter was suggested in the review in v1
-> https://lore.kernel.org/all/34ffba5a-8e9a-49b9-9e36-c31d0e4369f8@amd.com/
-> 
->  drivers/edac/versalnet_edac.c | 70 +++++++++++++++++++++++------------
->  1 file changed, 47 insertions(+), 23 deletions(-)
-> 
-> diff --git a/drivers/edac/versalnet_edac.c b/drivers/edac/versalnet_edac.c
-> index f9bcb3f978ec..9b1e1b38c032 100644
-> --- a/drivers/edac/versalnet_edac.c
-> +++ b/drivers/edac/versalnet_edac.c
-> @@ -138,6 +138,7 @@ struct ecc_status {
->   * struct mc_priv - DDR memory controller private instance data.
->   * @message:		Buffer for framing the event specific info.
->   * @stat:		ECC status information.
-> + * @num_ctrl:		Number of DDR memory controllers.
->   * @error_id:		The error id.
->   * @error_level:	The error level.
->   * @dwidth:		Width of data bus excluding ECC bits.
-> @@ -151,6 +152,7 @@ struct ecc_status {
->  struct mc_priv {
->  	char message[256];
->  	struct ecc_status stat;
-> +	u32 num_ctrl;
-
-You're adding that here but...
-
->  	u32 error_id;
->  	u32 error_level;
->  	u32 dwidth;
-
-... there's:
-
-	struct mem_ctl_info *mci[NUM_CONTROLLERS];
-
-NUM_CONTROLLERS needs to go. You can't just iterate up to priv->num_ctrl
-sometimes and sometimes up to NUM_CONTROLLERS.
-
-Especially the loop in setup_mcdi() which looks forgotten and probably is
-another bug.
-
-If anything, this macro should be called MAX_NUM_MCS and should be used
-exactly once in the probe function.
-
-> @@ -435,7 +437,7 @@ static void handle_error(struct mc_priv  *priv, struct ecc_status *stat,
->  	phys_addr_t pfn;
->  	int err;
->  
-> -	if (WARN_ON_ONCE(ctl_num >= NUM_CONTROLLERS))
-> +	if (WARN_ON_ONCE(ctl_num >= priv->num_ctrl))
->  		return;
->  
->  	mci = priv->mci[ctl_num];
-> @@ -646,7 +648,7 @@ static int rpmsg_cb(struct rpmsg_device *rpdev, void *data,
->  		p = &mc_priv->stat;
->  		memset(p, 0, sizeof(struct ecc_status));
->  		p->error_type = MC5_ERR_TYPE_CE;
-> -		for (i = 0 ; i < NUM_CONTROLLERS; i++) {
-> +		for (i = 0 ; i < mc_priv->num_ctrl; i++) {
->  			if (get_ddr_info(&mc_priv->regs[i * REGS_PER_CONTROLLER], mc_priv)) {
->  				adec_data = mc_priv->adec + ADEC_NUM * i;
->  				handle_error(mc_priv, &mc_priv->stat, i, adec_data);
-> @@ -657,7 +659,7 @@ static int rpmsg_cb(struct rpmsg_device *rpdev, void *data,
->  		p = &mc_priv->stat;
->  		memset(p, 0, sizeof(struct ecc_status));
->  		p->error_type = MC5_ERR_TYPE_UE;
-> -		for (i = 0 ; i < NUM_CONTROLLERS; i++) {
-> +		for (i = 0 ; i < mc_priv->num_ctrl; i++) {
->  			if (get_ddr_info(&mc_priv->regs[i * REGS_PER_CONTROLLER], mc_priv)) {
->  				adec_data = mc_priv->adec + ADEC_NUM * i;
->  				handle_error(mc_priv, &mc_priv->stat, i, adec_data);
-> @@ -775,38 +777,46 @@ static void remove_one_mc(struct mc_priv *priv, int i)
->  	device_unregister(dev);
->  }
->  
-> -static int init_one_mc(struct mc_priv *priv, struct platform_device *pdev, int i)
-> +static enum dev_type get_dtype(struct mc_priv *priv, int i)
->  {
-> -	u32 num_chans, rank, dwidth, config;
-> -	struct edac_mc_layer layers[2];
-> -	struct mem_ctl_info *mci;
-> -	struct device *dev;
-> -	enum dev_type dt;
-> -	int rc;
-> +	enum dev_type dtype;
-> +	u32 dwidth, config;
->  
->  	config = priv->adec[CONF + i * ADEC_NUM];
-> -	num_chans = FIELD_GET(MC5_NUM_CHANS_MASK, config);
-> -	rank = 1 << FIELD_GET(MC5_RANK_MASK, config);
->  	dwidth = FIELD_GET(MC5_BUS_WIDTH_MASK, config);
->  
->  	switch (dwidth) {
->  	case XDDR5_BUS_WIDTH_16:
-> -		dt = DEV_X16;
-> +		dtype = DEV_X16;
->  		break;
->  	case XDDR5_BUS_WIDTH_32:
-> -		dt = DEV_X32;
-> +		dtype = DEV_X32;
->  		break;
->  	case XDDR5_BUS_WIDTH_64:
-> -		dt = DEV_X64;
-> +		dtype = DEV_X64;
->  		break;
->  	default:
-> -		dt = DEV_UNKNOWN;
-> +		dtype = DEV_UNKNOWN;
->  	}
->  
-> -	if (dt == DEV_UNKNOWN)
-> -		return 0;
-> +	return dtype;
-> +}
-
-The changes to get_dtype() need to be in a separate, pre-patch.
-
-Also, you can save the dtype into mc_priv so that you don't have to call that
-function every time but call it only once, on probe.
-
-Thx.
-
--- 
-Regards/Gruss,
-    Boris.
-
-https://people.kernel.org/tglx/notes-about-netiquette
+DQoNCj4gLS0tLS3Tyrz+1K28/i0tLS0tDQo+ILeivP7IyzogRHJldyBGdXN0aW5pIDxmdXN0aW5p
+QGtlcm5lbC5vcmc+DQo+ILeiy83KsbzkOiAyMDI2xOoxMtTCMjfI1SA0OjM4DQo+IMrVvP7Iyzog
+TGlhbmZlbmcgT3V5YW5nIDxsaWFuZmVuZy5vdXlhbmdAc3RhcmZpdmV0ZWNoLmNvbT4NCj4gs63L
+zTogUm9iIEhlcnJpbmcgPHJvYmhAa2VybmVsLm9yZz47IEtyenlzenRvZiBLb3psb3dza2kNCj4g
+PGtyemsrZHRAa2VybmVsLm9yZz47IENvbm9yIERvb2xleSA8Y29ub3IrZHRAa2VybmVsLm9yZz47
+IEJvcmlzbGF2IFBldGtvdg0KPiA8YnBAYWxpZW44LmRlPjsgVG9ueSBMdWNrIDx0b255Lmx1Y2tA
+aW50ZWwuY29tPjsgUGF1bCBXYWxtc2xleQ0KPiA8cGp3QGtlcm5lbC5vcmc+OyBQYWxtZXIgRGFi
+YmVsdCA8cGFsbWVyQGRhYmJlbHQuY29tPjsgQWxiZXJ0IE91DQo+IDxhb3VAZWVjcy5iZXJrZWxl
+eS5lZHU+OyBBbGV4YW5kcmUgR2hpdGkgPGFsZXhAZ2hpdGkuZnI+Ow0KPiBsaW51eC1lZGFjQHZn
+ZXIua2VybmVsLm9yZzsgZGV2aWNldHJlZUB2Z2VyLmtlcm5lbC5vcmc7DQo+IGxpbnV4LWtlcm5l
+bEB2Z2VyLmtlcm5lbC5vcmc7IGxpbnV4LXJpc2N2QGxpc3RzLmluZnJhZGVhZC5vcmcNCj4g1vfM
+4jogUmU6IFtQQVRDSCB2MyAxLzJdIGR0LWJpbmRpbmdzOiBlZGFjOiBBZGQgUklTQy1WIFJFUkkg
+ZXJyb3IgYmFuaw0KPiANCj4gT24gVHVlLCBEZWMgMjIsIDIwMjYgYXQgMDg6MjU6MDZQTSArMDgw
+MCwgbGlhbmZlbmcub3V5YW5nIHdyb3RlOg0KPiA+IEZyb206IExpYW5mZW5nIE91eWFuZyA8bGlh
+bmZlbmcub3V5YW5nQHN0YXJmaXZldGVjaC5jb20+DQo+ID4NCj4gPiBBZGQgYSBiaW5kaW5nIGZv
+ciB0aGUgZXJyb3IgYmFua3MgdGhhdCBpbXBsZW1lbnQgdGhlIFJJU0MtViBSQVMNCj4gPiBFcnJv
+ci1yZWNvcmQgUmVnaXN0ZXIgSW50ZXJmYWNlIChSRVJJKS4gQW4gZXJyb3IgYmFuayBsb2dzIHRo
+ZSBlcnJvcnMNCj4gPiBkZXRlY3RlZCBieSBhIGhhcmR3YXJlIGNvbXBvbmVudCBpbiBpdHMgZXJy
+b3IgcmVjb3JkcywgYW5kIGNhbiBzaWduYWwNCj4gPiB0aGVtIHdpdGggYSBoaWdoLXByaW9yaXR5
+IGFuZCBhIGxvdy1wcmlvcml0eSBSQVMgc2lnbmFsLiBFYWNoIGVycm9yDQo+ID4gc291cmNlIG9m
+IHRoZSBjb21wb25lbnQgaXMgd2lyZWQgdG8gb25lIGVycm9yIHJlY29yZCBvZiB0aGUgYmFuay4N
+Cj4gPg0KPiA+IFRoZSBSRVJJIHJlZ2lzdGVycyBkbyBub3QgdGVsbCB3aGljaCBlcnJvciBzb3Vy
+Y2UgYSByZWNvcmQgYmVsb25ncyB0by4NCj4gPiBEZXNjcmliZSB0aGUgY29tcG9uZW50IHdpdGgg
+dGhlIHN0YW5kYXJkICJsYWJlbCIgcHJvcGVydHkgYW5kIHRoZSBlcnJvcg0KPiA+IHNvdXJjZXMg
+d2l0aCAicmlzY3YscmVjb3JkLW5hbWVzIiwgb25lIG5hbWUgcGVyIHJlY29yZCwgc28gdGhhdCBh
+biBlcnJvcg0KPiA+IGNhbiBiZSBhdHRyaWJ1dGVkIHRvIHRoZSBoYXJkd2FyZSB0aGF0IHJlcG9y
+dGVkIGl0Lg0KPiA+DQo+ID4gVGhlIGZpcnN0IHVzZXIgaXMgdGhlIFN0YXJGaXZlIEpIQjEwMCBT
+b0MsIHdoaWNoIGNvbGxlY3RzIHRoZSBTUkFNIEVDQw0KPiA+IGFuZCBkYXRhcGF0aCBwYXJpdHkg
+ZXJyb3JzIG9mIGl0cyBwYXJ0aXRpb25zIGluIFJFUkkgZXJyb3IgYmFua3MuIEl0cw0KPiA+IGVy
+cm9yIGJhbmtzIGFyZSBjbG9ja2VkIGFuZCByZXNldCBieSB0aGUgUGVyaXBoZXJhbC0xIGNsb2Nr
+IGFuZCByZXNldA0KPiA+IGdlbmVyYXRvci4gVGhleSBkbyBub3QgcmVjb3JkIGVycm9ycyB3aGls
+ZSB0aGUgY2xvY2sgaXMgZ2F0ZWQgb3IgdGhlDQo+ID4gcmVzZXQgaXMgYXNzZXJ0ZWQsIGFuZCBh
+c3NlcnRpbmcgdGhlIHJlc2V0IGNsZWFycyB0aGUgZXJyb3IgcmVjb3Jkcy4NCj4gPg0KPiA+IFJF
+UkkgZG9lcyBub3Qgc3BlY2lmeSBob3cgdGhlIFJBUyBzaWduYWxzIGFyZSB3aXJlZCwgc28gb25s
+eSByZXF1aXJlIHRoZQ0KPiA+IGludGVycnVwdHMgZm9yIHRoZSBKSEIxMDAsIHdoaWNoIHdpcmVz
+IGJvdGggc2lnbmFscyBvZiBpdHMgZXJyb3IgYmFua3MNCj4gPiB0byBpbnRlcnJ1cHQgY29udHJv
+bGxlcnMuDQo+ID4NCj4gPiBTaWduZWQtb2ZmLWJ5OiBMaWFuZmVuZyBPdXlhbmcgPGxpYW5mZW5n
+Lm91eWFuZ0BzdGFyZml2ZXRlY2guY29tPg0KPiA+IC0tLQ0KPiA+IENoYW5nZXMgaW4gdjM6DQo+
+ID4gLSBPbmx5IHJlcXVpcmUgaW50ZXJydXB0cyBhbmQgaW50ZXJydXB0LW5hbWVzIGZvciB0aGUg
+SkhCMTAwLCBSRVJJIGRvZXMNCj4gPiAgIG5vdCBzcGVjaWZ5IGhvdyB0aGUgUkFTIHNpZ25hbHMg
+YXJlIHdpcmVkLCBhbmQgdXNlIGVkYWMgYXMgdGhlIG5vZGUNCj4gPiAgIG5hbWUgaW4gdGhlIGV4
+YW1wbGUgKERyZXcpDQo+IA0KPiBUaGFua3MgZm9yIG1ha2luZyB0aGVzZSBjaGFuZ2VzLg0KPiAN
+Cj4gWy4uXQ0KPiA+ICthbGxPZjoNCj4gPiArICAtIGlmOg0KPiA+ICsgICAgICBwcm9wZXJ0aWVz
+Og0KPiA+ICsgICAgICAgIGNvbXBhdGlibGU6DQo+ID4gKyAgICAgICAgICBjb250YWluczoNCj4g
+PiArICAgICAgICAgICAgY29uc3Q6IHN0YXJmaXZlLGpoYjEwMC1yZXJpDQo+ID4gKyAgICB0aGVu
+Og0KPiA+ICsgICAgICByZXF1aXJlZDoNCj4gPiArICAgICAgICAtIGNsb2Nrcw0KPiA+ICsgICAg
+ICAgIC0gcmVzZXRzDQo+ID4gKyAgICAgICAgLSBpbnRlcnJ1cHRzDQo+ID4gKyAgICAgICAgLSBp
+bnRlcnJ1cHQtbmFtZXMNCj4gDQo+IHNhc2hpa28gcmVwb3J0ZWQgdGhhdCB0aGlzIHJlamVjdHMg
+aW50ZXJydXB0cy1leHRlbmRlZCBidXQgdGhhdCBpcyBub3QgYQ0KPiBwcm9ibGVtLiBkdF9iaW5k
+aW5nX2NoZWNrIHBhc3NlcyBmb3IgbWUgd2l0aCBkdHNjaGVtYSAyMDI2LjkuDQo+IA0KPiBSZXZp
+ZXdlZC1ieTogRHJldyBGdXN0aW5pIDxmdXN0aW5pQGtlcm5lbC5vcmc+DQoNCg0KSGkgRHJldywN
+Cg0KVGhhbmtzIGZvciB0aGUgcmV2aWV3IGFuZCBmb3IgY2hlY2tpbmcgdGhlIGludGVycnVwdHMt
+ZXh0ZW5kZWQgcmVwb3J0Lg0KDQpJIHdpbGwgYWRkIHlvdXIgUmV2aWV3ZWQtYnkgaW4gdjQuIFRo
+ZSBiaW5kaW5nIHN0YXlzIHVuY2hhbmdlZCwgdjQgb25seQ0KZml4ZXMgaXNzdWVzIGluIHRoZSBk
+cml2ZXIgcGF0Y2guDQoNClRoYW5rcywNCkxpYW5mZW5nDQoNCj4gDQo+IERyZXcNCg==
